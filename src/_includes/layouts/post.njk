@@ -7,7 +7,7 @@ layout: layouts/base.njk
         <!-- Dedicated Print-Only Document Header (Clean, High-Contrast Black & White) -->
         <div class="print-header print-only">
             <div class="print-brand">Aimad Security &bull; Cybersecurity Technical Journal</div>
-            <h1 class="print-title">{{ title }}</h1>
+            <div class="print-title" aria-hidden="true">{{ title }}</div>
             {% if subtitle or description or excerpt %}
             <p class="print-subtitle">{{ subtitle or description or excerpt }}</p>
             {% endif %}
@@ -34,7 +34,7 @@ layout: layouts/base.njk
                 <a href="/blog/">Blog</a>
                 {% if categories and categories.length > 0 %}
                 <i class="fa-solid fa-chevron-right breadcrumb-separator"></i>
-                <a href="/blog/?cat={{ categories[0] | urlencode }}">{{ categories[0] }}</a>
+                <a href="/category/{{ categories[0] | slugify }}/">{{ categories[0] }}</a>
                 {% endif %}
                 <i class="fa-solid fa-chevron-right breadcrumb-separator"></i>
                 <span class="current-title">{{ title }}</span>
@@ -47,7 +47,7 @@ layout: layouts/base.njk
                 {% if download_url %}
                 <a href="{{ download_url }}" download class="btn btn-cyan btn-xs" title="Download Resource / PDF" aria-label="Download article resource or PDF file"><i class="fa-solid fa-download"></i> Assets</a>
                 {% endif %}
-                <a href="/blog/" class="btn btn-ghost btn-xs" aria-label="Return to blog writeups list"><i class="fa-solid fa-arrow-left"></i> All Writeups</a>
+                <a href="/blog/" class="btn btn-ghost btn-xs" aria-label="Return to blog articles list"><i class="fa-solid fa-arrow-left"></i> All Articles</a>
                 <button class="btn btn-ghost btn-xs copy-url-btn" data-url="https://aimadulislam.dpdns.org{{ page.url }}" title="Share article link" aria-label="Share article link">
                     <i class="fa-solid fa-share-nodes"></i> <span class="btn-text">Share</span>
                 </button>
@@ -57,7 +57,7 @@ layout: layouts/base.njk
             </div>
         </div>
 
-        <!-- Featured Cover Image (Clean & Responsive, No Cluttered Badges) -->
+        <!-- Featured Cover Image -->
         {% set postImage = image or featured_image or thumbnail %}
         {% if postImage %}
         <div class="article-cover-container">
@@ -73,9 +73,16 @@ layout: layouts/base.njk
             
             <div class="article-header-meta-row">
                 {% if categories and categories.length > 0 %}
-                <a href="/blog/?cat={{ categories[0] | urlencode }}" class="article-cat-tag">
-                    <i class="fa-solid fa-folder-open"></i> {{ categories[0] }}
+                {% for cat in categories %}
+                <a href="/category/{{ cat | slugify }}/" class="article-cat-tag">
+                    <i class="fa-solid fa-folder-open"></i> {{ cat }}
                 </a>
+                {% endfor %}
+                {% endif %}
+                {% if article_format %}
+                <span class="article-format-tag">
+                    <i class="fa-solid fa-file-lines"></i> {{ article_format }}
+                </span>
                 {% endif %}
                 <span class="article-diff-tag {{ (difficulty or 'Intermediate') | lower }}">
                     <i class="fa-solid fa-gauge-high"></i> {{ difficulty or "Intermediate" }}
@@ -92,12 +99,12 @@ layout: layouts/base.njk
             <!-- Clean Single Byline Metadata Bar -->
             <div class="article-byline-bar">
                 <div class="byline-avatar">
-                    <img src="{{ author_avatar or '/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg' }}" alt="{{ author or 'Aimad Ul Islam' }}" onerror="this.onerror=null; this.src='/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg';" />
+                    <img src="{{ author_avatar or '/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg' }}" alt="{{ author or 'Aimad ul Islam' }}" onerror="this.onerror=null; this.src='/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg';" />
                 </div>
                 <div class="byline-info">
                     <div class="byline-author">{{ author or "Aimad Ul Islam" }}</div>
                     <div class="byline-meta-items">
-                        <span><i class="fa-regular fa-calendar"></i> {{ date | readableDate }}</span>
+                        <span><i class="fa-regular fa-calendar"></i> Published {{ date | readableDate }}</span>
                         {% set updatedDate = updated or last_updated %}
                         {% if updatedDate %}
                         <span class="byline-sep">&bull;</span>
@@ -108,14 +115,32 @@ layout: layouts/base.njk
                     </div>
                 </div>
             </div>
+
+            {% if tags and tags.length > 0 %}
+            <div class="article-tags-wrapper" aria-label="Article tags">
+                <span class="tags-label"><i class="fa-solid fa-tags text-cyan"></i> Topics:</span>
+                {% for tag in tags %}
+                <a href="/blog/?q={{ tag | urlencode }}" class="tag tag-tut">#{{ tag }}</a>
+                {% endfor %}
+            </div>
+            {% endif %}
         </header>
 
         <!-- Article Layout: Main Column + Responsive Sidebar -->
         <div class="article-layout">
             <!-- Left Main Article Column -->
             <div class="article-main">
+                <!-- Collapsible Mobile Table of Contents (<= 992px only) -->
+                <details class="toc mobile-toc-card screen-only" id="mobile-toc-widget">
+                    <summary class="toc-title" style="list-style:none;">
+                        <span><i class="fa-solid fa-list-check text-cyan"></i> Table of Contents</span>
+                        <span class="toc-count-badge" id="mobile-toc-count" style="margin-left:auto;">0 sections</span>
+                        <i class="fa-solid fa-chevron-down" style="margin-left:0.5rem; font-size:0.7rem;"></i>
+                    </summary>
+                    <nav id="mobile-toc-list" class="toc-list" aria-label="Mobile Table of Contents"></nav>
+                </details>
+
                 <!-- Main Markdown Article Body -->
-                <!-- Main Article Body: Handles structured content blocks OR standard markdown -->
                 <div class="article-body card">
                     <div class="card-glow"></div>
 
@@ -254,7 +279,7 @@ layout: layouts/base.njk
 
                             {% elif block.type == "image_block" %}
                                 <figure class="article-figure" style="margin:1.75rem 0; text-align:center;">
-                                    <img src="{{ block.image }}" alt="{{ block.alt or block.caption or 'Article Image' }}" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:zoom-in;" onclick="openLightboxImage('{{ block.image }}', '{{ block.caption or '' }}')" />
+                                    <img src="{{ block.image | safeUrl }}" alt="{{ block.alt or block.caption or 'Article Image' }}" style="max-width:100%; border-radius:8px; border:1px solid var(--border); cursor:zoom-in;" data-lightbox-src="{{ block.image | safeUrl }}" data-lightbox-caption="{{ block.caption or '' }}" />
                                     {% if block.caption %}<figcaption style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted); margin-top:0.5rem;"><i class="fa-solid fa-camera text-cyan"></i> {{ block.caption }}</figcaption>{% endif %}
                                 </figure>
 
@@ -263,20 +288,22 @@ layout: layouts/base.njk
                                     {% if block.title %}<h4 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem; color:var(--white); margin-bottom:1rem;"><i class="fa-solid fa-images text-cyan"></i> {{ block.title }}</h4>{% endif %}
                                     <div class="gallery-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
                                         {% for img in block.images %}
-                                        <div class="gallery-item card" style="overflow:hidden; border-radius:8px; cursor:zoom-in; border:1px solid var(--border2); background:rgba(10,22,40,0.6);" onclick="openLightboxImage('{{ img }}', 'Gallery Image')">
-                                            <img src="{{ img }}" alt="Gallery Image" style="width:100%; height:140px; object-fit:cover;" />
+                                        <div class="gallery-item card" style="overflow:hidden; border-radius:8px; cursor:zoom-in; border:1px solid var(--border2); background:rgba(10,22,40,0.6);" data-lightbox-src="{{ img | safeUrl }}" data-lightbox-caption="Gallery Image">
+                                            <img src="{{ img | safeUrl }}" alt="Gallery Image" style="width:100%; height:140px; object-fit:cover;" />
                                         </div>
                                         {% endfor %}
                                     </div>
                                 </div>
 
                             {% elif block.type == "video_block" %}
+                                {% if block.embed_url and ('https://' in block.embed_url) %}
                                 <div class="video-embed-wrap" style="margin:1.75rem 0; border-radius:8px; overflow:hidden; border:1px solid var(--border); background:#000;">
                                     <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
-                                        <iframe src="{{ block.embed_url }}" title="{{ block.caption or 'Video' }}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen></iframe>
+                                        <iframe src="{{ block.embed_url | safeUrl }}" title="{{ block.caption or 'Video' }}" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
                                     </div>
                                     {% if block.caption %}<p style="padding:0.6rem 1rem; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--muted); text-align:center;">{{ block.caption }}</p>{% endif %}
                                 </div>
+                                {% endif %}
 
                             {% elif block.type == "checklist" %}
                                 <div class="checklist-block card" style="padding:1.2rem 1.5rem; margin:1.75rem 0; border:1px solid var(--border);">
@@ -311,8 +338,8 @@ layout: layouts/base.njk
                         </h3>
                         <div class="gallery-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
                             {% for img in gallery %}
-                            <div class="gallery-item card" style="overflow:hidden; border-radius:8px; cursor:zoom-in; border:1px solid var(--border2); background:rgba(10,22,40,0.6);" onclick="openLightboxImage('{{ img }}', 'Research Evidence Figure')">
-                                <img src="{{ img }}" alt="Research Evidence Figure" style="width:100%; height:140px; object-fit:cover; transition:transform 0.3s;" />
+                            <div class="gallery-item card" style="overflow:hidden; border-radius:8px; cursor:zoom-in; border:1px solid var(--border2); background:rgba(10,22,40,0.6);" data-lightbox-src="{{ img | safeUrl }}" data-lightbox-caption="Research Evidence Figure">
+                                <img src="{{ img | safeUrl }}" alt="Research Evidence Figure" style="width:100%; height:140px; object-fit:cover; transition:transform 0.3s;" />
                             </div>
                             {% endfor %}
                         </div>
@@ -321,14 +348,14 @@ layout: layouts/base.njk
 
                     {% if external_resources and external_resources.length > 0 %}
                     <div class="article-references-section" style="margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--border);">
-                        <h3 style="font-size:1.15rem; color:var(--white); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.6rem; font-family:'Space Grotesk',sans-serif;">
-                            <i class="fa-solid fa-book-bookmark text-cyan"></i> External Resources & Citations
+                        <h3 class="toc-ignore" style="font-size:1.15rem; color:var(--white); margin-bottom:1.2rem; display:flex; align-items:center; gap:0.6rem; font-family:'Space Grotesk',sans-serif;">
+                            <i class="fa-solid fa-book-bookmark text-cyan"></i> External Resources &amp; Citations
                         </h3>
                         <ul class="references-list" style="list-style:none; padding:0; display:flex; flex-direction:column; gap:0.6rem;">
                             {% for res in external_resources %}
                             <li style="padding:0.75rem 1.2rem; background:rgba(10,22,40,0.6); border:1px solid var(--border2); border-radius:8px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.6rem;">
                                 <span style="color:var(--white); font-weight:600; font-size:0.92rem;"><i class="fa-solid fa-link text-cyan" style="font-size:0.85rem; margin-right:0.4rem;"></i> {{ res.title }}</span>
-                                <a href="{{ res.url }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline" style="font-size:0.78rem;">
+                                <a href="{{ res.url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-xs btn-outline" style="font-size:0.78rem;">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Resource
                                 </a>
                             </li>
@@ -338,11 +365,52 @@ layout: layouts/base.njk
                     {% endif %}
                 </div>
 
+                {% set relProjects = related_projects | resolveRelatedItems(collections.projects, "project") %}
+                {% set relLabs = related_labs | resolveRelatedItems(collections.labs, "lab") %}
+                {% set relSkills = related_skills | resolveRelatedItems(skills.categories, "skill") %}
+                {% set relArticles = related_articles | resolveRelatedItems(collections.posts, "post") %}
+                {% if relProjects.length > 0 or relLabs.length > 0 or relSkills.length > 0 or relArticles.length > 0 %}
+                <section class="article-relationships card screen-only" aria-label="Connected Portfolio Work">
+                    <div class="card-glow"></div>
+                    <h2 class="toc-ignore relationships-heading"><i class="fa-solid fa-diagram-project text-cyan"></i> Connected Portfolio Work</h2>
+                    <div class="relationships-grid">
+                        {% for item in relProjects %}
+                        <a href="{{ item.url }}" class="relationship-item">
+                            <span class="relationship-type"><i class="fa-solid fa-folder-open"></i> Project Case Study</span>
+                            <span class="relationship-title">{{ item.title }}</span>
+                            {% if item.meta %}<span class="relationship-meta">{{ item.meta }}</span>{% endif %}
+                        </a>
+                        {% endfor %}
+                        {% for item in relLabs %}
+                        <a href="{{ item.url }}" class="relationship-item">
+                            <span class="relationship-type"><i class="fa-solid fa-flask"></i> Practical Lab</span>
+                            <span class="relationship-title">{{ item.title }}</span>
+                            {% if item.meta %}<span class="relationship-meta">{{ item.meta }}</span>{% endif %}
+                        </a>
+                        {% endfor %}
+                        {% for item in relSkills %}
+                        <a href="{{ item.url }}" class="relationship-item">
+                            <span class="relationship-type"><i class="{{ item.icon }}"></i> Skill Domain</span>
+                            <span class="relationship-title">{{ item.title }}</span>
+                            {% if item.meta %}<span class="relationship-meta">{{ item.meta }}</span>{% endif %}
+                        </a>
+                        {% endfor %}
+                        {% for item in relArticles %}
+                        <a href="{{ item.url }}" class="relationship-item">
+                            <span class="relationship-type"><i class="fa-solid fa-pen-nib"></i> Related Article</span>
+                            <span class="relationship-title">{{ item.title }}</span>
+                            {% if item.meta %}<span class="relationship-meta">{{ item.meta }}</span>{% endif %}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endif %}
+
                 <!-- Social Share Bar -->
                 <div class="social-share card">
                     <div class="share-header">
                         <i class="fa-solid fa-share-nodes text-cyan"></i>
-                        <span class="share-label">Share Writeup:</span>
+                        <span class="share-label">Share Article:</span>
                     </div>
                     <div class="share-buttons">
                         <a href="https://x.com/intent/tweet?text={{ title | urlencode }}&url=https://aimadulislam.dpdns.org{{ page.url }}" target="_blank" rel="noopener noreferrer" class="share-btn twitter" aria-label="Share on X (Twitter)" title="Share on X">
@@ -365,9 +433,9 @@ layout: layouts/base.njk
 
                 <!-- Clean Return-to-Blog Navigation Bar -->
                 <div class="article-return-bar screen-only" style="margin: 2rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1.25rem 1.5rem; background: rgba(10,22,40,0.6); border: 1px solid var(--border); border-radius: 8px;">
-                    <a href="/blog/" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Return to All Writeups</a>
+                    <a href="/blog/" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Blog</a>
                     {% if categories and categories.length > 0 %}
-                    <a href="/blog/?cat={{ categories[0] | urlencode }}" class="btn btn-ghost btn-sm text-cyan"><i class="fa-solid fa-folder-open"></i> More in {{ categories[0] }}</a>
+                    <a href="/category/{{ categories[0] | slugify }}/" class="btn btn-ghost btn-sm text-cyan"><i class="fa-solid fa-folder-open"></i> More in {{ categories[0] }}</a>
                     {% endif %}
                 </div>
 
@@ -397,7 +465,7 @@ layout: layouts/base.njk
                 <!-- Related Research Section -->
                 <div class="related-posts-section">
                     <div class="related-header">
-                        <h3 class="related-title"><i class="fa-solid fa-layer-group text-cyan"></i> Recommended Writeups</h3>
+                        <h2 class="related-title"><i class="fa-solid fa-layer-group text-cyan"></i> Recommended Writeups</h2>
                         <a href="/blog/" class="btn btn-ghost btn-xs">View All Research <i class="fa-solid fa-arrow-right"></i></a>
                     </div>
                     <div class="related-grid">
@@ -414,7 +482,7 @@ layout: layouts/base.njk
                                     <span class="tag tag-cyber"><i class="fa-solid fa-tag"></i> {{ post.data.categories[0] or "Security" }}</span>
                                     <span class="related-date"><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
                                 </div>
-                                <h4 class="related-card-title">{{ post.data.title }}</h4>
+                                <h3 class="related-card-title">{{ post.data.title }}</h3>
                                 <p class="related-card-desc">{{ post.data.subtitle or post.data.description or post.data.excerpt or "Explore technical analysis and security research." }}</p>
                             </a>
                             {% set relCount = relCount + 1 %}
@@ -432,7 +500,7 @@ layout: layouts/base.njk
                                         <span class="tag tag-cyber"><i class="fa-solid fa-tag"></i> {{ post.data.categories[0] or "Security" }}</span>
                                         <span class="related-date"><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
                                     </div>
-                                    <h4 class="related-card-title">{{ post.data.title }}</h4>
+                                    <h3 class="related-card-title">{{ post.data.title }}</h3>
                                     <p class="related-card-desc">{{ post.data.subtitle or post.data.description or post.data.excerpt or "Explore technical analysis and security research." }}</p>
                                 </a>
                                 {% set relCount = relCount + 1 %}
@@ -468,7 +536,7 @@ layout: layouts/base.njk
                 <!-- Recent Writeups Widget -->
                 <div class="sidebar-widget card">
                     <div class="card-glow"></div>
-                    <h3 class="widget-title"><i class="fa-solid fa-fire text-amber"></i> Recent Research</h3>
+                    <h2 class="widget-title"><i class="fa-solid fa-fire text-amber"></i> Recent Writeups</h2>
                     <div class="sidebar-posts">
                         {% set count = 0 %}
                         {% for post in collections.posts %}
@@ -476,13 +544,13 @@ layout: layouts/base.njk
                             <a href="{{ post.url }}" class="sidebar-post">
                                 <div class="sidebar-post-thumb">
                                     {% if post.data.image or post.data.featured_image or post.data.thumbnail %}
-                                    <img src="{{ post.data.image or post.data.featured_image or post.data.thumbnail }}" alt="{{ post.data.title }}" loading="lazy" />
+                                    <img src="{{ post.data.image or post.data.featured_image or post.data.thumbnail }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy" />
                                     {% else %}
                                     <span class="thumb-emoji">{{ post.data.emoji or '🔬' }}</span>
                                     {% endif %}
                                 </div>
                                 <div class="sidebar-post-content">
-                                    <h4 class="sidebar-post-title">{{ post.data.title }}</h4>
+                                    <h3 class="sidebar-post-title">{{ post.data.title }}</h3>
                                     <span class="sidebar-post-meta"><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
                                 </div>
                             </a>
@@ -495,11 +563,11 @@ layout: layouts/base.njk
                 <!-- Categories List Widget -->
                 <div class="sidebar-widget card">
                     <div class="card-glow"></div>
-                    <h3 class="widget-title"><i class="fa-solid fa-folder-tree text-cyan"></i> Research Categories</h3>
+                    <h2 class="widget-title"><i class="fa-solid fa-folder-tree text-cyan"></i> Categories</h2>
                     <div class="sidebar-cat-list">
                         {% for cat in collections.categories %}
                         {% set count = collections.categoryCounts[cat] or 1 %}
-                        <a href="/blog/?cat={{ cat | urlencode }}" class="sidebar-cat-item">
+                        <a href="/category/{{ cat | slugify }}/" class="sidebar-cat-item">
                             <span><i class="fa-solid fa-folder-open text-cyan" style="font-size:0.75rem;"></i> {{ cat }}</span>
                             <span class="sidebar-cat-count">{{ count }}</span>
                         </a>
@@ -512,8 +580,8 @@ layout: layouts/base.njk
 </div>
 
 <!-- Lightbox Modal Overlay for Images -->
-<div id="imageLightbox" class="lightbox-modal" style="display:none;" onclick="closeLightbox()">
-    <span class="lightbox-close">&times;</span>
+<div id="imageLightbox" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Enlarged image preview" style="display:none;" onclick="closeLightbox()">
+    <button type="button" class="lightbox-close" aria-label="Close image preview" onclick="closeLightbox()">&times;</button>
     <img id="lightboxImg" class="lightbox-content" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="Enlarged figure view" />
     <div id="lightboxCaption" class="lightbox-caption"></div>
 </div>
@@ -525,27 +593,51 @@ layout: layouts/base.njk
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
                 const url = this.getAttribute('data-url') || window.location.href;
-                navigator.clipboard.writeText(url).then(() => {
+                const showCopied = () => {
                     const originalHtml = this.innerHTML;
                     this.innerHTML = '<i class="fa-solid fa-check text-green"></i> <span class="btn-text">Copied!</span>';
                     setTimeout(() => {
                         this.innerHTML = originalHtml;
                     }, 2200);
-                }).catch(() => {
-                    alert('Copied URL: ' + url);
-                });
+                };
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(url).then(showCopied).catch(() => {
+                        fallbackCopy(url, showCopied);
+                    });
+                } else {
+                    fallbackCopy(url, showCopied);
+                }
             });
         });
 
-        // 2. Wrap Markdown code blocks with copy bar and language label
+        // Delegated lightbox trigger for data-lightbox-src elements
+        document.addEventListener('click', (e) => {
+            const lbTrigger = e.target.closest('[data-lightbox-src]');
+            if (lbTrigger) {
+                const src = lbTrigger.getAttribute('data-lightbox-src');
+                const cap = lbTrigger.getAttribute('data-lightbox-caption') || '';
+                if (src) openLightboxImage(src, cap);
+            }
+        });
+
+        // 2. Wrap Markdown code blocks + wrap wide tables responsibly
         const articleBody = document.querySelector('.article-body');
         if (articleBody) {
+            // Wrap raw tables inside .table-responsive for mobile horizontal scrolling
+            articleBody.querySelectorAll('table').forEach((tbl) => {
+                if (tbl.closest('.table-responsive')) return;
+                const tableWrap = document.createElement('div');
+                tableWrap.className = 'table-responsive';
+                tbl.parentNode.insertBefore(tableWrap, tbl);
+                tableWrap.appendChild(tbl);
+            });
+
             const preBlocks = articleBody.querySelectorAll('pre');
             preBlocks.forEach((pre) => {
                 if (pre.closest('.code-block-wrap') || pre.closest('.terminal-block-wrap') || pre.closest('.file-tree-wrap')) return;
 
                 const code = pre.querySelector('code') || pre;
-                let lang = 'CODE';
+                let lang = 'TEXT';
                 const classList = (code.className || '') + ' ' + (pre.className || '');
                 const match = classList.match(/language-([a-zA-Z0-9_\-+]+)/);
                 if (match) {
@@ -558,32 +650,48 @@ layout: layouts/base.njk
                     'PS1': 'POWERSHELL', 'POWERSHELL': 'POWERSHELL',
                     'JS': 'JAVASCRIPT', 'JAVASCRIPT': 'JAVASCRIPT',
                     'TS': 'TYPESCRIPT', 'TYPESCRIPT': 'TYPESCRIPT',
-                    'HTML': 'HTML', 'MARKUP': 'HTML',
+                    'HTML': 'HTML', 'MARKUP': 'HTML', 'XML': 'XML',
                     'CSS': 'CSS', 'JSON': 'JSON', 'YAML': 'YAML', 'YML': 'YAML',
-                    'SQL': 'SQL', 'C': 'C', 'CPP': 'C++', 'GO': 'GO', 'RUST': 'RUST'
+                    'SQL': 'SQL', 'HTTP': 'HTTP', 'NGINX': 'NGINX',
+                    'NASM': 'ASSEMBLY', 'ASM': 'ASSEMBLY',
+                    'C': 'C', 'CPP': 'C++', 'GO': 'GO', 'RUST': 'RUST',
+                    'TEXT': 'TERMINAL / OUTPUT', 'PLAINTEXT': 'TERMINAL / OUTPUT', 'NONE': 'TERMINAL / OUTPUT'
                 };
                 const displayLang = langMap[lang] || lang;
+                const isTerminalOutput = displayLang === 'TERMINAL / OUTPUT' || displayLang === 'BASH' || displayLang === 'POWERSHELL';
 
                 const wrapper = document.createElement('div');
-                wrapper.className = 'code-block-wrap';
+                wrapper.className = isTerminalOutput ? 'code-block-wrap code-block-terminal' : 'code-block-wrap';
 
                 const header = document.createElement('div');
                 header.className = 'code-block-header';
-                header.innerHTML = `
-                    <span class="code-block-lang"><i class="fa-solid fa-code text-cyan"></i> ${displayLang}</span>
-                    <button class="copy-code-btn" aria-label="Copy code block" onclick="copyCodeBlockText(this)">
-                        <i class="fa-regular fa-copy"></i> Copy
-                    </button>
-                `;
+
+                const langSpan = document.createElement('span');
+                langSpan.className = 'code-block-lang';
+                const langIcon = document.createElement('i');
+                langIcon.className = isTerminalOutput ? 'fa-solid fa-terminal text-cyan' : 'fa-solid fa-code text-cyan';
+                langSpan.appendChild(langIcon);
+                langSpan.appendChild(document.createTextNode(' ' + displayLang));
+
+                const copyButton = document.createElement('button');
+                copyButton.type = 'button';
+                copyButton.className = 'copy-code-btn';
+                copyButton.setAttribute('aria-label', 'Copy code block');
+                copyButton.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+                copyButton.addEventListener('click', () => copyCodeBlockText(copyButton));
+
+                header.appendChild(langSpan);
+                header.appendChild(copyButton);
 
                 pre.parentNode.insertBefore(wrapper, pre);
                 wrapper.appendChild(header);
                 wrapper.appendChild(pre);
             });
 
-            // Handle pre-existing copy buttons (e.g. from manual HTML)
+            // Handle pre-existing copy buttons
             articleBody.querySelectorAll('.copy-btn, .copy-code-btn').forEach(btn => {
-                if (!btn.getAttribute('onclick')) {
+                if (!btn.getAttribute('onclick') && !btn.dataset.boundCopy) {
+                    btn.dataset.boundCopy = '1';
                     btn.addEventListener('click', () => copyCodeBlockText(btn));
                 }
             });
@@ -607,32 +715,42 @@ layout: layouts/base.njk
             });
         }
 
-        // 3. Dynamic Table of Contents Generator + Live Scroll Spy Highlight
+        // 3. Dynamic Table of Contents Generator (Desktop Sidebar + Mobile Collapsible + Scroll Spy)
         const tocWidget = document.getElementById('toc-widget');
         const tocList = document.getElementById('toc-list');
         const tocCount = document.getElementById('toc-count');
+        const mobileTocWidget = document.getElementById('mobile-toc-widget');
+        const mobileTocList = document.getElementById('mobile-toc-list');
+        const mobileTocCount = document.getElementById('mobile-toc-count');
 
-        if (articleBody && tocList) {
-            const headings = articleBody.querySelectorAll('h2, h3');
-            if (headings.length === 0) {
+        if (articleBody && (tocList || mobileTocList)) {
+            const contentScope = articleBody.querySelector('.article-markdown-body, .article-blocks-container') || articleBody;
+            const rawHeadings = Array.from(contentScope.querySelectorAll('h2, h3, h4'))
+                .filter(h => !h.classList.contains('toc-ignore') && h.textContent.trim().length > 0);
+
+            if (rawHeadings.length === 0) {
                 if (tocWidget) tocWidget.style.display = 'none';
+                if (mobileTocWidget) mobileTocWidget.style.display = 'none';
             } else {
-                if (tocCount) tocCount.textContent = headings.length + ' sections';
-                
+                const countLabel = rawHeadings.length + (rawHeadings.length === 1 ? ' section' : ' sections');
+                if (tocCount) tocCount.textContent = countLabel;
+                if (mobileTocCount) mobileTocCount.textContent = countLabel;
+
+                const usedIds = new Set();
                 const tocLinks = [];
 
-                headings.forEach((h, idx) => {
-                    if (!h.id) {
-                        h.id = 'sec-' + idx + '-' + h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-                    }
-
+                const buildTocItem = (h, cleanText) => {
+                    const level = h.tagName.toLowerCase();
                     const li = document.createElement('li');
-                    li.className = 'toc-item ' + (h.tagName.toLowerCase() === 'h3' ? 'h3' : 'h2');
+                    li.className = 'toc-item ' + level;
 
                     const link = document.createElement('a');
                     link.href = '#' + h.id;
-                    link.innerHTML = `<i class="fa-solid fa-angle-right toc-bullet"></i> ${h.textContent.replace(/^#+\s*/, '')}`;
-                    
+                    const tocBullet = document.createElement('i');
+                    tocBullet.className = 'fa-solid fa-angle-right toc-bullet';
+                    link.appendChild(tocBullet);
+                    link.appendChild(document.createTextNode(' ' + cleanText));
+
                     link.addEventListener('click', (e) => {
                         e.preventDefault();
                         const target = document.getElementById(h.id);
@@ -641,12 +759,38 @@ layout: layouts/base.njk
                             const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
                             window.scrollTo({ top: targetPosition, behavior: 'smooth' });
                             history.pushState(null, null, '#' + h.id);
+                            if (mobileTocWidget && mobileTocWidget.open) {
+                                mobileTocWidget.open = false;
+                            }
                         }
                     });
 
                     li.appendChild(link);
-                    tocList.appendChild(li);
-                    tocLinks.push({ heading: h, link: link });
+                    return { li, link };
+                };
+
+                rawHeadings.forEach((h, idx) => {
+                    const cleanText = h.textContent.replace(/^#+\s*/, '').replace(/\s*#$/, '').trim();
+                    let baseId = h.id || ('sec-' + cleanText.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''));
+                    if (!baseId) baseId = 'sec-' + idx;
+                    let finalId = baseId;
+                    let suffix = 1;
+                    while (usedIds.has(finalId)) {
+                        finalId = baseId + '-' + suffix;
+                        suffix++;
+                    }
+                    usedIds.add(finalId);
+                    h.id = finalId;
+
+                    if (tocList) {
+                        const desktopItem = buildTocItem(h, cleanText);
+                        tocList.appendChild(desktopItem.li);
+                        tocLinks.push({ heading: h, link: desktopItem.link });
+                    }
+                    if (mobileTocList) {
+                        const mobileItem = buildTocItem(h, cleanText);
+                        mobileTocList.appendChild(mobileItem.li);
+                    }
                 });
 
                 // Scroll Spy for TOC active link
@@ -673,7 +817,7 @@ layout: layouts/base.njk
                     });
                 }, observerOptions);
 
-                headings.forEach(h => observer.observe(h));
+                rawHeadings.forEach(h => observer.observe(h));
             }
         }
 

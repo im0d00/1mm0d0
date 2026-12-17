@@ -1,10 +1,10 @@
 ---
 subtitle: Windows forensics, memory analysis, Splunk, and Velociraptor — what I
-  learned from BlueCapeSecurity DFIR certification.
+  learned from BlueCapeSecurity DFIR training.
 date: 2026-07-05
 updated: 2026-07-05
 excerpt: Windows forensics, memory analysis, Splunk, and Velociraptor — what I
-  learned from BlueCapeSecurity DFIR certification.
+  learned from BlueCapeSecurity DFIR training.
 emoji: 🔬
 layout: layouts/post.njk
 title: "Digital Forensics & Incident Response: A Hands-On Introduction"
@@ -25,16 +25,30 @@ featured: true
 pinned: true
 readingTime: 18
 content_blocks: []
+seo_title: "DFIR Introduction: Windows, Memory & Splunk | Aimad ul Islam"
+seo_description: "Hands-on introduction to Digital Forensics and Incident Response covering Windows artifacts, Volatility memory analysis, Splunk, and Velociraptor."
+article_format: "Practical Lab Walkthrough"
+related_projects:
+  - dfir-memory-disk-investigation
+  - soc-home-lab-splunk-snort
+related_labs:
+  - digital-forensics-cryptography-fundamentals
+  - windows-security-active-directory
+related_skills:
+  - Digital Forensics and Cryptography
+related_articles:
+  - the-silent-threat-in-your-living-room-analyzing-modem-malware-and-the-chuck-norris-botnet
+  - 100-free-security-tools-the-ultimate-verified-guide-for-ethical-hackers-and-forensic-investigators
 ---
 When a security breach occurs, the attackers leave digital footprints. Digital Forensics and Incident Response (DFIR) is the discipline of finding those footprints, preserving the evidence, and understanding exactly how the adversary operated so you can stop them and prevent future attacks.
 
-This guide is a write-up of everything I learned during my **BlueCapeSecurity DFIR Foundations & Techniques** certification. It covers the core tools and methodologies — from capturing memory dumps to hunting for malicious artifacts with Velociraptor.
+This guide is a write-up of everything I learned during my **BlueCapeSecurity DFIR Foundations & Techniques** training. It covers the core tools and methodologies — from capturing memory dumps to hunting for malicious artifacts with Velociraptor.
 
-> **My DFIR Certification:** This content is based on the professional training I completed through BlueCapeSecurity, covering the full incident response lifecycle, evidence acquisition, chain of custody, memory forensics, log analysis, and malware triage.
+> **Training Foundation:** This content is based on practical DFIR training completed through BlueCapeSecurity, covering the incident response lifecycle, evidence acquisition, chain of custody, memory forensics, log analysis, and malware triage.
 >
 > **Ethical & Legal Reminder:** The techniques shown here must only be used on systems you own or have explicit written permission to test. Unauthorized forensic activity is a criminal offence in almost all jurisdictions.
 
-### What is DFIR?
+## What is DFIR?
 
 DFIR is a combination of two disciplines: Digital Forensics and Incident Response. While often used interchangeably, they serve different purposes:
 
@@ -43,7 +57,7 @@ DFIR is a combination of two disciplines: Digital Forensics and Incident Respons
 
 Effective DFIR requires a blend of both: you need to stop the bleeding (IR) while preserving the evidence to understand the root cause (Forensics).
 
-### The DFIR Mindset: Order of Volatility
+## The DFIR Mindset: Order of Volatility
 
 One of the first rules in digital forensics is the Order of Volatility. This is the order in which you must collect evidence, starting with the most volatile (short-lived) data to the least volatile.
 
@@ -58,7 +72,7 @@ The standard order is:
 
 If you shut down a compromised computer to take an image of the hard drive, you lose the memory — which often contains running malicious processes, network connections, and encryption keys. That is why memory forensics is so vital.
 
-### Tool 1: Volatility (Memory Forensics)
+## Tool 1: Volatility (Memory Forensics)
 
 Volatility is the industry-standard framework for memory forensics. It analyzes a raw memory dump (usually a `.vmem` or `.raw` file) to extract running processes, open network connections, loaded drivers, and injected code.
 
@@ -87,7 +101,7 @@ vol -f memdump.mem windows.cmdline
 
 Memory forensics is incredibly powerful. Malware that actively runs in memory can be detected here before it even touches the disk, making it the first line of defense in a live response.
 
-### Tool 2: Autopsy (Disk Forensics)
+## Tool 2: Autopsy (Disk Forensics)
 
 Autopsy is an open-source, graphical forensic tool built on The Sleuth Kit. It is used to analyze disk images (created via tools like FTK Imager).
 
@@ -113,7 +127,7 @@ With Autopsy, you can:
 # 4. Export suspicious files for further analysis
 ```
 
-### Tool 3: Splunk (Log Analysis)
+## Tool 3: Splunk (Log Analysis)
 
 Splunk is a SIEM (Security Information and Event Management) powerhouse. It ingests massive amounts of log data (from Windows Event Logs, firewalls, servers, network devices) and allows you to search, correlate, and visualize the data.
 
@@ -139,7 +153,7 @@ index=firewall or index=sysmon
 | where dest_ip != "10.0.0.0/8" AND dest_ip != "192.168.0.0/16"
 ```
 
-### Tool 4: Velociraptor (Endpoint Detection)
+## Tool 4: Velociraptor (Endpoint Detection)
 
 Velociraptor is an advanced endpoint monitoring and EDR (Endpoint Detection and Response) platform. It is open-source and allows you to perform hunts across thousands of endpoints simultaneously.
 
@@ -164,7 +178,7 @@ FROM glob(globs="/Users/*/Downloads/*.exe")
 SELECT * FROM hunt_yara(rules="rule Suspicious { $s = /evil_script/ condition: $s }")
 ```
 
-### The Incident Response Playbook
+## The Incident Response Playbook
 
 Every SOC has an incident response playbook. It is the step-by-step guide that analysts follow during a breach. The SANS Institute defines the six phases of IR:
 
@@ -177,7 +191,7 @@ Every SOC has an incident response playbook. It is the step-by-step guide that a
 
 In the BlueCapeSecurity training, we simulated a ransomware containment drill, isolating a rogue machine and triaging a suspicious PowerShell process using the tools above.
 
-### My DFIR Lab Setup
+## My DFIR Lab Setup
 
 You don't need expensive hardware to practice DFIR. My current lab runs entirely on VirtualBox and consists of:
 
@@ -189,7 +203,7 @@ I practice by running malware samples (from safe sandboxes like Any.Run) on the 
 
 > **Start Small, Think Big:** You don't need a 10-node corporate network. A single Windows VM and a Kali VM are enough to start learning memory and disk forensics. The skills are universal — you can scale up to larger environments later.
 
-### Next Steps & Resources
+## Next Steps & Resources
 
 If you want to dive deeper into DFIR, here is what I recommend:
 

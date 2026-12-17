@@ -3,11 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if seo_title %}{{ seo_title }}{% elif title %}{% if "Aimad Ul Islam" in title %}{{ title }}{% else %}{{ title }} | Aimad Ul Islam{% endif %}{% else %}{{ settings.seo_title or settings.portfolio_name or "Aimad Ul Islam" }} | Cybersecurity Professional & Security Researcher{% endif %}</title>
-    <meta name="description" content="{{ seo_description or description or excerpt or summary or settings.seo_description or settings.website_description or 'Aimad Ul Islam — Cybersecurity Professional, SOC Specialist, Network Security Engineer & Technical Researcher' }}">
+    <title>{% if seo_title %}{{ seo_title }}{% elif title %}{% if "aimad" in (title | lower) %}{{ title }}{% else %}{{ title }} | Aimad ul Islam{% endif %}{% else %}{{ settings.seo_title or "Aimad ul Islam | Computer Science & Cybersecurity" }}{% endif %}</title>
+    <meta name="description" content="{{ seo_description or description or excerpt or summary or settings.seo_description or settings.website_description or 'Aimad ul Islam Khan (Aimad Security) — BSc Computer Science graduate focusing on network defense, SOC workflows, and DFIR.' }}">
     <meta name="theme-color" content="#080C1A">
-    <meta name="robots" content="{% if noindex or ('/404' in page.url) or ('/admin' in page.url) %}noindex, follow{% else %}index, follow{% endif %}">
-    <link rel="alternate" type="application/atom+xml" title="Aimad Ul Islam — Cybersecurity & Network Security Feed" href="https://aimadulislam.dpdns.org/feed.xml">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://formspree.io; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io;">
+    {% set curUrl = page.url or '' %}
+    {% set isNoIndexPage = noindex or ('/404' in curUrl) or ('/offline' in curUrl) or ('/admin' in curUrl) %}
+    <meta name="robots" content="{% if isNoIndexPage %}noindex, follow{% else %}index, follow{% endif %}">
+    <link rel="alternate" type="application/atom+xml" title="Aimad ul Islam — Cybersecurity Technical Feed" href="https://aimadulislam.dpdns.org/feed.xml">
 
     <!-- Search Engine & IndexNow Verifications -->
     {% if settings.google_search_console_verification %}
@@ -36,23 +40,31 @@
     {% set raw_img = og_image or featured_image or image or thumbnail or brand.og_image or settings.og_image or '/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg' %}
     {% set clean_img = raw_img | replace(r/^\/+/, "") %}
     {% set abs_og_image = raw_img if ('http://' in raw_img or 'https://' in raw_img) else ('https://aimadulislam.dpdns.org/' + clean_img) %}
+    {% set meta_title = seo_title or title or settings.seo_title or 'Aimad ul Islam | Computer Science & Cybersecurity' %}
+    {% if not seo_title and title and not ('aimad' in (title | lower)) %}
+      {% set meta_title = title + ' | Aimad ul Islam' %}
+    {% endif %}
+    {% set meta_description = seo_description or description or excerpt or summary or settings.seo_description or settings.website_description %}
+    {% set resolved_canonical = canonical_url or ('https://aimadulislam.dpdns.org' + curUrl) %}
 
     <!-- Open Graph & Meta -->
     <meta property="og:site_name" content="{{ settings.portfolio_name or 'Aimad Security' }}">
-    <meta property="og:title" content="{% if seo_title %}{{ seo_title }}{% elif title %}{% if 'Aimad' in title %}{{ title }}{% else %}{{ title }} | Aimad Security{% endif %}{% else %}{{ settings.seo_title or 'Aimad ul Islam | Cybersecurity Portfolio & Security Research' }}{% endif %}">
-    <meta property="og:description" content="{{ seo_description or description or excerpt or summary or settings.seo_description or settings.website_description }}">
-    <meta property="og:type" content="{% if layout == 'layouts/post.njk' %}article{% elif page.url == '/about/' %}profile{% else %}website{% endif %}">
-    <meta property="og:url" content="{{ canonical_url or ('https://aimadulislam.dpdns.org' + page.url) }}">
+    <meta property="og:title" content="{{ meta_title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:type" content="{% if layout == 'layouts/post.njk' %}article{% elif curUrl == '/about/' %}profile{% else %}website{% endif %}">
+    <meta property="og:url" content="{{ resolved_canonical }}">
     <meta property="og:image" content="{{ abs_og_image }}">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{% if seo_title %}{{ seo_title }}{% elif title %}{% if 'Aimad' in title %}{{ title }}{% else %}{{ title }} | Aimad Security{% endif %}{% else %}{{ settings.seo_title or 'Aimad ul Islam | Cybersecurity Portfolio & Security Research' }}{% endif %}">
-    <meta name="twitter:description" content="{{ seo_description or description or excerpt or summary or settings.seo_description or settings.website_description }}">
+    <meta name="twitter:title" content="{{ meta_title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
     <meta name="twitter:image" content="{{ abs_og_image }}">
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="{{ canonical_url or ('https://aimadulislam.dpdns.org' + page.url) }}">
+    {% if not isNoIndexPage %}
+    <link rel="canonical" href="{{ resolved_canonical }}">
+    {% endif %}
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -64,28 +76,23 @@
         "Aimad ul Islam",
         "Aimad Security",
         "Aimad Khan",
-        "im0d00"
+        "AIMADULISLAM"
       ],
       "url": "https://aimadulislam.dpdns.org/",
       "image": "{{ abs_og_image }}",
-      "jobTitle": "Cybersecurity Specialist & Network Security Researcher",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Aimad Security",
-        "url": "https://aimadulislam.dpdns.org/"
-      },
-      "description": {{ (settings.website_description or "Aimad ul Islam Khan (Aimad Security) — Cybersecurity student, SOC analyst, and network security engineering portfolio.") | dump | safe }},
+      "jobTitle": "BSc Computer Science Graduate — Cybersecurity & Network Security",
+      "description": {{ (settings.website_description or "Aimad ul Islam Khan (Aimad Security) — BSc Computer Science graduate focusing on network defense, SOC workflows, and DFIR.") | dump | safe }},
       "knowsAbout": [
         "Cybersecurity",
-        "Network Security",
+        "Network Security & Reconnaissance",
+        "Vulnerability Assessment",
+        "Web Application Security",
+        "Active Directory Security",
         "Digital Forensics & Incident Response (DFIR)",
         "Security Operations Center (SOC)",
-        "Ethical Hacking",
-        "Penetration Testing",
-        "Linux System Administration",
-        "Python Security Automation",
-        "Splunk Enterprise & SIEM Triage",
-        "Cisco Networking & Routing"
+        "Packet Analysis",
+        "Linux System Hardening",
+        "Python & Bash Security Automation"
       ],
       "alumniOf": {
         "@type": "EducationalOrganization",
@@ -95,7 +102,7 @@
       "hasCredential": [
         {
           "@type": "EducationalOccupationalCredential",
-          "name": "Cisco Learn-A-Thon 2026 Achievement",
+          "name": "Cisco Learn-A-Thon 2026 Achievement Award",
           "credentialCategory": "badge",
           "recognizedBy": {
             "@type": "Organization",
@@ -126,21 +133,39 @@
           "credentialCategory": "certificate",
           "recognizedBy": {
             "@type": "Organization",
-            "name": "Linux Professional Institute & Cisco NetAcad"
+            "name": "Linux Professional Institute & Cisco Networking Academy"
           }
         },
         {
           "@type": "EducationalOccupationalCredential",
-          "name": "Ethical Hacker",
-          "credentialCategory": "certificate",
+          "name": "Cisco Ethical Hacker (NetAcad Course Certificate)",
+          "credentialCategory": "course certificate",
           "recognizedBy": {
             "@type": "Organization",
             "name": "Cisco Networking Academy"
           }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Digital Forensics & Incident Response (DFIR) Training",
+          "credentialCategory": "training",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "BlueCapeSecurity"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Mastercard Cybersecurity Job Simulation",
+          "credentialCategory": "simulation",
+          "recognizedBy": {
+            "@type": "Organization",
+            "name": "Mastercard / Forage"
+          }
         }
       ],
       "sameAs": [
-        "https://github.com/im0d00",
+        "https://github.com/AIMADULISLAM",
         "{{ settings.linkedin_url or 'https://linkedin.com/in/aimad-ulislam' }}",
         "{{ settings.x_url or 'https://x.com/aimadulislam' }}",
         "{{ settings.youtube_url or 'https://youtube.com/@aimadulislam' }}"
@@ -153,7 +178,7 @@
       "@type": "WebSite",
       "@id": "https://aimadulislam.dpdns.org/#website",
       "name": "Aimad ul Islam",
-      "alternateName": ["Aimad Security", "Aimad ul Islam Khan Portfolio & Research"],
+      "alternateName": ["Aimad Security", "Aimad ul Islam Khan Portfolio"],
       "url": "https://aimadulislam.dpdns.org/",
       "author": {
         "@type": "Person",
@@ -167,7 +192,7 @@
       }
     }
     </script>
-    {% if page.url == "/about/" %}
+    {% if curUrl == "/about/" %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -177,22 +202,22 @@
         "name": "Aimad ul Islam Khan",
         "alternateName": ["Aimad ul Islam", "Aimad Security"],
         "url": "https://aimadulislam.dpdns.org/about/",
-        "jobTitle": "Cybersecurity Specialist & Network Security Researcher"
+        "jobTitle": "BSc Computer Science Graduate — Cybersecurity & Network Security"
       }
     }
     </script>
-    {% elif page.url == "/contact/" %}
+    {% elif curUrl == "/contact/" %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ContactPage",
       "name": "Contact Aimad ul Islam Khan | Aimad Security",
       "url": "https://aimadulislam.dpdns.org/contact/",
-      "description": "Secure communication channels and incident reporting desk for Aimad ul Islam Khan."
+      "description": "Direct contact email, GitHub, LinkedIn, and inquiry form for Aimad ul Islam Khan."
     }
     </script>
     {% endif %}
-    {% if page.url and page.url != "/" %}
+    {% if curUrl and curUrl != "/" and not isNoIndexPage %}
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -207,15 +232,15 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": {% if "/posts/" in page.url or "/blog/" in page.url %}"Blog"{% elif "/projects/" in page.url %}"Projects"{% elif "/labs/" in page.url %}"Labs"{% elif "/research/" in page.url %}"Research"{% elif "/downloads/" in page.url %}"Downloads"{% elif "/resources/" in page.url %}"Resources"{% elif "/about/" in page.url %}"About"{% elif "/contact/" in page.url %}"Contact"{% else %}{{ (title or "Page") | dump | safe }}{% endif %},
-          "item": {% if "/posts/" in page.url or "/blog/" in page.url %}"https://aimadulislam.dpdns.org/blog/"{% elif "/projects/" in page.url %}"https://aimadulislam.dpdns.org/projects/"{% elif "/labs/" in page.url %}"https://aimadulislam.dpdns.org/labs/"{% elif "/research/" in page.url %}"https://aimadulislam.dpdns.org/research/"{% elif "/downloads/" in page.url %}"https://aimadulislam.dpdns.org/downloads/"{% elif "/resources/" in page.url %}"https://aimadulislam.dpdns.org/resources/"{% elif "/about/" in page.url %}"https://aimadulislam.dpdns.org/about/"{% elif "/contact/" in page.url %}"https://aimadulislam.dpdns.org/contact/"{% else %}"https://aimadulislam.dpdns.org{{ page.url }}"{% endif %}
+          "name": {% if "/posts/" in curUrl or "/blog/" in curUrl or "/category/" in curUrl %}"Blog"{% elif "/projects/" in curUrl %}"Projects"{% elif "/labs/" in curUrl %}"Labs"{% elif "/research/" in curUrl %}"Research"{% elif "/downloads/" in curUrl %}"Downloads"{% elif "/resources/" in curUrl %}"Resources"{% elif "/about/" in curUrl %}"About"{% elif "/contact/" in curUrl %}"Contact"{% else %}{{ (title or "Page") | dump | safe }}{% endif %},
+          "item": {% if "/posts/" in curUrl or "/blog/" in curUrl or "/category/" in curUrl %}"https://aimadulislam.dpdns.org/blog/"{% elif "/projects/" in curUrl %}"https://aimadulislam.dpdns.org/projects/"{% elif "/labs/" in curUrl %}"https://aimadulislam.dpdns.org/labs/"{% elif "/research/" in curUrl %}"https://aimadulislam.dpdns.org/research/"{% elif "/downloads/" in curUrl %}"https://aimadulislam.dpdns.org/downloads/"{% elif "/resources/" in curUrl %}"https://aimadulislam.dpdns.org/resources/"{% elif "/about/" in curUrl %}"https://aimadulislam.dpdns.org/about/"{% elif "/contact/" in curUrl %}"https://aimadulislam.dpdns.org/contact/"{% else %}"https://aimadulislam.dpdns.org{{ curUrl }}"{% endif %}
         }
-        {% if page.url != "/blog/" and page.url != "/projects/" and page.url != "/labs/" and page.url != "/research/" and page.url != "/downloads/" and page.url != "/resources/" and page.url != "/about/" and page.url != "/contact/" %},
+        {% if curUrl != "/blog/" and curUrl != "/projects/" and curUrl != "/labs/" and curUrl != "/research/" and curUrl != "/downloads/" and curUrl != "/resources/" and curUrl != "/about/" and curUrl != "/contact/" %},
         {
           "@type": "ListItem",
           "position": 3,
           "name": {{ (title or "Item") | dump | safe }},
-          "item": "https://aimadulislam.dpdns.org{{ page.url }}"
+          "item": "https://aimadulislam.dpdns.org{{ curUrl }}"
         }
         {% endif %}
       ]
@@ -229,17 +254,28 @@
       "@type": "BlogPosting",
       "headline": {{ (title or "") | dump | safe }},
       "description": {{ (seo_description or description or excerpt or summary or "") | dump | safe }},
-      "image": {{ (og_image or featured_image or image or thumbnail or brand.og_image or settings.og_image or "/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg") | dump | safe }},
+      "image": {{ abs_og_image | dump | safe }},
+      {% if categories and categories.length > 0 %}
+      "articleSection": {{ categories | dump | safe }},
+      {% endif %}
+      {% if tags and tags.length > 0 %}
+      "keywords": {{ tags | dump | safe }},
+      {% endif %}
       "author": {
         "@type": "Person",
-        "name": {{ (author or settings.author or "Aimad ul Islam") | dump | safe }},
+        "name": {{ (author or settings.author or "Aimad ul Islam Khan") | dump | safe }},
         "url": "https://aimadulislam.dpdns.org/about/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Aimad ul Islam Khan",
+        "url": "https://aimadulislam.dpdns.org/"
       },
       "datePublished": "{{ date | htmlDateString }}",
       "dateModified": "{{ (updated or last_updated or date) | htmlDateString }}",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://aimadulislam.dpdns.org{{ page.url }}"
+        "@id": "https://aimadulislam.dpdns.org{{ curUrl }}"
       }
     }
     </script>
@@ -251,10 +287,10 @@
       "name": {{ (title or "") | dump | safe }},
       "description": {{ (description or excerpt or "") | dump | safe }},
       "programmingLanguage": {{ (technologies[0] or "Python") | dump | safe }},
-      "codeRepository": {{ (github_link or settings.default_repo_url or settings.public_github_url or settings.github_url or "https://github.com/im0d00") | dump | safe }},
+      "codeRepository": {{ (github_link or settings.default_repo_url or settings.public_github_url or settings.github_url or "https://github.com/AIMADULISLAM") | dump | safe }},
       "author": {
         "@type": "Person",
-        "name": {{ (author or "Aimad ul Islam") | dump | safe }},
+        "name": {{ (author or "Aimad ul Islam Khan") | dump | safe }},
         "url": "https://aimadulislam.dpdns.org/about/"
       }
     }
@@ -265,13 +301,15 @@
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": {{ (title or name or "") | dump | safe }},
-      "description": {{ (description or "") | dump | safe }},
+      "description": {{ (seo_description or description or summary or "") | dump | safe }},
+      "about": {{ (category or platform or "Cybersecurity Lab") | dump | safe }},
+      "keywords": {{ (lab_tools or (tools | labTools)) | dump | safe }},
       "author": {
         "@type": "Person",
         "name": "Aimad ul Islam Khan",
         "url": "https://aimadulislam.dpdns.org/about/"
       },
-      "url": "https://aimadulislam.dpdns.org{{ page.url }}"
+      "url": "https://aimadulislam.dpdns.org{{ curUrl }}"
     }
     </script>
     {% elif layout == "layouts/research.njk" %}
@@ -302,7 +340,7 @@
         "name": "Aimad ul Islam Khan",
         "url": "https://aimadulislam.dpdns.org/about/"
       },
-      "url": "https://aimadulislam.dpdns.org{{ page.url }}"
+      "url": "https://aimadulislam.dpdns.org{{ curUrl }}"
     }
     </script>
     {% endif %}
@@ -395,18 +433,6 @@
         </div>
     </div>
 
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
     <script src="/js/main.js"></script>
-    <script>
-      if (window.netlifyIdentity) {
-        window.netlifyIdentity.on("init", function(user) {
-          if (!user) {
-            window.netlifyIdentity.on("login", function() {
-              document.location.href = "/admin/";
-            });
-          }
-        });
-      }
-    </script>
 </body>
 </html>

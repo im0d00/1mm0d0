@@ -1,46 +1,40 @@
 {
   "items": [
     {
-      "name": "SOC & Security Operations",
+      "name": "SOC & Security Monitoring",
       "icon": "fa-solid fa-chart-line",
-      "description": "Continuous security monitoring, event log analysis, threat triage, SIEM dashboard creation, and operational alert response.",
-      "skill_percentage": 88,
-      "experience_level": "Advanced"
+      "description": "Event log inspection, SIEM dashboarding in Splunk, Snort alert rules, and triage workflow practice.",
+      "focus_tag": "Home Lab & Study"
     },
     {
       "name": "Digital Forensics & Incident Response (DFIR)",
       "icon": "fa-solid fa-microscope",
-      "description": "Evidence collection, chain of custody preservation, memory forensics, artifact extraction, disk timeline reconstruction, and incident reporting.",
-      "skill_percentage": 90,
-      "experience_level": "Advanced"
+      "description": "Memory dump inspection with Volatility 3, disk artifact triage in Autopsy, and incident timeline reconstruction.",
+      "focus_tag": "BlueCape DFIR & Labs"
     },
     {
-      "name": "Network Security & Infrastructure",
+      "name": "Network Security & Packet Analysis",
       "icon": "fa-solid fa-network-wired",
-      "description": "Designing secure network topologies, configuring firewalls, setting up IDS/IPS rules, VPN tunnels, VLAN isolation, and Packet inspection.",
-      "skill_percentage": 92,
-      "experience_level": "Expert"
+      "description": "Deep packet analysis in Wireshark, multi-VLAN Packet Tracer topologies, ACLs, and IDS rule tuning.",
+      "focus_tag": "Cisco NetAcad & Labs"
     },
     {
-      "name": "Ethical Hacking & Penetration Testing",
+      "name": "Ethical Hacking & Assessment",
       "icon": "fa-solid fa-user-ninja",
-      "description": "Systematic vulnerability assessment, service enumeration, web application security testing, exploitation, and remediation guidance.",
-      "skill_percentage": 85,
-      "experience_level": "Advanced"
+      "description": "Authorized lab enumeration with Nmap, Burp Suite, and Metasploit paired with Linux/web hardening.",
+      "focus_tag": "Controlled Lab Environments"
     },
     {
-      "name": "Threat Intelligence & OSINT",
+      "name": "Linux Administration & Scripting",
+      "icon": "fa-brands fa-linux",
+      "description": "System hardening, service permissions, Bash automation scripts, and Python Scapy packet utilities.",
+      "focus_tag": "Open-Source Tooling"
+    },
+    {
+      "name": "OSINT & Threat Awareness",
       "icon": "fa-solid fa-eye",
-      "description": "Open-source intelligence gathering, domain and IP reputation analysis, IOC tracking, and threat actor profiling.",
-      "skill_percentage": 82,
-      "experience_level": "Intermediate"
-    },
-    {
-      "name": "Cloud Security & Automation",
-      "icon": "fa-solid fa-cloud",
-      "description": "Automating security checks, monitoring cloud workloads, securing API endpoints, and implementing basic IAM policies.",
-      "skill_percentage": 80,
-      "experience_level": "Intermediate"
+      "description": "Search operator reconnaissance, indicator verification, and structured defensive security documentation.",
+      "focus_tag": "Applied Study"
     }
   ]
 }

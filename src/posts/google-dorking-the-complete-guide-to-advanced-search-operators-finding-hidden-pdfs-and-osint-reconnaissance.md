@@ -58,17 +58,24 @@ seo_description: Master Google Dorking with 30+ advanced search operators. Learn
   reconnaissance ethically.
 og_image: /images/cybersecurity-search-operations.png
 layout: layouts/post.njk
+article_format: "Security Tool Guide"
 related_tools:
   - Kali Linux
   - Recon-ng
   - Maltego
   - theHarvester
 related_projects:
-  - OSINT Reconnaissance Toolkit
+  - ethical-hacking-assessment-labs
 related_labs:
-  - Cybersecurity Home Lab
-related_posts:
-  - "100 Free Security Tools: The Ultimate Verified Guide"
+  - network-reconnaissance-enumeration
+  - web-application-security-testing
+related_skills:
+  - Network Security and Reconnaissance
+  - Web Application Security
+related_articles:
+  - 100-free-security-tools-the-ultimate-verified-guide-for-ethical-hackers-and-forensic-investigators
+  - web-security-for-developers-the-complete-guide-to-building-secure-websites
+imageAlt: "Cybersecurity OSINT illustration depicting search operators, indexed document auditing, and defensive reconnaissance"
 ---
 ## Introduction: What is Google Dorking?
 
@@ -1126,4 +1133,4 @@ site:pastebin.com "yourdomain.com" password
 
 
 
-<p><strong>Author:</strong> Aimad Ul Islam — Cybersecurity Student, Cisco Ethical Hacker Certified, Blue Cape DFIR Certified.</p>
+<p><strong>Author:</strong> Aimad ul Islam — BSc Computer Science Graduate, Cisco Ethical Hacker Course Certificate &amp; BlueCapeSecurity DFIR Training.</p>

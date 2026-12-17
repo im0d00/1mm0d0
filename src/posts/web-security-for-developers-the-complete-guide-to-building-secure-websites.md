@@ -11,7 +11,7 @@ excerpt: Discover the most critical web vulnerabilities—SQL injection,
   against them with practical code examples and modern security best practices.
 thumbnail: /images/chatgpt-image-sep-18-2026-02_36_36-am.png
 image: /images/chatgpt-image-sep-18-2026-02_36_36-am.png
-imageAlt: ""
+imageAlt: "Web application security defense diagram covering SQL injection, XSS, CSRF, and authentication hardening"
 emoji: 🛡️
 difficulty: Intermediate
 categories:
@@ -36,6 +36,19 @@ views: 120
 likes: 24
 og_image: /images/chatgpt-image-sep-18-2026-02_36_36-am.png
 layout: layouts/post.njk
+seo_title: "Web Security for Developers: OWASP Defense Guide | Aimad ul Islam"
+seo_description: "Practical developer guide to preventing SQL injection, XSS, CSRF, and session hijacking with secure coding patterns and defense controls."
+article_format: "Technical Tutorial"
+related_projects:
+  - ethical-hacking-assessment-labs
+related_labs:
+  - web-application-security-testing
+  - vulnerability-assessment
+related_skills:
+  - Web Application Security
+related_articles:
+  - google-dorking-the-complete-guide-to-advanced-search-operators-finding-hidden-pdfs-and-osint-reconnaissance
+  - metasploitable-complete-guide
 ---
 
 <p>The web is a wild place. It's easy to get the impression that the internet was designed very deliberately by experts and that everything works as it does for a good reason. In fact, the evolution of the internet has been rapid and haphazard.</p>
@@ -616,4 +629,4 @@ factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
 
 <hr>
 
-<p><strong>Author:</strong> Aimad Ul Islam — Cybersecurity Student, Cisco Ethical Hacker Certified, Blue Cape DFIR Certified.</p>
+<p><strong>Author:</strong> Aimad ul Islam — BSc Computer Science Graduate, Cisco Ethical Hacker Course Certificate &amp; BlueCapeSecurity DFIR Training.</p>

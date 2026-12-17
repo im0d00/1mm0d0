@@ -10,6 +10,18 @@ categories: ["Programming", "Cybersecurity"]
 tags: ["python", "automation", "security-scripting", "penetration-testing", "tools"]
 readingTime: 14
 emoji: "🐍"
+seo_title: "Python for Security Automation Scripting | Aimad ul Islam"
+seo_description: "Build practical cybersecurity automation tools in Python from scratch, including port scanners, socket utilities, and enumeration scripts."
+article_format: "Technical Tutorial"
+related_projects:
+  - automated-python-pcap-analyzer
+related_labs:
+  - network-reconnaissance-enumeration
+related_skills:
+  - Security Development and Analysis
+related_articles:
+  - educational-keylogger-guide
+  - python-backdoor-injection
 ---
 
 ## Introduction

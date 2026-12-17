@@ -10,6 +10,19 @@ categories: ["Cybersecurity", "Linux", "Tutorials"]
 tags: ["kali-linux", "virtualbox", "ethical-hacking", "lab-setup", "beginners"]
 readingTime: 12
 emoji: "🐉"
+seo_title: "Kali Linux Beginner Setup Guide (VirtualBox Lab) | Aimad ul Islam"
+seo_description: "Complete beginner guide to setting up Kali Linux, Metasploitable 2, and DVWA inside VirtualBox for safe local cybersecurity lab practice."
+article_format: "Practical Lab Walkthrough"
+related_projects:
+  - ethical-hacking-assessment-labs
+related_labs:
+  - linux-security-system-enumeration
+  - web-application-security-testing
+related_skills:
+  - Linux and Windows Security
+related_articles:
+  - home-lab-setup
+  - linux-essentials-guide
 ---
 
 ## Introduction

@@ -52,18 +52,24 @@ seo_description: Discover 100 verified, actively-maintained free security tools
   tool tested and updated for 2026.
 og_image: /images/chatgpt-image-sep-13-2026-11_47_13-pm.png
 canonical_url: https://aimadulislam.dpdns.org/posts/100-free-security-tools-the-ultimate-verified-guide-for-ethical-hackers-and-forensic-investigators/
+article_format: "Security Tool Guide"
 related_tools:
   - Kali Linux
   - VirtualBox
   - Metasploitable 2
   - DVWA
 related_projects:
-  - Home Lab Setup
-  - DFIR Lab
+  - dfir-memory-disk-investigation
+  - soc-home-lab-splunk-snort
 related_labs:
-  - Cybersecurity Home Lab on a Budget
-related_posts:
-  - "Digital Forensics & Incident Response: A Hands-On Introduction"
+  - network-reconnaissance-enumeration
+  - digital-forensics-cryptography-fundamentals
+related_skills:
+  - Digital Forensics and Cryptography
+  - Vulnerability Assessment
+related_articles:
+  - dfir-introduction
+  - nmap-complete-guide
 ---
 ## Introduction
 

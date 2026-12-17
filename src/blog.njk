@@ -1,8 +1,8 @@
 ---
 layout: layouts/base.njk
-title: "Cybersecurity Technical Blog & Writeups | Aimad ul Islam"
-seo_title: "Cybersecurity Technical Blog & Writeups | Aimad ul Islam"
-seo_description: "In-depth technical writeups on Digital Forensics & Incident Response (DFIR), SOC operations, malware evasion, network security, and ethical hacking by Aimad ul Islam Khan."
+title: "Cybersecurity Technical Blog & Knowledge Base | Aimad ul Islam"
+seo_title: "Cybersecurity Technical Blog & Knowledge Base | Aimad ul Islam"
+seo_description: "Technical cybersecurity articles, tool guides, DFIR walkthroughs, OSINT methodologies, and controlled lab notes by Aimad ul Islam Khan."
 canonical_url: "https://aimadulislam.dpdns.org/blog/"
 ---
 
@@ -10,24 +10,40 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
 <section id="blog-hero" aria-labelledby="blog-hero-title">
   <canvas id="blog-hero-canvas" aria-hidden="true"></canvas>
   <div class="blog-hero-inner container">
-    <div class="blog-hero-eye"><i class="fa-solid fa-terminal"></i> Security Operations & Technical Journal</div>
+    <div class="blog-hero-eye"><i class="fa-solid fa-terminal"></i> Technical Knowledge Base &amp; Security Journal</div>
     <h1 class="blog-hero-title" id="blog-hero-title">
-      Cybersecurity <span class="accent">Knowledge Vault</span>
+      Cybersecurity <span class="accent">Technical Blog</span>
     </h1>
-    <p class="blog-hero-sub">In-depth technical writeups on Digital Forensics & Incident Response (DFIR), SOC operations, network security, Linux hardening, and ethical hacking.</p>
+    <p class="blog-hero-sub">
+      Technical tutorials, DFIR investigations, network &amp; Linux administration guides, security tool references, and controlled lab walkthroughs documented from hands-on study.
+    </p>
+    <div style="display:flex; justify-content:center; gap:0.85rem; flex-wrap:wrap; margin-bottom:2rem;">
+      <a href="#articles-section" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Browse All {{ collections.posts.length }} Articles</a>
+      <a href="/feed.xml" target="_blank" rel="noopener noreferrer" class="btn btn-outline"><i class="fa-solid fa-rss"></i> Atom / RSS Feed</a>
+    </div>
 
     <!-- Search & Filter Controls -->
     <div class="search-filter-container card">
       <div class="search-wrap" role="search">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="blog-search" placeholder="Search writeups by title, CVE, tool, tag, or topic..." autocomplete="off" aria-label="Search blog posts"/>
+        <input type="search" id="blog-search" placeholder="Search titles, tools, tags, or article content..." autocomplete="off" aria-label="Search blog articles"/>
       </div>
 
-      <div class="filter-controls-row">
+      <div class="filter-controls-row" style="margin-top:1.1rem; display:flex; flex-wrap:wrap; justify-content:center; gap:0.85rem; align-items:center;">
+        <div class="filter-group">
+          <label for="year-select"><i class="fa-regular fa-calendar"></i> Year:</label>
+          <select id="year-select" class="cyber-select" aria-label="Filter by publication year">
+            <option value="all">All Dates</option>
+            {% for yr in collections.postYears %}
+            <option value="{{ yr }}">{{ yr }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
         <div class="filter-group">
           <label for="difficulty-select"><i class="fa-solid fa-layer-group"></i> Level:</label>
-          <select id="difficulty-select" class="cyber-select">
-            <option value="all">All Difficulties</option>
+          <select id="difficulty-select" class="cyber-select" aria-label="Filter by technical difficulty">
+            <option value="all">All Levels</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
@@ -36,25 +52,29 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
         </div>
 
         <div class="filter-group">
-          <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort By:</label>
-          <select id="sort-select" class="cyber-select">
+          <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort:</label>
+          <select id="sort-select" class="cyber-select" aria-label="Sort articles">
             <option value="newest">Newest Published</option>
             <option value="oldest">Oldest First</option>
             <option value="readtime">Reading Time</option>
             <option value="title">Title (A-Z)</option>
           </select>
         </div>
+
+        <button type="button" id="blog-clear-btn" class="btn btn-ghost btn-xs" style="display:none; border-color:rgba(0,212,255,0.35); color:var(--cyan);" aria-label="Clear all active search and filter criteria">
+          <i class="fa-solid fa-filter-circle-xmark"></i> Clear All Filters
+        </button>
       </div>
     </div>
 
-    <!-- Category Pills with Auto Counts -->
-    <div id="categories-bar" class="categories-bar-wrapper">
+    <!-- Category Pills with Dynamic Counts (Zero Empty Categories) -->
+    <div id="categories-bar" class="categories-bar-wrapper" style="margin-top:1.25rem; border-radius:var(--radius); border:1px solid var(--border);">
       <div class="categories-scroll" role="list">
-        <button class="cat-btn active" data-cat="all" role="listitem">
-          <i class="fa-solid fa-border-all fa-xs"></i> All Writeups <span class="cat-count">({{ collections.posts.length }})</span>
+        <button type="button" class="cat-btn active" data-cat="all" role="listitem">
+          <i class="fa-solid fa-border-all fa-xs"></i> All Articles <span class="cat-count">({{ collections.posts.length }})</span>
         </button>
         {% for cat in collections.categories %}
-        <button class="cat-btn" data-cat="{{ cat }}" role="listitem">
+        <button type="button" class="cat-btn" data-cat="{{ cat }}" role="listitem">
           <i class="fa-solid fa-folder-open fa-xs"></i> {{ cat }} <span class="cat-count">({{ collections.categoryCounts[cat] or 1 }})</span>
         </button>
         {% endfor %}
@@ -66,46 +86,53 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
 <!-- MAIN CONTENT -->
 <div class="container">
   <!-- FEATURED ARTICLE SECTION -->
-  <section class="featured-section">
+  <section class="featured-section" aria-label="Featured Article">
     <div class="articles-section-title">
-      <i class="fa-solid fa-star text-cyan"></i> Featured Technical Writeup
+      <i class="fa-solid fa-star text-cyan"></i> Featured Article
     </div>
     <div id="featured-post-wrap">
       {% set featuredPost = collections.featuredPosts | first or collections.posts | head(1) | first %}
       {% if featuredPost %}
-      <article class="featured-post card" onclick="window.location='{{ featuredPost.url }}'">
+      <article class="featured-post card">
         <div class="card-glow"></div>
-        <div class="featured-img-wrap">
+        <a href="{{ featuredPost.url }}" class="featured-img-wrap" style="display:block;" aria-label="Read featured article {{ featuredPost.data.title }}">
           {% if featuredPost.data.image or featuredPost.data.thumbnail %}
-          <img src="{{ featuredPost.data.image or featuredPost.data.thumbnail }}" alt="{{ featuredPost.data.title }}" loading="lazy" onerror="this.onerror=null; this.src='/images/file_000000000d8c720780e6dc16033e558d.png';"/>
+          <img src="{{ featuredPost.data.image or featuredPost.data.thumbnail }}" alt="{{ featuredPost.data.imageAlt or featuredPost.data.title }}" loading="lazy" width="720" height="405" onerror="this.onerror=null; this.src='/images/file_000000000d8c720780e6dc16033e558d.png';"/>
           {% else %}
-          <div class="featured-img-placeholder">
-            <i class="fa-solid fa-shield-virus"></i>
-            <span class="placeholder-emoji">{{ featuredPost.data.emoji or '📄' }}</span>
+          <div class="featured-img-placeholder" style="height:100%; min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.6rem; background:linear-gradient(135deg, rgba(0,212,255,0.07), rgba(124,58,237,0.08));">
+            <span class="placeholder-emoji" style="font-size:3rem;" aria-hidden="true">{{ featuredPost.data.emoji or '🛡️' }}</span>
           </div>
           {% endif %}
           <div class="featured-img-overlay"></div>
-          <span class="featured-badge"><i class="fa-solid fa-fire"></i> FEATURED</span>
-        </div>
+          <span class="featured-badge"><i class="fa-solid fa-star"></i> FEATURED</span>
+        </a>
         <div class="featured-content">
           <div>
-            <div class="featured-cat-row">
-              {% for cat in featuredPost.data.categories %}
+            <div class="featured-cat-row" style="display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem;">
+              {% for cat in featuredPost.data.categories | head(3) %}
               <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ cat }}</span>
               {% endfor %}
+              {% if featuredPost.data.article_format %}
+              <span class="tag tag-net">{{ featuredPost.data.article_format }}</span>
+              {% endif %}
               <span class="tag tag-tut"><i class="fa-solid fa-gauge-high"></i> {{ featuredPost.data.difficulty or "Intermediate" }}</span>
             </div>
-            <h2 class="featured-title">{{ featuredPost.data.title }}</h2>
+            <h2 class="featured-title"><a href="{{ featuredPost.url }}" style="color:inherit; text-decoration:none;">{{ featuredPost.data.title }}</a></h2>
             <p class="featured-excerpt">{{ featuredPost.data.excerpt or featuredPost.data.subtitle }}</p>
           </div>
           <div class="featured-meta">
-            <span class="meta-item"><i class="fa-solid fa-user-astronaut"></i> {{ featuredPost.data.author or "Aimad Ul Islam" }}</span>
+            <span class="meta-item"><i class="fa-solid fa-user-shield"></i> {{ featuredPost.data.author or "Aimad ul Islam" }}</span>
             <span class="meta-item"><i class="fa-regular fa-calendar"></i> {{ featuredPost.date | readableDate }}</span>
-            <span class="meta-item"><i class="fa-regular fa-clock"></i> {{ featuredPost.data.readingTime or 10 }} min read</span>
-            <a href="{{ featuredPost.url }}" class="btn btn-sm btn-cyan ml-auto"><i class="fa-solid fa-book-open"></i> Read Full Guide</a>
+            <span class="meta-item"><i class="fa-regular fa-clock"></i> {{ featuredPost | postReadingTime }} min read</span>
+            <a href="{{ featuredPost.url }}" class="btn btn-primary" style="margin-left:auto; padding:0.5rem 1rem; font-size:0.72rem;"><i class="fa-solid fa-book-open"></i> Read Article</a>
           </div>
         </div>
       </article>
+      {% else %}
+      <div class="card" style="padding:2.5rem; text-align:center; color:var(--muted);">
+        <i class="fa-solid fa-newspaper fa-2x text-cyan" style="margin-bottom:0.75rem;"></i>
+        <p style="margin:0;">Featured articles will appear here once posts are published.</p>
+      </div>
       {% endif %}
     </div>
   </section>
@@ -113,53 +140,64 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
   <!-- ARTICLES GRID SECTION -->
   <section id="articles-section" class="articles-main-section">
     <div class="blog-layout">
-      <!-- Main Articles Grid -->
-      <div class="articles-column">
-        <div class="section-flex-header">
-          <h2 class="articles-section-title"><i class="fa-solid fa-newspaper"></i> All Published Guides</h2>
-          <span class="posts-count-badge" id="posts-count">{{ collections.posts.length }} Articles</span>
+      <div class="articles-column" style="min-width:0;">
+        <div class="section-flex-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.5rem;">
+          <h2 class="articles-section-title" style="margin-bottom:0; flex:1;"><i class="fa-solid fa-newspaper"></i> Published Technical Articles</h2>
+          <span class="posts-count-badge" id="posts-count" style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--cyan); background:rgba(0,212,255,0.08); border:1px solid var(--border); padding:0.25rem 0.7rem; border-radius:4px;">{{ collections.posts.length }} Articles</span>
         </div>
 
         <div id="articles-grid" class="articles-grid">
           {% for post in collections.posts %}
-          <article class="card article-card" 
-                   data-categories="{{ post.data.categories | join(',') | lower }}" 
+          <article class="card article-card"
+                   style="display:flex; flex-direction:column;"
+                   data-categories="{{ (post.data.categories or []) | join(',') | lower }}"
                    data-title="{{ post.data.title | lower }}"
                    data-excerpt="{{ (post.data.excerpt or post.data.subtitle or '') | lower }}"
                    data-tags="{{ (post.data.tags or []) | join(',') | lower }}"
+                   data-content="{{ (post | postSearchText(1000)) | escape }}"
                    data-difficulty="{{ (post.data.difficulty or 'intermediate') | lower }}"
                    data-date="{{ post.date | htmlDateString }}"
-                   data-readtime="{{ post.data.readingTime or 5 }}"
-                   onclick="window.location='{{ post.url }}'">
+                   data-year="{{ post.date | postYear }}"
+                   data-readtime="{{ post | postReadingTime }}">
             <div class="card-glow"></div>
-            <div class="article-card-img-wrap">
+            <a href="{{ post.url }}" class="article-card-img-wrap" style="display:block;" aria-label="Read {{ post.data.title }}">
               {% if post.data.image or post.data.thumbnail %}
-              <img class="article-card-img" src="{{ post.data.image or post.data.thumbnail }}" alt="{{ post.data.title }}" loading="lazy" onerror="this.onerror=null; this.src='/images/file_000000000d8c720780e6dc16033e558d.png';"/>
+              <img class="article-card-img" src="{{ post.data.image or post.data.thumbnail }}" alt="{{ post.data.imageAlt or post.data.title }}" loading="lazy" width="600" height="340" onerror="this.onerror=null; this.src='/images/file_000000000d8c720780e6dc16033e558d.png';"/>
               {% else %}
               <div class="article-card-img-placeholder">
-                <span class="card-emoji">{{ post.data.emoji or "📄" }}</span>
+                <span class="card-emoji" aria-hidden="true">{{ post.data.emoji or "📄" }}</span>
               </div>
               {% endif %}
-              <span class="card-diff-badge {{ (post.data.difficulty or 'Intermediate') | lower }}">{{ post.data.difficulty or "Intermediate" }}</span>
-            </div>
+              <span class="card-diff-badge {{ (post.data.difficulty or 'Intermediate') | lower }}" style="position:absolute; top:10px; right:10px; background:rgba(5,8,16,0.88); border:1px solid var(--border2); padding:2px 8px; border-radius:4px; font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--cyan);">{{ post.data.difficulty or "Intermediate" }}</span>
+            </a>
 
-            <div class="article-card-body">
+            <div class="article-card-body" style="display:flex; flex-direction:column; flex:1;">
               <div class="article-card-tags">
                 <span class="tag tag-cyber"><i class="fa-solid fa-folder fa-xs"></i> {{ post.data.categories[0] or 'Cybersecurity' }}</span>
-                {% if post.data.categories[1] %}
+                {% if post.data.article_format %}
+                <span class="tag tag-net">{{ post.data.article_format }}</span>
+                {% elif post.data.categories[1] %}
                 <span class="tag tag-cyber">{{ post.data.categories[1] }}</span>
                 {% endif %}
               </div>
 
-              <h3 class="article-card-title">{{ post.data.title }}</h3>
+              <h3 class="article-card-title"><a href="{{ post.url }}" style="color:inherit; text-decoration:none;">{{ post.data.title }}</a></h3>
               <p class="article-card-excerpt">{{ post.data.excerpt or post.data.subtitle }}</p>
 
-              <div class="article-card-footer">
+              {% if post.data.tags and post.data.tags.length > 0 %}
+              <div style="display:flex; gap:0.3rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                {% for t in post.data.tags | head(3) %}
+                <span style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--muted); background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); padding:1px 6px; border-radius:3px;">#{{ t }}</span>
+                {% endfor %}
+              </div>
+              {% endif %}
+
+              <div class="article-card-footer" style="margin-top:auto;">
                 <div class="article-meta-mini">
                   <span><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
-                  <span><i class="fa-regular fa-clock"></i> {{ post.data.readingTime or 5 }}m</span>
+                  <span><i class="fa-regular fa-clock"></i> {{ post | postReadingTime }}m read</span>
                 </div>
-                <span class="read-more-link">Read Article <i class="fa-solid fa-arrow-right fa-xs"></i></span>
+                <a href="{{ post.url }}" class="read-more-link">Read Article <i class="fa-solid fa-arrow-right fa-xs"></i></a>
               </div>
             </div>
           </article>
@@ -168,53 +206,67 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
 
         <!-- No Results Fallback -->
         <div class="no-results card" id="no-results" style="display:none;">
-          <i class="fa-solid fa-robot"></i>
-          <h3>No Matching Security Writeups Found</h3>
-          <p>Try refining your search keyword, changing difficulty levels, or resetting category filters.</p>
-          <button class="btn btn-cyan mt-3" onclick="resetSearch()"><i class="fa-solid fa-rotate"></i> Reset All Filters</button>
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>No Matching Articles Found</h3>
+          <p>Try broadening your keyword search, switching categories or publication year, or clearing all active filters.</p>
+          <button type="button" class="btn btn-primary" id="blog-reset-btn" style="margin-top:1rem;"><i class="fa-solid fa-rotate"></i> Clear All Filters</button>
         </div>
 
         <!-- Pagination Controls -->
-        <div class="pagination-container" id="pagination-controls" style="margin-top:2.5rem;">
-          <!-- Dynamically populated via JS -->
-        </div>
+        <div class="pagination-container" id="pagination-controls" style="margin-top:2.5rem;"></div>
       </div>
 
       <!-- SIDEBAR -->
-      <aside class="sidebar">
-        <!-- Quick Stats -->
+      <aside class="sidebar" aria-label="Blog Sidebar">
         <div class="sidebar-widget card">
-          <h3 class="widget-title"><i class="fa-solid fa-chart-line"></i> Knowledge Index</h3>
-          <div class="sidebar-stats-grid">
-            <div class="s-stat-box">
-              <div class="s-stat-val">{{ collections.posts.length }}</div>
-              <div class="s-stat-lbl">Articles</div>
+          <h3 class="widget-title"><i class="fa-solid fa-layer-group"></i> Knowledge Index</h3>
+          <div class="sidebar-stats-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+            <div class="s-stat-box" style="padding:0.75rem; background:rgba(5,8,16,0.55); border:1px solid var(--border); border-radius:6px; text-align:center;">
+              <div class="s-stat-val" style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:var(--cyan);">{{ collections.posts.length }}</div>
+              <div class="s-stat-lbl" style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--muted); text-transform:uppercase;">Articles</div>
             </div>
-            <div class="s-stat-box">
-              <div class="s-stat-val">{{ collections.categories.length }}</div>
-              <div class="s-stat-lbl">Categories</div>
-            </div>
-            <div class="s-stat-box">
-              <div class="s-stat-val">100%</div>
-              <div class="s-stat-lbl">Verified</div>
+            <div class="s-stat-box" style="padding:0.75rem; background:rgba(5,8,16,0.55); border:1px solid var(--border); border-radius:6px; text-align:center;">
+              <div class="s-stat-val" style="font-family:'Space Grotesk',sans-serif; font-size:1.4rem; font-weight:700; color:var(--cyan);">{{ collections.categories.length }}</div>
+              <div class="s-stat-lbl" style="font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--muted); text-transform:uppercase;">Categories</div>
             </div>
           </div>
         </div>
 
-        <!-- Categories Widget -->
+        {% if collections.featuredPosts and collections.featuredPosts.length > 0 %}
         <div class="sidebar-widget card">
-          <h3 class="widget-title"><i class="fa-solid fa-folder-tree"></i> Categories Breakdown</h3>
-          <div class="sidebar-cat-list">
+          <h3 class="widget-title"><i class="fa-solid fa-star text-cyan"></i> Recommended Writeups</h3>
+          <div class="sidebar-posts">
+            {% for post in collections.featuredPosts | head(4) %}
+            <a href="{{ post.url }}" class="sidebar-post">
+              <div class="sidebar-post-thumb">
+                {% if post.data.thumbnail or post.data.image %}
+                <img src="{{ post.data.thumbnail or post.data.image }}" alt="{{ post.data.imageAlt or post.data.title }}" width="64" height="64" loading="lazy" onerror="this.onerror=null; this.style.display='none';"/>
+                {% else %}
+                <span class="thumb-emoji" aria-hidden="true">{{ post.data.emoji or "📄" }}</span>
+                {% endif %}
+              </div>
+              <div class="sidebar-post-info">
+                <h4 class="sidebar-post-title">{{ post.data.title }}</h4>
+                <span class="sidebar-post-meta"><i class="fa-regular fa-clock"></i> {{ post | postReadingTime }}m read &bull; {{ post.date | readableDate }}</span>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="sidebar-widget card">
+          <h3 class="widget-title"><i class="fa-solid fa-folder-tree"></i> Category Archives</h3>
+          <div class="sidebar-cat-list" style="display:flex; flex-direction:column;">
             {% for cat in collections.categories %}
-            <a href="#" class="sidebar-cat-item" data-cat="{{ cat }}">
-              <span class="cat-name"><i class="fa-solid fa-folder text-cyan"></i> {{ cat }}</span>
-              <span class="cat-count-badge">{{ collections.categoryCounts[cat] or 1 }}</span>
+            <a href="/category/{{ cat | slugify }}/" class="cat-list-item">
+              <span class="cat-list-name"><i class="fa-solid fa-folder text-cyan"></i> {{ cat }}</span>
+              <span class="cat-count">{{ collections.categoryCounts[cat] or 1 }}</span>
             </a>
             {% endfor %}
           </div>
         </div>
 
-        <!-- Recent Articles -->
         <div class="sidebar-widget card">
           <h3 class="widget-title"><i class="fa-regular fa-clock"></i> Recent Publications</h3>
           <div class="sidebar-posts">
@@ -222,28 +274,29 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
             <a href="{{ post.url }}" class="sidebar-post">
               <div class="sidebar-post-thumb">
                 {% if post.data.thumbnail or post.data.image %}
-                <img src="{{ post.data.thumbnail or post.data.image }}" alt="{{ post.data.title }}"/>
+                <img src="{{ post.data.thumbnail or post.data.image }}" alt="{{ post.data.imageAlt or post.data.title }}" width="64" height="64" loading="lazy" onerror="this.onerror=null; this.style.display='none';"/>
                 {% else %}
-                <span class="thumb-emoji">{{ post.data.emoji or "📄" }}</span>
+                <span class="thumb-emoji" aria-hidden="true">{{ post.data.emoji or "📄" }}</span>
                 {% endif %}
               </div>
               <div class="sidebar-post-info">
                 <h4 class="sidebar-post-title">{{ post.data.title }}</h4>
-                <span class="sidebar-post-date"><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
+                <span class="sidebar-post-meta"><i class="fa-regular fa-calendar"></i> {{ post.date | readableDate }}</span>
               </div>
             </a>
             {% endfor %}
           </div>
         </div>
 
-        <!-- Newsletter Sub Widget -->
         <div class="sidebar-widget card">
-          <h3 class="widget-title"><i class="fa-solid fa-paper-plane"></i> Security Digest</h3>
-          <p class="widget-desc">Get technical walkthroughs and threat intelligence briefs directly in your inbox.</p>
-          <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to Security Digest successfully!');">
-            <input type="email" placeholder="security.analyst@domain.com" required class="cyber-input"/>
-            <button type="submit" class="btn btn-cyan btn-full mt-2"><i class="fa-solid fa-rss"></i> Subscribe</button>
-          </form>
+          <h3 class="widget-title"><i class="fa-solid fa-rss text-cyan"></i> Syndication &amp; Inquiries</h3>
+          <p class="widget-desc" style="font-size:0.84rem; color:var(--silver); line-height:1.55; margin-bottom:0.9rem;">
+            Follow new DFIR notes and security writeups via the standard Atom/RSS feed, or reach out directly for technical questions.
+          </p>
+          <div style="display:flex; flex-direction:column; gap:0.55rem;">
+            <a href="/feed.xml" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full"><i class="fa-solid fa-square-rss"></i> Subscribe via Atom/RSS</a>
+            <a href="/contact/" class="btn btn-outline btn-full"><i class="fa-solid fa-envelope"></i> Contact Author</a>
+          </div>
         </div>
       </aside>
     </div>
@@ -253,64 +306,78 @@ canonical_url: "https://aimadulislam.dpdns.org/blog/"
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("blog-search");
+  const yearSelect = document.getElementById("year-select");
   const difficultySelect = document.getElementById("difficulty-select");
   const sortSelect = document.getElementById("sort-select");
+  const clearBtn = document.getElementById("blog-clear-btn");
+  const resetBtn = document.getElementById("blog-reset-btn");
   const catBtns = document.querySelectorAll(".cat-btn");
-  const sidebarCatLinks = document.querySelectorAll(".sidebar-cat-item");
   const articlesGrid = document.getElementById("articles-grid");
-  const articles = Array.from(document.querySelectorAll(".article-card"));
+  const articles = Array.from(document.querySelectorAll("#articles-grid .article-card"));
   const noResults = document.getElementById("no-results");
   const postsCountBadge = document.getElementById("posts-count");
   const paginationControls = document.getElementById("pagination-controls");
 
   let currentCat = "all";
+  let currentYear = "all";
   let currentDifficulty = "all";
   let currentSort = "newest";
   let currentSearch = "";
   let currentPage = 1;
   const itemsPerPage = 6;
 
+  function syncClearButton() {
+    if (!clearBtn) return;
+    const hasFilter = currentCat !== "all" ||
+                      currentYear !== "all" ||
+                      currentDifficulty !== "all" ||
+                      currentSort !== "newest" ||
+                      currentSearch !== "";
+    clearBtn.style.display = hasFilter ? "inline-flex" : "none";
+  }
+
   function updateDisplay() {
+    syncClearButton();
+
     let filtered = articles.filter(article => {
       const title = article.getAttribute("data-title") || "";
       const excerpt = article.getAttribute("data-excerpt") || "";
       const cats = article.getAttribute("data-categories") || "";
       const tags = article.getAttribute("data-tags") || "";
+      const content = article.getAttribute("data-content") || "";
       const difficulty = article.getAttribute("data-difficulty") || "";
+      const year = article.getAttribute("data-year") || "";
 
-      const matchesSearch = currentSearch === "" || 
-                            title.includes(currentSearch) || 
-                            excerpt.includes(currentSearch) || 
-                            cats.includes(currentSearch) || 
-                            tags.includes(currentSearch);
+      const terms = currentSearch ? currentSearch.split(/\s+/).filter(Boolean) : [];
+      const haystack = `${title} ${excerpt} ${cats} ${tags} ${content}`;
+      const matchesSearch = terms.length === 0 || terms.every(t => haystack.includes(t));
 
-      const matchesCat = currentCat === "all" || cats.includes(currentCat.toLowerCase());
+      const catList = cats.split(",").map(s => s.trim()).filter(Boolean);
+      const matchesCat = currentCat === "all" || catList.includes(currentCat.toLowerCase());
+      const matchesYear = currentYear === "all" || year === currentYear;
       const matchesDiff = currentDifficulty === "all" || difficulty === currentDifficulty.toLowerCase();
 
-      return matchesSearch && matchesCat && matchesDiff;
+      return matchesSearch && matchesCat && matchesYear && matchesDiff;
     });
 
-    // Sorting
     filtered.sort((a, b) => {
       if (currentSort === "newest") {
         return new Date(b.getAttribute("data-date")) - new Date(a.getAttribute("data-date"));
       } else if (currentSort === "oldest") {
         return new Date(a.getAttribute("data-date")) - new Date(b.getAttribute("data-date"));
       } else if (currentSort === "readtime") {
-        return parseInt(b.getAttribute("data-readtime")) - parseInt(a.getAttribute("data-readtime"));
+        return parseInt(b.getAttribute("data-readtime"), 10) - parseInt(a.getAttribute("data-readtime"), 10);
       } else if (currentSort === "title") {
-        return a.getAttribute("data-title").localeCompare(b.getAttribute("data-title"));
+        return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
       }
       return 0;
     });
 
-    // Count badge update
     if (postsCountBadge) {
-      postsCountBadge.textContent = `${filtered.length} Articles`;
+      postsCountBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Article' : 'Articles'}`;
     }
 
-    // Hide all
-    articles.forEach(a => a.style.display = "none");
+    articles.forEach(a => { a.style.display = "none"; });
 
     if (filtered.length === 0) {
       if (noResults) noResults.style.display = "block";
@@ -320,7 +387,6 @@ document.addEventListener("DOMContentLoaded", () => {
       if (noResults) noResults.style.display = "none";
     }
 
-    // Pagination
     const totalPages = Math.ceil(filtered.length / itemsPerPage);
     if (currentPage > totalPages) currentPage = 1;
 
@@ -328,7 +394,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const endIdx = startIdx + itemsPerPage;
     const pageItems = filtered.slice(startIdx, endIdx);
 
-    // Re-append sorted & paged items to grid
     pageItems.forEach(item => {
       item.style.display = "flex";
       articlesGrid.appendChild(item);
@@ -343,28 +408,44 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    let html = `<div class="cyber-pagination">`;
-    html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="changeBlogPage(${currentPage - 1})"><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
+    let html = `<div class="cyber-pagination" style="display:flex; justify-content:center; align-items:center; gap:0.5rem; flex-wrap:wrap;">`;
+    html += `<button type="button" class="page-btn btn btn-ghost btn-xs ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
 
     for (let i = 1; i <= totalPages; i++) {
-      html += `<button class="page-num ${i === currentPage ? 'active' : ''}" onclick="changeBlogPage(${i})">${i}</button>`;
+      const isAct = i === currentPage;
+      html += `<button type="button" class="page-num btn btn-xs ${isAct ? 'btn-primary active' : 'btn-ghost'}" data-page="${i}" ${isAct ? 'aria-current="page"' : ''}>${i}</button>`;
     }
 
-    html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="changeBlogPage(${currentPage + 1})">Next <i class="fa-solid fa-chevron-right"></i></button>`;
+    html += `<button type="button" class="page-btn btn btn-ghost btn-xs ${currentPage === totalPages ? 'disabled' : ''}" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Next <i class="fa-solid fa-chevron-right"></i></button>`;
     html += `</div>`;
 
     paginationControls.innerHTML = html;
   }
 
-  window.changeBlogPage = (page) => {
-    currentPage = page;
-    updateDisplay();
-    document.getElementById("articles-section").scrollIntoView({ behavior: 'smooth' });
-  };
+  if (paginationControls) {
+    paginationControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const p = parseInt(btn.getAttribute("data-page"), 10);
+      if (p >= 1) {
+        currentPage = p;
+        updateDisplay();
+        document.getElementById("articles-section")?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
+      currentPage = 1;
+      updateDisplay();
+    });
+  }
+
+  if (yearSelect) {
+    yearSelect.addEventListener("change", (e) => {
+      currentYear = e.target.value;
       currentPage = 1;
       updateDisplay();
     });
@@ -390,32 +471,19 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       catBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentCat = btn.getAttribute("data-cat");
+      currentCat = btn.getAttribute("data-cat") || "all";
       currentPage = 1;
       updateDisplay();
     });
   });
 
-  sidebarCatLinks.forEach(link => {
-    link.addEventListener("click", (e) => {
-      e.preventDefault();
-      const targetCat = link.getAttribute("data-cat");
-      currentCat = targetCat;
-      catBtns.forEach(b => {
-        if(b.getAttribute("data-cat") === targetCat) b.classList.add("active");
-        else b.classList.remove("active");
-      });
-      currentPage = 1;
-      updateDisplay();
-      document.getElementById("articles-section").scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  window.resetSearch = () => {
+  function resetSearch() {
     if (searchInput) searchInput.value = "";
+    if (yearSelect) yearSelect.value = "all";
     if (difficultySelect) difficultySelect.value = "all";
     if (sortSelect) sortSelect.value = "newest";
     currentSearch = "";
+    currentYear = "all";
     currentDifficulty = "all";
     currentSort = "newest";
     currentCat = "all";
@@ -425,17 +493,25 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     currentPage = 1;
     updateDisplay();
-  };
+  }
 
-  // Check URL query string
+  if (resetBtn) resetBtn.addEventListener("click", resetSearch);
+  if (clearBtn) clearBtn.addEventListener("click", resetSearch);
+  window.resetSearch = resetSearch;
+
   const urlParams = new URLSearchParams(window.location.search);
   const catParam = urlParams.get('cat') || urlParams.get('category');
+  const queryParam = urlParams.get('q') || urlParams.get('search');
   if (catParam) {
     currentCat = catParam;
     catBtns.forEach(b => {
-      if(b.getAttribute("data-cat").toLowerCase() === catParam.toLowerCase()) b.classList.add("active");
+      if ((b.getAttribute("data-cat") || "").toLowerCase() === catParam.toLowerCase()) b.classList.add("active");
       else b.classList.remove("active");
     });
+  }
+  if (queryParam && searchInput) {
+    searchInput.value = queryParam;
+    currentSearch = queryParam.toLowerCase().trim();
   }
 
   updateDisplay();

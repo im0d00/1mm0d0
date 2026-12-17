@@ -61,10 +61,10 @@ collections:
           - { label: "Cloudflare Turnstile Public Key", name: "cloudflare_turnstile_key", widget: "string", required: false }
           - { label: "Microsoft Clarity ID", name: "microsoft_clarity_id", widget: "string", required: false }
           - { label: "Cloudflare Analytics Token", name: "cloudflare_analytics", widget: "string", required: false }
-          - { label: "Public GitHub Username", name: "public_github_username", widget: "string", default: "im0d00", required: false, hint: "Public GitHub username displayed to visitors (independent of website deployment account)" }
-          - { label: "Public GitHub Profile URL", name: "public_github_url", widget: "string", default: "https://github.com/im0d00", required: false, hint: "Public GitHub profile URL opened by visitor-facing buttons, header/footer, and social links" }
-          - { label: "Default Public Repository URL", name: "default_repo_url", widget: "string", default: "https://github.com/im0d00", required: false, hint: "Fallback public repository link when a project does not specify its own repository" }
-          - { label: "GitHub Profile Link (Legacy Compatibility)", name: "github_url", widget: "string", default: "https://github.com/im0d00", required: false }
+          - { label: "Public GitHub Username", name: "public_github_username", widget: "string", default: "AIMADULISLAM", required: false, hint: "Public GitHub username displayed to visitors (independent of website deployment account)" }
+          - { label: "Public GitHub Profile URL", name: "public_github_url", widget: "string", default: "https://github.com/AIMADULISLAM", required: false, hint: "Public GitHub profile URL opened by visitor-facing buttons, header/footer, and social links" }
+          - { label: "Default Public Repository URL", name: "default_repo_url", widget: "string", default: "https://github.com/AIMADULISLAM", required: false, hint: "Fallback public repository link when a project does not specify its own repository" }
+          - { label: "GitHub Profile Link (Legacy Compatibility)", name: "github_url", widget: "string", default: "https://github.com/AIMADULISLAM", required: false }
           - { label: "Robots Settings", name: "robots_settings", widget: "text", required: false }
           - name: "social_media_links"
             label: "Social Media Links"
@@ -151,8 +151,8 @@ collections:
                   - { label: "Enable Section", name: "enabled", widget: "boolean", default: true }
                   - { label: "Section Title", name: "title", widget: "string" }
                   - { label: "Section Subtitle", name: "subtitle", widget: "string" }
-              - name: "certifications"
-                label: "Certifications Section Settings"
+              - name: "experience_training_certifications"
+                label: "Experience, Training & Certifications Settings"
                 widget: "object"
                 fields:
                   - { label: "Enable Section", name: "enabled", widget: "boolean", default: true }
@@ -186,11 +186,18 @@ collections:
                   - { label: "Enable Section", name: "enabled", widget: "boolean", default: true }
                   - { label: "Section Title", name: "title", widget: "string" }
                   - { label: "Section Subtitle", name: "subtitle", widget: "string" }
-              - name: "downloads"
-                label: "Download Hub Section Settings"
+              - name: "learning_pathways"
+                label: "Currently Learning Pathways Section Settings"
                 widget: "object"
                 fields:
                   - { label: "Enable Section", name: "enabled", widget: "boolean", default: true }
+                  - { label: "Section Title", name: "title", widget: "string" }
+                  - { label: "Section Subtitle", name: "subtitle", widget: "string" }
+              - name: "downloads"
+                label: "Download Hub Section Settings (Homepage Disabled)"
+                widget: "object"
+                fields:
+                  - { label: "Enable Section", name: "enabled", widget: "boolean", default: false }
                   - { label: "Section Title", name: "title", widget: "string" }
                   - { label: "Section Subtitle", name: "subtitle", widget: "string" }
 
@@ -258,9 +265,9 @@ collections:
         fields:
           - { label: "Footer Visibility Enabled", name: "footer_enabled", widget: "boolean", default: true }
           - { label: "Website Credit Branding Prefix", name: "footer_branding_style", widget: "select", options: ["Designed & Developed by", "Managed by", "Built and Maintained by", "Powered by", "Engineered by", "Created with ❤️ by", "Crafted by"], default: "Designed & Developed by" }
-          - { label: "Credit Company / Studio Name", name: "credit_text", widget: "string", default: "Lizzdo Studio" }
-          - { label: "Credit Website URL", name: "credit_url", widget: "string", default: "https://lizzdo.com" }
-          - { label: "Company Name", name: "company_name", widget: "string", default: "Lizzdo Studio" }
+          - { label: "Credit Company / Studio Name", name: "credit_text", widget: "string", default: "", required: false }
+          - { label: "Credit Website URL", name: "credit_url", widget: "string", default: "", required: false }
+          - { label: "Company Name", name: "company_name", widget: "string", default: "Aimad Security", required: false }
           - { label: "Footer Logo Image", name: "footer_logo_image", widget: "image", required: false }
           - { label: "Footer Brand Text", name: "brand_name", widget: "string", required: false }
           - { label: "Footer Logo / Branding Text", name: "footer_logo", widget: "string", required: false }
@@ -319,10 +326,10 @@ collections:
             fields:
               - { label: "Status Badge Text", name: "status_text", widget: "string", default: "Available for Security Consulting" }
               - { label: "Degree Title", name: "degree", widget: "string", default: "BSc Computer Science" }
-              - { label: "Verification Badge Text", name: "verification_badge", widget: "string", default: "Verified Security Analyst" }
+              - { label: "Verification Badge Text", name: "verification_badge", widget: "string", default: "", required: false }
               - { label: "Location", name: "location", widget: "string", default: "Peshawar, Pakistan" }
               - { label: "Specialization", name: "specialization", widget: "string", default: "Blue Team & DFIR Operations" }
-              - { label: "Experience Metric", name: "experience", widget: "string", default: "7+ Years Tech" }
+              - { label: "Experience Metric", name: "experience", widget: "string", default: "BSc Computer Science" }
               - { label: "Latest Certification", name: "latest_cert", widget: "string", default: "Cisco Ethical Hacking & Networking" }
               - { label: "Current Focus", name: "current_focus", widget: "string", default: "SIEM Automation & Threat Hunting" }
               - { label: "Learning Platform", name: "learning_platform", widget: "string", default: "TryHackMe & BlueCapeSecurity" }
@@ -439,59 +446,65 @@ collections:
               - { label: "Details", name: "details", widget: "string" }
 
   - name: "education_collection"
-    label: "Education"
+    label: "Education & Training"
     delete: false
     files:
       - name: "education"
-        label: "Education List"
+        label: "Education & Training List"
         file: "src/_data/education.json"
         fields:
           - name: "items"
-            label: "Education Entries"
+            label: "Education & Training Entries"
             widget: "list"
             fields:
-              - { label: "Institution Name", name: "institution", widget: "string" }
+              - { label: "Program Type", name: "program_type", widget: "select", options: ["Formal Education", "Technical Training"], default: "Technical Training" }
+              - { label: "Institution / Provider", name: "institution", widget: "string" }
               - { label: "Course / Major", name: "course", widget: "string" }
-              - { label: "Degree / Credential", name: "degree", widget: "string" }
+              - { label: "Degree / Program Subtitle", name: "degree", widget: "string" }
               - { label: "Platform / Campus", name: "platform", widget: "string" }
               - { label: "Start Date / Year", name: "start_date", widget: "string" }
               - { label: "End Date / Year", name: "end_date", widget: "string" }
-              - { label: "Current Status", name: "current_status", widget: "string" }
+              - { label: "Course Completion Status", name: "current_status", widget: "string" }
+              - { label: "Exam / Certification Status Note", name: "exam_status", widget: "string", required: false, hint: "e.g. International EC-Council exam not yet completed" }
               - { label: "Description", name: "description", widget: "text" }
               - { label: "Skills Learned", name: "skills_learned", widget: "string" }
-              - { label: "Certificate Link", name: "certificate_link", widget: "string", required: false }
+              - { label: "Verified Certificate Link", name: "certificate_link", widget: "string", required: false }
               - { label: "Institution Logo / Icon", name: "institution_logo", widget: "string" }
               - { label: "Badge Tag", name: "institution_badge", widget: "string" }
               - { label: "Location", name: "location", widget: "string" }
+              - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
 
   - name: "certifications_collection"
-    label: "Certifications"
+    label: "Certifications & Learning Track"
     delete: false
     files:
       - name: "certifications"
-        label: "Certifications List"
+        label: "Certifications & Learning List"
         file: "src/_data/certifications.json"
         fields:
           - name: "items"
-            label: "Certifications List"
+            label: "Certifications, Training & Study Entries"
             widget: "list"
             fields:
-              - { label: "Certification Name", name: "name", widget: "string" }
-              - { label: "Issuing Organization", name: "provider", widget: "string" }
-              - { label: "Badge Image URL", name: "badge_image", widget: "string", required: false }
-              - { label: "Provider Logo Class / Image", name: "provider_logo", widget: "string" }
-              - { label: "Credential ID", name: "credential_id", widget: "string", required: false }
-              - { label: "Credential URL", name: "credential_url", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
-              - { label: "Verification Link", name: "verification_url", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
-              - { label: "Issue Date", name: "issue_date", widget: "string" }
+              - { label: "Category", name: "category", widget: "select", options: ["Earned Certifications", "Certification Examination Pending", "Training Completed", "Currently Learning"], default: "Training Completed" }
+              - { label: "Title / Name", name: "name", widget: "string" }
+              - { label: "Issuing Organization / Provider", name: "provider", widget: "string" }
+              - { label: "Official Badge Image URL (Only if real)", name: "badge_image", widget: "string", required: false }
+              - { label: "Provider Icon Class", name: "provider_logo", widget: "string" }
+              - { label: "Credential ID (Only if issued)", name: "credential_id", widget: "string", required: false }
+              - { label: "Credential URL (Only if real)", name: "credential_url", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
+              - { label: "Verification Link (Only if verifiable)", name: "verification_url", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
+              - { label: "Date / Timeline", name: "issue_date", widget: "string" }
               - { label: "Expiration Date", name: "expiration_date", widget: "string", required: false }
-              - { label: "Status", name: "status", widget: "select", options: ["Verified", "Completed", "Active", "Expired", "In Progress", "Planned"] }
+              - { label: "Status", name: "status", widget: "select", options: ["Earned", "Awarded", "Exam Pending", "Training Completed", "Currently Studying", "Currently Learning", "Verified", "Completed", "In Progress", "Planned"] }
+              - { label: "Exam Status Clarification", name: "exam_status", widget: "string", required: false }
               - { label: "Certificate PDF File / Link", name: "certificate_pdf", widget: "file", required: false }
               - { label: "Skill Tags", name: "skill_tags", widget: "list", required: false }
               - { label: "Description", name: "description", widget: "text", required: false }
+              - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
 
   - name: "experience_collection"
-    label: "Experience"
+    label: "Practical Experience"
     delete: false
     files:
       - name: "experience"
@@ -502,17 +515,18 @@ collections:
             label: "Experience Entries"
             widget: "list"
             fields:
-              - { label: "Company / Organization", name: "company", widget: "string" }
+              - { label: "Organization / Context", name: "company", widget: "string" }
               - { label: "Position / Role", name: "position", widget: "string" }
-              - { label: "Employment Type", name: "employment_type", widget: "string" }
+              - { label: "Activity / Employment Type", name: "employment_type", widget: "string" }
               - { label: "Start Date", name: "start_date", widget: "string" }
               - { label: "End Date", name: "end_date", widget: "string" }
-              - { label: "Is Current Position?", name: "current", widget: "boolean", default: false }
+              - { label: "Is Current?", name: "current", widget: "boolean", default: false }
               - { label: "Description", name: "description", widget: "text" }
               - { label: "Technologies Used", name: "technologies", widget: "list" }
               - { label: "Key Responsibilities", name: "responsibilities", widget: "list" }
-              - { label: "Achievements", name: "achievements", widget: "list" }
-              - { label: "Company Logo / Icon", name: "company_logo", widget: "string" }
+              - { label: "Outcomes / Notes", name: "achievements", widget: "list", required: false }
+              - { label: "Organization Icon Class", name: "company_logo", widget: "string" }
+              - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
 
   - name: "skills_collection"
     label: "Technical Skills"
@@ -528,15 +542,41 @@ collections:
             fields:
               - { label: "Category Name", name: "category_name", widget: "string" }
               - { label: "Category Icon Class", name: "icon", widget: "string" }
+              - { label: "Category Summary", name: "summary", widget: "text", required: false }
+              - { label: "Category Tools", name: "tools", widget: "list", required: false }
               - name: "skills"
                 label: "Skills in Category"
                 widget: "list"
                 fields:
                   - { label: "Skill Name", name: "name", widget: "string" }
-                  - { label: "Percentage (0-100)", name: "percentage", widget: "number", value_type: "int" }
-                  - { label: "Color Hex / Var", name: "color", widget: "string" }
-                  - { label: "Skill Icon Class", name: "icon", widget: "string" }
-                  - { label: "Description", name: "description", widget: "string" }
+                  - { label: "Experience Tier", name: "level", widget: "select", options: ["Hands-on experience", "Working knowledge"], default: "Working knowledge", hint: "Realistic experience classification without arbitrary percentages." }
+                  - { label: "Color Hex / Var", name: "color", widget: "string", required: false }
+                  - { label: "Skill Icon Class", name: "icon", widget: "string", required: false }
+                  - { label: "Associated Tools", name: "tools", widget: "list", required: false }
+                  - { label: "Description", name: "description", widget: "text" }
+
+  - name: "learning_pathways_collection"
+    label: "Currently Learning Pathways"
+    delete: false
+    files:
+      - name: "learning_pathways"
+        label: "Learning Pathways"
+        file: "src/_data/learning_pathways.json"
+        fields:
+          - { label: "Section Eyebrow", name: "section_eyebrow", widget: "string", default: "Continuous Skill Evolution" }
+          - { label: "Section Title", name: "section_title", widget: "string", default: "Currently Learning Pathways" }
+          - { label: "Section Subtitle", name: "section_subtitle", widget: "text" }
+          - name: "items"
+            label: "Pathway Items"
+            widget: "list"
+            fields:
+              - { label: "Pathway Title", name: "title", widget: "string" }
+              - { label: "Icon Class", name: "icon", widget: "string", default: "fa-solid fa-cloud" }
+              - { label: "Status Badge", name: "status", widget: "select", options: ["In Progress", "Currently Studying", "Exploring", "Next Learning Stage"], default: "In Progress" }
+              - { label: "Badge Color Tone", name: "badge_tone", widget: "select", options: ["cyan", "green", "violet", "amber"], default: "cyan" }
+              - { label: "Focus Area Subtitle", name: "focus_area", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Key Topics", name: "topics", widget: "list", required: false }
 
   - name: "tools_collection"
     label: "Security Tools"
@@ -552,43 +592,39 @@ collections:
             fields:
               - { label: "Tool Name", name: "name", widget: "string" }
               - { label: "Category", name: "category", widget: "string" }
+              - { label: "Experience Tier", name: "level", widget: "select", options: ["Hands-on experience", "Working knowledge"], default: "Working knowledge" }
               - { label: "Icon Class", name: "icon", widget: "string" }
               - { label: "Logo URL / Image", name: "logo", widget: "image", required: false }
-              - { label: "Skill Level", name: "skill_level", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"] }
+              - { label: "Lab / Practical Usage", name: "usage", widget: "string", required: false, hint: "Brief factual context (e.g. PCAP dissection & lab analysis)" }
+              - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
 
   - name: "projects_collection"
-    label: "Projects"
+    label: "Quick Project Links (Optional)"
     delete: false
     files:
       - name: "projects"
-        label: "Projects List"
+        label: "Quick Project Cards List"
         file: "src/_data/projects.json"
         fields:
           - name: "items"
-            label: "Projects"
+            label: "Quick Project Cards (Use 'Project Case Studies' collection for full dedicated case-study pages)"
             widget: "list"
             fields:
               - { label: "Project Name", name: "title", widget: "string" }
-              - { label: "Category", name: "category", widget: "select", options: ["Home Lab", "Research", "Simulation", "CTF", "Web Development", "Networking", "Automation", "Digital Forensics", "Malware Analysis", "Reverse Engineering", "Cloud Security"] }
-              - { label: "Cover / Featured Image", name: "featured_image", widget: "image" }
+              - { label: "Category", name: "category", widget: "select", options: ["Network Security", "Vulnerability Assessment", "Web Application Security", "Linux Security", "Windows and Active Directory", "Digital Forensics", "Security Automation", "Security Research"] }
+              - { label: "Cover / Featured Image", name: "featured_image", widget: "image", required: false }
+              - { label: "Project Purpose", name: "purpose", widget: "text", required: false }
               - { label: "Description", name: "description", widget: "text" }
               - { label: "GitHub Repository URL", name: "github_link", widget: "string", required: false, pattern: ['^https?://.*github\.com/.*', 'Must be a valid GitHub URL'] }
               - { label: "Live Demo URL", name: "live_demo", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
               - { label: "Technologies Used", name: "technologies", widget: "list" }
-              - { label: "Programming Languages", name: "programming_languages", widget: "list", required: false }
-              - { label: "Difficulty Level", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"] }
-              - { label: "Status", name: "status", widget: "select", options: ["Completed", "In Progress", "Planned", "Active", "Archived"] }
-              - { label: "Version Tag", name: "version", widget: "string", required: false, default: "v1.0" }
-              - { label: "Last Updated Date", name: "last_updated", widget: "string", required: false }
+              - { label: "Difficulty Level", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"], required: false }
+              - { label: "Status", name: "status", widget: "select", options: ["Completed", "In Progress", "Learning Exercise"] }
               - { label: "Documentation Link / Summary", name: "documentation", widget: "string", required: false }
-              - { label: "Report Title / Ref", name: "report", widget: "string", required: false }
-              - { label: "PDF File / Link", name: "pdf", widget: "file", required: false }
-              - { label: "Screenshots", name: "screenshots", widget: "list", field: { label: "Screenshot", name: "image", widget: "image" }, required: false }
-              - { label: "Gallery Images", name: "gallery", widget: "list", field: { label: "Image", name: "image", widget: "image" }, required: false }
-              - { label: "Videos", name: "videos", widget: "list", field: { label: "Video URL", name: "url", widget: "string" }, required: false }
+              - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
 
   - name: "labs_collection"
-    label: "Labs & CTFs"
+    label: "Platform Practice Cards"
     delete: false
     files:
       - name: "labs"
@@ -596,16 +632,25 @@ collections:
         file: "src/_data/labs.json"
         fields:
           - name: "items"
-            label: "Cybersecurity Labs"
+            label: "Platform Practice Modules"
             widget: "list"
             fields:
               - { label: "Lab Name", name: "name", widget: "string" }
-              - { label: "Platform", name: "platform", widget: "select", options: ["Hack The Box", "TryHackMe", "Blue Team Labs", "PortSwigger", "OverTheWire", "PicoCTF", "Custom Home Lab"] }
+              - { label: "Lab Category", name: "category", widget: "select", options: ["Network Reconnaissance", "Vulnerability Assessment", "Web Application Security", "Linux Security", "Windows Security", "Active Directory Security", "Digital Forensics", "Security Tools and Automation", "Penetration Testing Methodology"], default: "Network Reconnaissance" }
+              - { label: "Platform", name: "platform", widget: "select", options: ["Blue Team Labs", "TryHackMe", "Hack The Box", "PortSwigger", "OverTheWire", "PicoCTF", "VirtualBox / Home Lab", "Custom Home Lab"] }
+              - { label: "Environment", name: "environment", widget: "string", required: false }
+              - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"], default: "Intermediate", required: false }
+              - { label: "Completion Status", name: "status", widget: "select", options: ["Practiced in a controlled lab", "Completed", "In progress", "Learning", "Documentation available", "Draft"], default: "Practiced in a controlled lab", required: false }
+              - { label: "Lab Objective", name: "objective", widget: "text", required: false }
               - { label: "Description", name: "description", widget: "text" }
+              - { label: "Outcome / Key Takeaway", name: "outcome", widget: "text", required: false }
               - { label: "Tools Used", name: "tools", widget: "list" }
               - { label: "Screenshots", name: "screenshots", widget: "list", field: { label: "Image", name: "image", widget: "image" }, required: false }
+              - { label: "Dedicated Lab Page URL", name: "detail_url", widget: "string", required: false }
               - { label: "Write-up Link", name: "writeup_url", widget: "string", required: false }
               - { label: "Tags", name: "tags", widget: "list" }
+              - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
+              - { label: "Keep as Draft (Unlisted)", name: "draft", widget: "boolean", default: false, required: false }
 
   - name: "domains_collection"
     label: "Cybersecurity Domains"
@@ -622,8 +667,7 @@ collections:
               - { label: "Domain Name", name: "name", widget: "string" }
               - { label: "Icon Class", name: "icon", widget: "string" }
               - { label: "Description", name: "description", widget: "text" }
-              - { label: "Skill Percentage (0-100)", name: "skill_percentage", widget: "number", value_type: "int" }
-              - { label: "Experience Level", name: "experience_level", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"] }
+              - { label: "Focus / Training Context", name: "focus_tag", widget: "string" }
 
   - name: "platforms_collection"
     label: "Learning Platforms"
@@ -639,11 +683,8 @@ collections:
             fields:
               - { label: "Platform Name", name: "name", widget: "string" }
               - { label: "Logo Class / Image", name: "logo", widget: "string" }
-              - { label: "Progress Percentage (0-100)", name: "progress", widget: "number", value_type: "int" }
-              - { label: "Courses Completed", name: "courses_completed", widget: "number", value_type: "int" }
-              - { label: "Badges Earned", name: "badges", widget: "number", value_type: "int" }
-              - { label: "Certificates Earned", name: "certificates", widget: "number", value_type: "int" }
-              - { label: "Hours Learned", name: "hours_learned", widget: "number", value_type: "int" }
+              - { label: "Focus Area", name: "focus", widget: "string" }
+              - { label: "Training Notes", name: "notes", widget: "text" }
 
   - name: "achievements_collection"
     label: "Achievements"
@@ -847,58 +888,124 @@ collections:
       - { label: "Page Body", name: "body", widget: "markdown" }
 
   - name: "projects"
-    label: "Projects Collection"
+    label: "Project Case Studies"
     folder: "src/projects"
     create: true
     slug: "{{slug}}"
+    summary: "{{title}} — {{category}} ({{status}})"
+    sortable_fields: ["order", "title", "status", "category"]
     fields:
       - { label: "Project Title", name: "title", widget: "string" }
-      - { label: "Category", name: "category", widget: "select", options: ["Web Security", "Network Security", "Penetration Testing", "Ethical Hacking", "Digital Forensics", "DFIR", "Malware Analysis", "Active Directory", "Linux", "Windows", "Python", "Bash", "Automation", "Cloud Security", "AI Security", "OSINT", "Reverse Engineering", "SOC", "Blue Team", "Red Team", "Home Lab"], default: "Digital Forensics" }
-      - { label: "Difficulty Level", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"], default: "Intermediate" }
-      - { label: "Status", name: "status", widget: "select", options: ["Completed", "Active", "In-Progress", "Archived"], default: "Completed" }
-      - { label: "Version Tag", name: "version", widget: "string", required: false, default: "v1.0" }
-      - { label: "Last Updated Date", name: "last_updated", widget: "datetime", required: false }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false }
+      - { label: "Category", name: "category", widget: "select", options: ["Network Security", "Vulnerability Assessment", "Web Application Security", "Linux Security", "Windows and Active Directory", "Digital Forensics", "Security Automation", "Security Research"], default: "Network Security" }
+      - { label: "Status", name: "status", widget: "select", options: ["Completed", "In Progress", "Learning Exercise", "Draft"], default: "Learning Exercise" }
+      - { label: "Difficulty Level", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"], default: "Intermediate" }
+      - { label: "Date / Timeframe (Optional)", name: "timeframe", widget: "string", required: false, hint: "Include only if verified (e.g. 2026 or 2025 – Present)" }
       - { label: "Short Description", name: "description", widget: "text" }
-      - { label: "Cover / Featured Image", name: "featured_image", widget: "image", required: false }
-      - { label: "Problem Statement", name: "problem_statement", widget: "text", required: false }
-      - { label: "Methodology", name: "methodology", widget: "text", required: false }
-      - { label: "Technologies & Stack", name: "technologies", widget: "list", required: false }
-      - { label: "Programming Languages", name: "programming_languages", widget: "list", required: false }
+      - { label: "Objective", name: "objective", widget: "text", required: false, hint: "Security problem or learning objective addressed" }
+      - { label: "Environment", name: "environment", widget: "text", required: false, hint: "OS, virtual machines, lab software, and isolated network scope" }
+      - name: "tools_used"
+        label: "Tools & Purpose"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Tool / Technology Name", name: "name", widget: "string" }
+          - { label: "Role in Project", name: "purpose", widget: "text" }
+      - { label: "Technology Filter Tags", name: "technologies", widget: "list", required: false, hint: "Short tags used for filtering and search" }
+      - { label: "Methodology Steps", name: "methodology_steps", widget: "list", field: { label: "Step", name: "step", widget: "string" }, required: false }
+      - { label: "Findings / Observations", name: "findings", widget: "text", required: false, hint: "Report only verified observations and simulated outcomes accurately" }
+      - { label: "Technical Lessons Learned", name: "lessons_learned", widget: "text", required: false }
+      - { label: "Planned Improvements", name: "future_improvements", widget: "text", required: false }
+      - { label: "Scope & Accuracy Note", name: "scope_note", widget: "text", required: false, hint: "Distinguish home-lab / simulated work from real organizational audits" }
+      - { label: "Cover / Featured Image (Illustrative Art)", name: "featured_image", widget: "image", required: false }
+      - { label: "Cover Image Label", name: "cover_image_label", widget: "string", required: false, default: "Illustrative Cover Art — Conceptual Portfolio Visual (Not Live Evidence)" }
+      - { label: "Evidence Notes", name: "evidence_note", widget: "text", required: false }
+      - name: "screenshots"
+        label: "Evidence Screenshots & Diagrams"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Image / Screenshot", name: "image", widget: "image" }
+          - { label: "Evidence Type Label", name: "evidence_type", widget: "select", options: ["Terminal Output", "Lab Screenshot", "Topology Diagram", "Report Capture", "Illustrative Visual"], default: "Lab Screenshot" }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
       - { label: "GitHub Repository URL", name: "github_link", widget: "string", required: false, pattern: ['^https?://.*github\.com/.*', 'Must be a valid GitHub URL'] }
+      - { label: "Related Lab Page URL", name: "related_lab_url", widget: "string", required: false, hint: "e.g. /labs/network-reconnaissance-enumeration/" }
+      - { label: "Documentation / Guide URL", name: "documentation", widget: "string", required: false }
       - { label: "Live Demo URL", name: "live_demo", widget: "string", required: false, pattern: ['^https?://.*', 'Must be a valid URL'] }
-      - { label: "Documentation Link", name: "documentation", widget: "string", required: false }
-      - { label: "PDF Report Download URL", name: "pdf", widget: "string", required: false }
-      - { label: "Screenshots", name: "screenshots", widget: "list", field: { label: "Screenshot", name: "image", widget: "image" }, required: false }
-      - { label: "Lessons Learned", name: "lessons_learned", widget: "text", required: false }
-      - { label: "Future Enhancements", name: "future_improvements", widget: "text", required: false }
+      - { label: "PDF Report URL", name: "pdf", widget: "file", required: false }
+      - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
+      - { label: "Keep as Draft (Unlisted)", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
       - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
       - { label: "Open Graph / SEO Image", name: "og_image", widget: "image", required: false }
       - { label: "Canonical URL", name: "canonical_url", widget: "string", required: false }
       - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/project.njk" }
-      - { label: "Detailed Specification Body", name: "body", widget: "markdown" }
+      - { label: "Additional Notes / Diagrams (Markdown)", name: "body", widget: "markdown", required: false }
 
   - name: "labs"
     label: "Virtual Cyber Labs"
     folder: "src/labs"
     create: true
     slug: "{{slug}}"
+    summary: "{{title}} — {{category}} ({{status}})"
+    sortable_fields: ["order", "title", "status", "category"]
     fields:
       - { label: "Lab Title", name: "title", widget: "string" }
-      - { label: "Platform / Category", name: "platform", widget: "select", options: ["Blue Team Labs", "TryHackMe", "Hack The Box", "PortSwigger", "VirtualBox / Home Lab", "Cisco Packet Tracer", "DFIR Labs", "Malware Labs"], default: "VirtualBox / Home Lab" }
-      - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"], default: "Intermediate" }
-      - { label: "Status", name: "status", widget: "select", options: ["Active", "Completed", "Configured"], default: "Active" }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Tools Used", name: "tools", widget: "list", required: false }
-      - { label: "Skills Learned", name: "skills_learned", widget: "list", required: false }
-      - { label: "Writeup URL", name: "writeup_url", widget: "string", required: false }
+      - { label: "Display Order", name: "order", widget: "number", value_type: "int", default: 10, required: false }
+      - { label: "Lab Category", name: "category", widget: "select", options: ["Network Reconnaissance", "Vulnerability Assessment", "Web Application Security", "Linux Security", "Windows Security", "Active Directory Security", "Digital Forensics", "Security Tools and Automation", "Penetration Testing Methodology"], default: "Network Reconnaissance" }
+      - { label: "Platform / Environment Type", name: "platform", widget: "select", options: ["VirtualBox / Home Lab", "TryHackMe", "TryHackMe / VirtualBox", "Hack The Box", "PortSwigger", "Blue Team Labs", "DFIR Labs", "Cisco Packet Tracer", "Controlled Assessment Study"], default: "VirtualBox / Home Lab" }
+      - { label: "Completion Status", name: "status", widget: "select", options: ["Practiced in a controlled lab", "Completed", "In progress", "Learning", "Documentation available", "Draft"], default: "Practiced in a controlled lab" }
+      - { label: "Difficulty Level", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced"], default: "Intermediate" }
+      - { label: "Publication / Updated Date", name: "date", widget: "datetime", required: false, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Timeframe Label (Optional)", name: "timeframe", widget: "string", required: false, hint: "e.g. 2025 – 2026" }
+      - { label: "Short Description", name: "description", widget: "text" }
+      - { label: "Learning Objectives", name: "learning_objective", widget: "text", required: false }
+      - { label: "Lab Environment", name: "environment", widget: "text", required: false, hint: "Operating systems, VMs, or isolated virtual network scope actually used" }
+      - name: "tools_detailed"
+        label: "Tools Used & Purpose"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Tool Name", name: "name", widget: "string" }
+          - { label: "Purpose in This Lab", name: "purpose", widget: "text" }
+      - { label: "Tool Filter Tags", name: "lab_tools", widget: "list", required: false, hint: "Short tool names indexed for search and card tags" }
+      - { label: "Numbered Methodology Steps", name: "methodology_steps", widget: "list", field: { label: "Step", name: "step", widget: "string" }, required: false }
+      - name: "commands_used"
+        label: "Commands Used & Explanations"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Command", name: "command", widget: "string" }
+          - { label: "Explanation", name: "explanation", widget: "text" }
+      - { label: "Technical Observations", name: "observations", widget: "text", required: false }
+      - { label: "Troubleshooting & Notes", name: "troubleshooting", widget: "text", required: false }
+      - { label: "Results & Outcomes", name: "results", widget: "text", required: false }
+      - { label: "Lessons Learned", name: "what_i_learned", widget: "text", required: false }
+      - { label: "Next Steps", name: "next_steps", widget: "text", required: false }
+      - { label: "Topics Covered / Skills Learned", name: "skills_learned", widget: "list", required: false }
+      - { label: "Authorized Scope Notice", name: "scope_note", widget: "text", required: false, hint: "Clarifies isolated/authorized virtual lab boundaries" }
+      - { label: "Evidence & Screenshots Note", name: "evidence_note", widget: "text", required: false }
+      - name: "screenshots"
+        label: "Evidence & Screenshots"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Image / Screenshot", name: "image", widget: "image" }
+          - { label: "Evidence Label", name: "evidence_type", widget: "select", options: ["Lab Screenshot", "Terminal Output", "Topology Diagram", "Report Capture", "Illustrative Visual"], default: "Lab Screenshot" }
+          - { label: "Caption", name: "caption", widget: "string", required: false }
+      - { label: "Related Project URL", name: "related_project_url", widget: "string", required: false, hint: "e.g. /projects/soc-home-lab/" }
+      - { label: "GitHub / Documentation URL", name: "documentation_url", widget: "string", required: false }
+      - { label: "Related Writeup URL", name: "writeup_url", widget: "string", required: false }
       - { label: "Config / PCAP Download URL", name: "config_download", widget: "string", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, required: false }
+      - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false }
+      - { label: "Keep as Draft (Unlisted)", name: "draft", widget: "boolean", default: false, required: false }
       - { label: "SEO Title", name: "seo_title", widget: "string", required: false }
       - { label: "SEO Description", name: "seo_description", widget: "text", required: false }
       - { label: "Open Graph / SEO Image", name: "og_image", widget: "image", required: false }
       - { label: "Canonical URL", name: "canonical_url", widget: "string", required: false }
       - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/lab.njk" }
-      - { label: "Lab Documentation Body", name: "body", widget: "markdown" }
+      - { label: "Additional Lab Notes (Markdown)", name: "body", widget: "markdown", required: false }
 
   - name: "research"
     label: "Research Papers & Reports"
@@ -952,27 +1059,41 @@ collections:
     fields:
       - { label: "Article Title", name: "title", widget: "string", hint: "The main title displayed across the blog and in search results." }
       - { label: "Article URL Slug", name: "slug", widget: "slug_generator", required: true, hint: "Automatically generated from title. Shows live URL and checks for duplicates." }
-      - { label: "Short Introduction / Excerpt", name: "excerpt", widget: "text", hint: "1-2 sentence overview shown on blog cards and below the article header." }
+      - { label: "Subtitle (Optional)", name: "subtitle", widget: "string", required: false, hint: "Technical subheading displayed beneath the article title." }
+      - { label: "Short Introduction / Excerpt", name: "excerpt", widget: "text", hint: "1-2 sentence overview shown on blog cards and in search results." }
+      - { label: "Article Format", name: "article_format", widget: "select", options: ["Technical Tutorial", "Practical Lab Walkthrough", "Security Tool Guide", "Cybersecurity Research Article", "Cybersecurity Fundamentals"], default: "Technical Tutorial", required: false, hint: "Classifies the article style on the blog and article header." }
+      - { label: "Technical Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"], default: "Intermediate", required: false }
+      - { label: "Featured Article", name: "featured", widget: "boolean", default: false, required: false, hint: "Highlight in Featured Article and Recommended Writeups." }
       - { label: "Featured Cover Image", name: "image", widget: "image", required: false, hint: "Cover photo displayed at the top of the article and on the blog listing." }
       - { label: "Image Alternative Text", name: "imageAlt", widget: "string", required: false, hint: "Descriptive alt text for accessibility and image SEO." }
-      - { label: "Author Name", name: "author", widget: "string", default: "Aimad Ul Islam", hint: "Primary author of this research write-up." }
+      - { label: "Author Name", name: "author", widget: "string", default: "Aimad Ul Islam", hint: "Primary author of this technical write-up." }
       - { label: "Publication Date", name: "date", widget: "datetime", format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
       - { label: "Last Updated Date", name: "updated", widget: "datetime", required: false, format: "YYYY-MM-DDTHH:mm:ssZ", date_format: "YYYY-MM-DD", time_format: "HH:mm" }
-      - { label: "Category", name: "categories", widget: "list", default: ["Cybersecurity"], hint: "Primary category and topics (e.g. Cybersecurity, DFIR, Malware Analysis, Linux, Networking)." }
-      - { label: "Tags", name: "tags", widget: "list", default: ["cybersecurity", "security-research"], hint: "Topic tags for filtering and related post suggestions." }
-      - { label: "Draft or Publication Status", name: "status", widget: "select", options: ["Published", "Draft"], default: "Published", hint: "Set to 'Draft' to keep this writeup unlisted and exclude from public feeds." }
-      - { label: "Keep as Draft (Unlisted)", name: "draft", widget: "boolean", default: false, required: false, hint: "Secondary safety toggle: when ON, post is completely omitted from the public blog." }
-      - { label: "Technical Difficulty", name: "difficulty", widget: "select", options: ["Beginner", "Intermediate", "Advanced", "Expert"], default: "Intermediate", required: false }
+      - { label: "Categories", name: "categories", widget: "list", default: ["Cybersecurity"], hint: "Use established categories (e.g., Cybersecurity, Network Security, Vulnerability Assessment, Web Application Security, Penetration Testing, Linux Security, Windows Security, Active Directory, Digital Forensics, Forensics, Malware Analysis, OSINT, Linux, Networking, Programming, Tutorials)." }
+      - { label: "Tags", name: "tags", widget: "list", default: ["cybersecurity", "security-research"], hint: "Topic tags for search filtering and related article matching." }
+      - { label: "Draft or Publication Status", name: "status", widget: "select", options: ["Published", "Draft"], default: "Published", hint: "Set to 'Draft' to keep this writeup unlisted and exclude from public builds, feeds, and search." }
+      - { label: "Keep as Draft (Unlisted)", name: "draft", widget: "boolean", default: false, required: false, hint: "When ON, post is omitted from all public URLs, listings, RSS feeds, and sitemaps." }
+      - { label: "Published (Show Publicly)", name: "published", widget: "boolean", default: true, required: false, hint: "Secondary visibility switch; must stay ON for public publishing." }
+      - { label: "Reading Time Override (Minutes, Optional)", name: "readingTime", widget: "number", value_type: "int", required: false, hint: "Leave empty to automatically calculate reading time from article word count." }
       - label: "Main Article Content"
         name: "body"
         widget: "markdown"
-        hint: "Full Markdown editor. Supports headings (##, ###), bullet/numbered lists, blockquotes, tables, images, and syntax-highlighted code blocks (```python, ```bash, ```powershell, ```json, etc.)"
-      - { label: "GitHub Repository Link", name: "github_link", widget: "string", required: false, hint: "Optional link to the accompanying GitHub repository or tool script." }
+        hint: "Full Markdown editor. Supports headings (##, ###, ####), lists, blockquotes, callouts, tables, images, and syntax-highlighted code blocks (```python, ```bash, ```powershell, ```json, etc.)"
+      - { label: "GitHub Repository Link", name: "github_link", widget: "string", required: false, hint: "Optional link to the accompanying GitHub repository or script." }
       - { label: "Resource / Assets Download URL", name: "download_url", widget: "file", required: false, hint: "Optional downloadable assets, cheat sheet, or companion PDF file." }
+      - { label: "Connected Project Case Studies (Slugs)", name: "related_projects", widget: "list", required: false, hint: "Optional slugs from Projects (e.g., dfir-memory-disk-investigation, soc-home-lab-splunk-snort)." }
+      - { label: "Connected Practical Labs (Slugs)", name: "related_labs", widget: "list", required: false, hint: "Optional slugs from Labs (e.g., network-reconnaissance-enumeration, digital-forensics-cryptography-fundamentals)." }
+      - { label: "Connected Skill Domains", name: "related_skills", widget: "list", required: false, hint: "Optional category names from Skills (e.g., Digital Forensics and Cryptography, Web Application Security)." }
+      - { label: "Connected Articles (Slugs)", name: "related_articles", widget: "list", required: false, hint: "Optional slugs of companion articles to cross-link." }
+      - name: "external_resources"
+        label: "External Resources & Citations"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Resource Title", name: "title", widget: "string" }
+          - { label: "Resource URL", name: "url", widget: "string", pattern: ['^https?://.*', 'Must be a valid HTTP/HTTPS URL'] }
       - { label: "SEO Title", name: "seo_title", widget: "string", required: false, hint: "Custom browser and Google title. Defaults to Article Title." }
       - { label: "SEO Description", name: "seo_description", widget: "text", required: false, hint: "Custom meta description for search engines. Defaults to Short Introduction." }
       - { label: "Social Sharing Image", name: "og_image", widget: "image", required: false, hint: "Custom Open Graph image for social sharing. Defaults to Featured Cover Image." }
       - { label: "Canonical URL Override", name: "canonical_url", widget: "string", required: false, hint: "Custom canonical URL. Automatically generated if left empty." }
       - { label: "Layout", name: "layout", widget: "hidden", default: "layouts/post.njk" }
-
-

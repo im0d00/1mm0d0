@@ -4,12 +4,15 @@ eleventyExcludeFromCollections: true
 ---
 [
   {%- for post in collections.posts %}
-  {%- if not post.data.draft and post.data.status != "Draft" %}
+  {%- if not post.data.draft and post.data.published != false and post.data.status != "Draft" and post.data.status != "Unpublished" %}
   {
     "type": "Blog",
     "title": {{ post.data.title | dump | safe }},
     "subtitle": {{ (post.data.subtitle or "") | dump | safe }},
-    "description": {{ (post.data.excerpt or "") | dump | safe }},
+    "description": {{ (post.data.excerpt or post.data.subtitle or "") | dump | safe }},
+    "content": {{ (post | postSearchText(1200)) | dump | safe }},
+    "format": {{ (post.data.article_format or post.data.format or "Technical Article") | dump | safe }},
+    "date": {{ (post.date | htmlDateString) | dump | safe }},
     "author": {{ (post.data.author or "Aimad Ul Islam") | dump | safe }},
     "category": {{ (post.data.categories[0] or "Cybersecurity") | dump | safe }},
     "categories": {{ (post.data.categories or []) | dump | safe }},
@@ -19,54 +22,93 @@ eleventyExcludeFromCollections: true
   {%- endif %}
   {%- endfor %}
   {%- for proj in collections.projects %}
+  {%- if not proj.data.draft and proj.data.published != false and proj.data.status != "Draft" %}
+  {%- set projTags = [] %}
+  {%- for t in proj.data.technologies or [] %}{% set projTags = (projTags.push(t), projTags) %}{% endfor %}
+  {%- for t in proj.data.tools_used or [] %}{% if t.name and t.name not in projTags %}{% set projTags = (projTags.push(t.name), projTags) %}{% endif %}{% endfor %}
   {
     "type": "Project",
     "title": {{ proj.data.title | dump | safe }},
-    "description": {{ (proj.data.description or proj.data.problem_statement or proj.data.summary or "") | dump | safe }},
-    "category": {{ (proj.data.category or "Digital Forensics") | dump | safe }},
-    "tags": ["Python", "Volatility 3", "Memory Forensics", "YARA", "Incident Response", "Malware Analysis"],
+    "description": {{ (proj.data.objective or proj.data.description or proj.data.problem_statement or "") | dump | safe }},
+    "category": {{ (proj.data.category or "Cybersecurity") | dump | safe }},
+    "tags": {{ (projTags if projTags.length > 0 else ["Security"]) | dump | safe }},
     "url": {{ proj.url | dump | safe }}
   },
+  {%- endif %}
   {%- endfor %}
   {%- for proj in projects.items %}
+  {%- if not proj.draft and proj.published != false and proj.status != "Draft" %}
   {
     "type": "Project",
     "title": {{ proj.title | dump | safe }},
     "description": {{ (proj.description or "") | dump | safe }},
-    "category": {{ (proj.category or "Security Engineering") | dump | safe }},
-    "tags": {{ (proj.technologies or ["Python", "Security"]) | dump | safe }},
+    "category": {{ (proj.category or "Cybersecurity") | dump | safe }},
+    "tags": {{ (proj.technologies or ["Security"]) | dump | safe }},
     "url": "/projects/"
   },
+  {%- endif %}
   {%- endfor %}
   {%- for lab in collections.labs %}
+  {%- if not lab.data.draft and lab.data.published != false and lab.data.status != "Draft" %}
+  {%- set labTags = [] %}
+  {%- for t in (lab.data.lab_tools or (lab.data.tools | labTools)) %}{% set labTags = (labTags.push(t), labTags) %}{% endfor %}
+  {%- for td in lab.data.tools_detailed or [] %}{% if td.name and td.name not in labTags %}{% set labTags = (labTags.push(td.name), labTags) %}{% endif %}{% endfor %}
+  {%- for s in lab.data.skills_learned or [] %}{% if s not in labTags %}{% set labTags = (labTags.push(s), labTags) %}{% endif %}{% endfor %}
+  {%- if lab.data.platform %}{% set labTags = (labTags.push(lab.data.platform), labTags) %}{% endif %}
+  {%- if lab.data.status %}{% set labTags = (labTags.push(lab.data.status), labTags) %}{% endif %}
   {
     "type": "Lab",
     "title": {{ (lab.data.title or lab.data.name) | dump | safe }},
-    "description": {{ (lab.data.description or "") | dump | safe }},
-    "category": {{ (lab.data.platform or "Virtual Lab") | dump | safe }},
-    "tags": ["Active Directory", "SOC", "Cyber Defense", "Homelab", "Splunk", "Windows Server", "pfSense", "Detection Engineering"],
+    "description": {{ (lab.data.learning_objective or lab.data.description or "") | dump | safe }},
+    "category": {{ (lab.data.category or lab.data.platform or "Cybersecurity Lab") | dump | safe }},
+    "tags": {{ (labTags if labTags.length > 0 else ["Lab"]) | dump | safe }},
     "url": {{ lab.url | dump | safe }}
   },
+  {%- endif %}
   {%- endfor %}
   {%- for lab in labs.items %}
+  {%- if not lab.draft and lab.published != false and lab.status != "Draft" %}
   {
     "type": "Lab",
     "title": {{ lab.name | dump | safe }},
-    "description": {{ lab.description | dump | safe }},
-    "category": {{ lab.platform | dump | safe }},
-    "tags": {{ (lab.tools or ["Lab", "Simulation"]) | dump | safe }},
-    "url": "/labs/"
+    "description": {{ (lab.objective or lab.description) | dump | safe }},
+    "category": {{ (lab.category or lab.platform or "Cybersecurity Lab") | dump | safe }},
+    "tags": {{ (lab.tools or ["Lab"]) | dump | safe }},
+    "url": {{ (lab.detail_url or "/labs/") | dump | safe }}
+  },
+  {%- endif %}
+  {%- endfor %}
+  {%- for cat in skills.categories %}
+  {
+    "type": "Skill",
+    "title": {{ cat.category_name | dump | safe }},
+    "description": {{ (cat.summary or "Technical cybersecurity capability domain") | dump | safe }},
+    "category": "Technical Skills",
+    "tags": {{ (cat.tools or []) | dump | safe }},
+    "url": "/#skills"
+  },
+  {%- endfor %}
+  {%- for tool in tools.items %}
+  {
+    "type": "Tool",
+    "title": {{ tool.name | dump | safe }},
+    "description": {{ ((tool.level or "Hands-on experience") + " — " + (tool.usage or tool.category)) | dump | safe }},
+    "category": {{ tool.category | dump | safe }},
+    "tags": [{{ (tool.level or "Hands-on experience") | dump | safe }}, {{ tool.category | dump | safe }}],
+    "url": "/#tools"
   },
   {%- endfor %}
   {%- for rep in collections.research %}
+  {%- if not rep.data.draft and rep.data.status != "Draft" %}
   {
     "type": "Research",
     "title": {{ rep.data.title | dump | safe }},
     "description": {{ (rep.data.summary or rep.data.description or "") | dump | safe }},
-    "category": {{ (rep.data.category or "Architecture & Defense") | dump | safe }},
-    "tags": ["Research", "Whitepaper", "Zero Trust", "Threat Modeling", "Hybrid Networks"],
+    "category": {{ (rep.data.category or "Security Research") | dump | safe }},
+    "tags": {{ (rep.data.tags or ["Research"]) | dump | safe }},
     "url": {{ rep.url | dump | safe }}
   },
+  {%- endif %}
   {%- endfor %}
   {%- for report in reports.items %}
   {
@@ -79,93 +121,131 @@ eleventyExcludeFromCollections: true
   },
   {%- endfor %}
   {%- for dl in collections.downloads %}
+  {%- if not dl.data.draft and dl.data.status != "Draft" %}
   {
     "type": "Download",
     "title": {{ (dl.data.title or dl.data.name) | dump | safe }},
     "description": {{ (dl.data.description or "") | dump | safe }},
-    "category": {{ (dl.data.category or "Cheatsheet") | dump | safe }},
+    "category": {{ (dl.data.category or "Resource") | dump | safe }},
     "tags": ["Download", {{ (dl.data.format or "PDF") | dump | safe }}],
     "url": {{ dl.url | dump | safe }}
   },
+  {%- endif %}
+  {%- endfor %}
+  {%- for exp in experience.items %}
+  {%- if exp.published != false %}
+  {
+    "type": "Experience",
+    "title": {{ exp.position | dump | safe }},
+    "description": {{ ((exp.company + " (" + exp.start_date + " - " + ("Present" if exp.current else exp.end_date) + ") — ") + (exp.description or "")) | dump | safe }},
+    "category": {{ (exp.employment_type or "Practical Experience") | dump | safe }},
+    "tags": {{ (exp.technologies or ["Experience"]) | dump | safe }},
+    "url": "/#experience"
+  },
+  {%- endif %}
+  {%- endfor %}
+  {%- for edu in education.items %}
+  {%- if edu.published != false %}
+  {
+    "type": "Training",
+    "title": {{ (edu.course + " — " + edu.institution) | dump | safe }},
+    "description": {{ (edu.description or "") | dump | safe }},
+    "category": {{ (edu.program_type or "Education & Training") | dump | safe }},
+    "tags": [{{ edu.institution | dump | safe }}, {{ (edu.current_status or "Completed") | dump | safe }}, {{ (edu.exam_status or edu.degree or "Training") | dump | safe }}],
+    "url": "/#training"
+  },
+  {%- endif %}
   {%- endfor %}
   {%- for cert in certifications.items %}
+  {%- if cert.published != false %}
   {
     "type": "Certification",
     "title": {{ cert.name | dump | safe }},
-    "description": {{ (cert.provider + " - " + cert.status) | dump | safe }},
-    "category": "Credentials",
-    "tags": [{{ cert.provider | dump | safe }}, "Certification", "Credential"],
+    "description": {{ ((cert.provider + " — " + (cert.category or cert.status)) + (" (" + cert.exam_status + ")" if cert.exam_status else "")) | dump | safe }},
+    "category": {{ (cert.category or "Credentials") | dump | safe }},
+    "tags": {{ (cert.skill_tags or [cert.provider, cert.status]) | dump | safe }},
     "url": "/#certifications"
+  },
+  {%- endif %}
+  {%- endfor %}
+  {%- for lp in learning_pathways.items %}
+  {
+    "type": "Learning Pathway",
+    "title": {{ lp.title | dump | safe }},
+    "description": {{ ((lp.status + " — " + lp.focus_area + ". ") + (lp.description or "")) | dump | safe }},
+    "category": "Currently Learning Pathways",
+    "tags": {{ (["Currently Learning", lp.status, lp.focus_area].concat(lp.topics or [])) | dump | safe }},
+    "url": "/#pathway-{{ loop.index }}"
   },
   {%- endfor %}
   {
     "type": "Page",
-    "title": "Home - Aimad Security Platform",
-    "description": "Cybersecurity operations portfolio, SOC monitoring, DFIR incident analysis, and technical research.",
+    "title": "Home - Aimad ul Islam | Aimad Security",
+    "description": "Computer Science & Cybersecurity portfolio featuring SOC home labs, DFIR practice, network security projects, and technical writeups.",
     "category": "Platform",
-    "tags": ["home", "security", "aimad", "soc", "portfolio", "ethical hacking"],
+    "tags": ["home", "security", "aimad", "soc", "portfolio", "cybersecurity"],
     "url": "/"
   },
   {
     "type": "Page",
     "title": "About Aimad ul Islam Khan",
-    "description": "Cybersecurity student, SOC analyst, DFIR researcher, Cisco certified network defender, and bio.",
+    "description": "BSc Computer Science graduate from University of Peshawar focusing on network defense, SOC workflows, Cisco networking, and DFIR.",
     "category": "About",
     "tags": ["about", "bio", "profile", "aimad", "experience", "education", "certifications"],
     "url": "/about/"
   },
   {
     "type": "Page",
-    "title": "Cybersecurity Projects Hub",
-    "description": "Comprehensive index of defensive security tools, forensic parsers, and custom automation scripts.",
+    "title": "Cybersecurity Projects & GitHub Repositories",
+    "description": "Open-source security repositories, SOC home lab configurations, Python PCAP analysis tools, and Linux hardening scripts.",
     "category": "Projects",
-    "tags": ["projects", "python", "automation", "tools", "github", "software"],
+    "tags": ["projects", "python", "automation", "tools", "github", "linux hardening"],
     "url": "/projects/"
   },
   {
     "type": "Page",
-    "title": "Hands-on Cybersecurity Labs",
-    "description": "Practical simulation environments: Active Directory forest, Splunk SIEM ingestion, malware sandbox.",
+    "title": "Cybersecurity Labs & Hands-On Practice",
+    "description": "Hands-on virtual exercises in packet capture triage, Blue Team incident analysis, and isolated vulnerability remediation.",
     "category": "Labs",
-    "tags": ["labs", "homelab", "active directory", "splunk", "simulation", "virtualization"],
+    "tags": ["labs", "homelab", "active directory", "wireshark", "blue team", "virtualization"],
     "url": "/labs/"
   },
   {
     "type": "Page",
-    "title": "Cybersecurity Knowledge Hub & Blog",
-    "description": "Practical ethical hacking tutorials, digital forensics guides, malware evasion analysis, and Linux administration.",
+    "title": "Cybersecurity Technical Blog & Writeups",
+    "description": "Practical writeups covering digital forensics, Nmap enumeration, Metasploit lab guides, Python scripting, and Linux essentials.",
     "category": "Blog",
     "tags": ["blog", "posts", "articles", "tutorials", "guides", "writeups"],
     "url": "/blog/"
   },
   {
     "type": "Page",
-    "title": "Security Research & Whitepapers",
-    "description": "In-depth threat research, Zero Trust architecture models, enterprise telemetry, and whitepapers.",
+    "title": "Security Research & Technical Notes",
+    "description": "Cybersecurity study focus areas, technical documentation, and upcoming research notes by Aimad ul Islam Khan.",
     "category": "Research",
-    "tags": ["research", "whitepapers", "zero trust", "threat modeling", "reports"],
+    "tags": ["research", "dfir", "network telemetry", "linux hardening", "notes"],
     "url": "/research/"
   },
   {
     "type": "Page",
-    "title": "Contact & Security Operations Desk",
-    "description": "Direct communication channel, PGP encryption fingerprint, SOC consulting inquiries, and availability.",
+    "title": "Contact Aimad ul Islam",
+    "description": "Direct contact email, GitHub, LinkedIn, and inquiry form for entry-level SOC analyst roles, internships, and technical collaboration.",
     "category": "Contact",
-    "tags": ["contact", "email", "pgp", "hire", "consulting", "soc desk", "availability"],
+    "tags": ["contact", "email", "github", "linkedin", "soc", "internship"],
     "url": "/contact/"
   },
   {
     "type": "Resource",
     "title": "Privacy Policy",
-    "description": "Our commitment to data privacy, zero intrusive tracking, and data protection.",
+    "description": "Commitment to visitor privacy, minimal data handling, and static delivery security.",
     "category": "Legal & Governance",
-    "tags": ["privacy", "gdpr", "data", "legal"],
+    "tags": ["privacy", "data", "legal"],
     "url": "/resources/privacy-policy/"
   },
   {
     "type": "Resource",
     "title": "Terms of Use",
-    "description": "Terms governing site access, intellectual property, and educational boundaries.",
+    "description": "Terms governing site access, educational boundaries, and intellectual property.",
     "category": "Legal & Governance",
     "tags": ["terms", "legal", "usage", "policy"],
     "url": "/resources/terms/"
@@ -173,23 +253,23 @@ eleventyExcludeFromCollections: true
   {
     "type": "Resource",
     "title": "Vulnerability Disclosure",
-    "description": "Responsible vulnerability disclosure guidelines and PGP encryption channel.",
+    "description": "Responsible vulnerability disclosure guidelines for reporting issues affecting this website.",
     "category": "Security Defense",
-    "tags": ["vulnerability", "disclosure", "bug-bounty", "pgp"],
+    "tags": ["vulnerability", "disclosure", "security"],
     "url": "/resources/responsible-disclosure/"
   },
   {
     "type": "Resource",
     "title": "Infrastructure Security Policy",
-    "description": "Technical overview of system architecture, CSP, WAF, and SSL hardening.",
+    "description": "Overview of static hosting architecture, CSP headers, and transport security.",
     "category": "Security Defense",
-    "tags": ["security", "csp", "waf", "ssl"],
+    "tags": ["security", "csp", "ssl"],
     "url": "/resources/security-policy/"
   },
   {
     "type": "Resource",
     "title": "Frequently Asked Questions (FAQ)",
-    "description": "Answers about lab setups, DFIR research, certification journey, and consulting.",
+    "description": "Answers about home lab setups, study paths, certifications, and project repositories.",
     "category": "Support",
     "tags": ["faq", "help", "labs", "support"],
     "url": "/resources/faq/"
@@ -197,7 +277,7 @@ eleventyExcludeFromCollections: true
   {
     "type": "Resource",
     "title": "System Changelog",
-    "description": "Version history, feature releases, and architecture improvements.",
+    "description": "Version history and platform updates for Aimad Security.",
     "category": "Releases",
     "tags": ["changelog", "updates", "releases", "version"],
     "url": "/resources/changelog/"

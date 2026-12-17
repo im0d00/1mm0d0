@@ -10,6 +10,20 @@ categories: ["Cybersecurity", "Networking", "Tutorials"]
 tags: ["nmap", "port-scanning", "enumeration", "penetration-testing", "networking", "nse-scripts", "ethical-hacking"]
 readingTime: 15
 emoji: "🗺️"
+seo_title: "Nmap Deep Dive: Port Scanning & Enumeration | Aimad ul Islam"
+seo_description: "Comprehensive guide to Nmap scan types, NSE scripting, service detection, output formats, and network enumeration methodology."
+article_format: "Security Tool Guide"
+related_projects:
+  - wireshark-network-analysis-lab
+  - ethical-hacking-assessment-labs
+related_labs:
+  - network-reconnaissance-enumeration
+  - vulnerability-assessment
+related_skills:
+  - Network Security and Reconnaissance
+related_articles:
+  - metasploitable-complete-guide
+  - wireless-hacking-cracking-wpa2-wpa3-pmkid-injection-and-rogue-ap-attacks-—-the-complete-wifi-red-team-guide
 ---
 
 ## What is Nmap?

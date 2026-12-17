@@ -1,7 +1,7 @@
 ---
 layout: "layouts/post.njk"
 title: "Linux Essentials: Every Command You Actually Need"
-subtitle: "From file permissions to bash scripting — the complete Linux reference guide for cybersecurity professionals, built during my Cisco Linux Essentials (LPI PDC) certification."
+subtitle: "From file permissions to bash scripting — the complete Linux reference guide for cybersecurity professionals, built during my Cisco Linux Essentials course."
 date: 2026-06-28
 updated: 2026-07-01
 author: "Aimad Ul Islam"
@@ -10,6 +10,18 @@ categories: ["Linux", "Tutorials"]
 tags: ["linux", "bash", "command-line", "permissions", "scripting", "lpi"]
 readingTime: 20
 emoji: "🐧"
+seo_title: "Linux Essentials Commands for Cybersecurity | Aimad ul Islam"
+seo_description: "Practical Linux command-line reference covering permissions, processes, networking, systemd, and Bash scripting for cybersecurity study."
+article_format: "Cybersecurity Fundamentals"
+related_projects:
+  - linux-hardening-repair-toolkit
+related_labs:
+  - linux-security-system-enumeration
+related_skills:
+  - Linux and Windows Security
+related_articles:
+  - kali-linux-setup-guide
+  - nmap-complete-guide
 ---
 
 ## Introduction

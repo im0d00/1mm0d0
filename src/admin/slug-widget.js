@@ -7,7 +7,7 @@
     return;
   }
 
-  // Exact inventory of all 14 existing published articles
+  // Exact inventory of all 15 existing published articles
   var EXISTING_PUBLISHED_SLUGS = [
     '100-free-security-tools-the-ultimate-verified-guide-for-ethical-hackers-and-forensic-investigators',
     'advanced-malware-evasion-bypassing-edrs-with-direct-syscalls-etw-patching-and-amsi-bypass-—-the-complete-guide',
@@ -22,7 +22,8 @@
     'python-backdoor-injection',
     'python-for-security',
     'the-silent-threat-in-your-living-room-analyzing-modem-malware-and-the-chuck-norris-botnet',
-    'web-security-for-developers-the-complete-guide-to-building-secure-websites'
+    'web-security-for-developers-the-complete-guide-to-building-secure-websites',
+    'wireless-hacking-cracking-wpa2-wpa3-pmkid-injection-and-rogue-ap-attacks-—-the-complete-wifi-red-team-guide'
   ];
 
   var allKnownSlugs = new Set(EXISTING_PUBLISHED_SLUGS);

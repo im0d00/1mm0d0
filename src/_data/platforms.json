@@ -3,47 +3,32 @@
     {
       "name": "Cisco Networking Academy",
       "logo": "fa-solid fa-network-wired",
-      "progress": 100,
-      "courses_completed": 4,
-      "badges": 5,
-      "certificates": 4,
-      "hours_learned": 180
-    },
-    {
-      "name": "TryHackMe",
-      "logo": "fa-solid fa-terminal",
-      "progress": 85,
-      "courses_completed": 12,
-      "badges": 15,
-      "certificates": 3,
-      "hours_learned": 220
-    },
-    {
-      "name": "Hack The Box",
-      "logo": "fa-solid fa-cube",
-      "progress": 70,
-      "courses_completed": 8,
-      "badges": 10,
-      "certificates": 2,
-      "hours_learned": 160
+      "focus": "Networking Essentials, Cybersecurity, Linux Essentials & Ethical Hacking",
+      "notes": "Completed 4 courses and earned the Cisco Learn-A-Thon 2026 Achievement Award"
     },
     {
       "name": "BlueCapeSecurity",
       "logo": "fa-solid fa-microscope",
-      "progress": 100,
-      "courses_completed": 2,
-      "badges": 3,
-      "certificates": 1,
-      "hours_learned": 120
+      "focus": "Digital Forensics & Incident Response (DFIR)",
+      "notes": "Hands-on memory analysis, Windows artifact triage, and disk investigation labs"
+    },
+    {
+      "name": "TryHackMe",
+      "logo": "fa-solid fa-terminal",
+      "focus": "Blue Team, Packet Analysis & Linux Fundamentals",
+      "notes": "Guided defensive and offensive rooms using Wireshark, Nmap, and CLI tooling"
+    },
+    {
+      "name": "Hack The Box",
+      "logo": "fa-solid fa-cube",
+      "focus": "Enumeration & Introductory Labs",
+      "notes": "Starting Point labs practicing service discovery and defensive remediation analysis"
     },
     {
       "name": "Mastercard / Forage",
       "logo": "fa-solid fa-shield-cat",
-      "progress": 100,
-      "courses_completed": 1,
-      "badges": 2,
-      "certificates": 1,
-      "hours_learned": 30
+      "focus": "Cybersecurity Job Simulation",
+      "notes": "Practical exercises analyzing phishing indicators and security awareness controls"
     }
   ]
 }

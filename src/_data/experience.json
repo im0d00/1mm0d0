@@ -1,42 +1,66 @@
 {
   "items": [
     {
-      "company": "Lizzdo.com",
-      "position": "Co-Founder & Operations Specialist",
-      "employment_type": "Full-time / Co-Founder",
-      "start_date": "2019-01-01",
+      "company": "Independent Security Labs & Virtual Ranges",
+      "position": "Cybersecurity, SOC & Active Directory Lab Builder",
+      "employment_type": "Practical Hands-On Practice (Isolated Home Lab)",
+      "start_date": "2024",
       "end_date": "Present",
       "current": true,
-      "description": "Co-founded and managed a digital services platform delivering IT automation, cloud infrastructure, website management, and client security consulting.",
-      "technologies": ["Linux", "Cloud Automation", "DNS & Domain Security", "Web Administration", "Python"],
+      "published": true,
+      "description": "Designing, operating, and documenting isolated VirtualBox SOC, Active Directory, and forensic investigation labs to practice SIEM telemetry inspection, alert triage, and baseline system hardening.",
+      "technologies": ["Splunk Enterprise", "Sysmon", "Snort / Suricata", "BloodHound CE", "Volatility 3", "Autopsy", "pfSense", "Linux"],
       "responsibilities": [
-        "Oversee security posture and cloud hosting configurations for client sites",
-        "Implement basic DDoS mitigation, SSL management, and web application security",
-        "Manage international client communications and technology deployments"
+        "Build and segment virtualized Windows Server Domain Controller, Windows 11, Ubuntu, and pfSense lab environments",
+        "Correlate packet captures, Sysmon process creation events, and Snort IDS alerts inside Splunk SIEM dashboards",
+        "Perform memory dump inspection and disk forensic timeline reconstruction using Volatility 3, Autopsy, and FTK Imager",
+        "Publish reproducible defensive walkthroughs and open-source PCAP/hardening utilities on Aimad Security"
       ],
       "achievements": [
-        "Scaled platform to serve 100+ international projects and clients over 7+ years"
-      ],
-      "company_logo": "fa-solid fa-rocket"
-    },
-    {
-      "company": "Security Lab & Research",
-      "position": "Cybersecurity & SOC Lab Researcher",
-      "employment_type": "Self-Directed / Hands-on Lab",
-      "start_date": "2024-06-01",
-      "end_date": "Present",
-      "current": true,
-      "description": "Configuring virtualized Security Operations Center (SOC) environments to analyze packet captures, malware behaviors, and SIEM event logs.",
-      "technologies": ["Wireshark", "Nmap", "Burp Suite", "Volatility", "Autopsy", "Splunk", "Snort"],
-      "responsibilities": [
-        "Capture and inspect network traffic to identify malicious patterns and unauthorized access attempts",
-        "Perform digital forensic investigations on compromised disk images and RAM captures",
-        "Document step-by-step CTF and lab write-ups on technical blog"
-      ],
-      "achievements": [
-        "Completed 50+ lab challenges across TryHackMe, HTB, and Blue Team Labs"
+        "Deployed segmented Splunk + Sysmon + pfSense home lab topologies for Blue Team detection practice"
       ],
       "company_logo": "fa-solid fa-terminal"
+    },
+    {
+      "company": "Controlled Lab Testing & Ethical Hacking Exercises",
+      "position": "Vulnerability Testing & DDoS Traffic Resilience Practice",
+      "employment_type": "Authorized Isolated Lab Simulation (Non-Production)",
+      "start_date": "2025",
+      "end_date": "Present",
+      "current": true,
+      "published": true,
+      "description": "Conducting structured reconnaissance, web vulnerability verification, and controlled DDoS traffic concepts testing strictly inside local host-only virtual networks to study attack mechanics and defensive countermeasures.",
+      "technologies": ["Nmap", "Burp Suite", "SQLmap", "Metasploit Framework", "Wireshark", "Snort / Suricata", "UFW / iptables"],
+      "responsibilities": [
+        "Execute port/service enumeration and OWASP Top 10 lab checks against Metasploitable, DVWA, and TryHackMe targets",
+        "Conduct controlled, isolated virtual-lab DDoS concepts and resilience exercises (SYN/HTTP request flood behavior, connection-state exhaustion mechanics, and firewall/IDS rate-limiting observation)",
+        "Inspect anomalous flood packet patterns in Wireshark and verify threshold/alert behavior in Snort IDS",
+        "Maintain strict ethical scope boundaries: zero testing against external, public, or unauthorized systems"
+      ],
+      "achievements": [
+        "Documented repeatable detection and mitigation takeaways connecting offensive lab mechanics to defensive controls"
+      ],
+      "company_logo": "fa-solid fa-shield-halved"
+    },
+    {
+      "company": "University of Peshawar",
+      "position": "BSc Computer Science — Academic & Network Security Projects",
+      "employment_type": "Academic Coursework & Technical Projects",
+      "start_date": "2021",
+      "end_date": "2025",
+      "current": false,
+      "published": true,
+      "description": "Completed undergraduate computer science degree projects covering computer networks, operating systems, Linux system hardening, and Python security scripting.",
+      "technologies": ["Python", "Bash", "Linux", "Cisco Packet Tracer", "TCP/IP", "Scapy"],
+      "responsibilities": [
+        "Designed multi-VLAN Cisco Packet Tracer topologies with OSPF routing, ACLs, and IPsec VPN tunnels",
+        "Developed Python PCAP inspection scripts with Scapy and PyShark alongside Bash hardening checks",
+        "Completed core coursework in algorithms, databases, operating systems, and network security"
+      ],
+      "achievements": [
+        "Graduated with BSc in Computer Science alongside Cisco Networking Academy pathways"
+      ],
+      "company_logo": "fa-solid fa-graduation-cap"
     }
   ]
 }

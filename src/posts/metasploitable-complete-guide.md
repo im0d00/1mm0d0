@@ -10,6 +10,20 @@ categories: ["Cybersecurity", "Tutorials", "Linux"]
 tags: ["metasploitable", "metasploit", "exploitation", "penetration-testing", "ethical-hacking"]
 readingTime: 20
 emoji: "🎯"
+seo_title: "Metasploitable 2 Lab Walkthrough & Defense Notes | Aimad ul Islam"
+seo_description: "Step-by-step VirtualBox lab guide exploring Metasploitable 2 service enumeration, controlled exploitation, and remediation fixes."
+article_format: "Practical Lab Walkthrough"
+related_projects:
+  - ethical-hacking-assessment-labs
+related_labs:
+  - vulnerability-assessment
+  - penetration-testing-methodology-reporting
+related_skills:
+  - Penetration Testing and Security Testing
+  - Vulnerability Assessment
+related_articles:
+  - kali-linux-setup-guide
+  - nmap-complete-guide
 ---
 
 ## Introduction

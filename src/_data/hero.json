@@ -1,38 +1,38 @@
 {
-  "professional_title": "Cybersecurity Professional & SOC Enthusiast",
+  "professional_title": "Computer Science & Cybersecurity",
   "rotating_job_titles": [
-    "Cybersecurity Professional",
-    "SOC Operations Enthusiast",
-    "DFIR Specialist",
-    "Network Security Researcher",
-    "Ethical Hacker & Linux Admin"
+    "Computer Science & Cybersecurity",
+    "SOC Monitoring & Log Analysis",
+    "Digital Forensics & Incident Response",
+    "Network Defense & Packet Analysis",
+    "Linux & Python Security Tooling"
   ],
   "profile_card": {
-    "experience": "7+ Years Tech",
-    "specialization": "Blue Team & DFIR Operations",
+    "experience": "Hands-On Labs & Academic Projects",
+    "specialization": "Blue Team, DFIR & Network Security",
     "degree": "BSc Computer Science",
-    "current_focus": "SIEM Automation & Threat Hunting",
-    "learning_platform": "TryHackMe & BlueCapeSecurity",
+    "current_focus": "SIEM Monitoring & Incident Response",
+    "learning_platform": "Cisco NetAcad, TryHackMe & BlueCape",
     "show_hud": true,
     "location": "Peshawar, Pakistan",
-    "status_text": "Available for Security Consulting",
-    "latest_cert": "Cisco Ethical Hacking & Networking",
+    "status_text": "Open to Entry-Level Security Roles",
+    "latest_cert": "Cisco Ethical Hacker & Linux Essentials",
     "glow_border": true,
-    "verification_badge": "Verified Security Analyst"
+    "verification_badge": ""
   },
   "resume_button_text": "Download Resume",
   "contact_button_link": "#contact",
   "statistics_override": {
-    "years_tech": "7+",
-    "certifications": "6",
-    "projects": "100+",
-    "learning": "∞"
+    "years_tech": "",
+    "certifications": "",
+    "projects": "",
+    "learning": ""
   },
   "social_icons": [
     {
       "platform": "GitHub",
       "icon": "fa-brands fa-github",
-      "link": "https://github.com/im0d00"
+      "link": "https://github.com/AIMADULISLAM"
     },
     {
       "platform": "LinkedIn",
@@ -53,34 +53,34 @@
   "animated_text": "Monitoring • Detecting • Defending • Hardening",
   "background_image": "",
   "blog_button_link": "/blog/",
-  "name": "Aimad Ul Islam",
+  "name": "Aimad ul Islam",
   "bg_animation_enabled": true,
   "view_projects_button_text": "View Projects",
   "bg_animation_speed": "normal",
-  "biography": "Aimad ul Islam Khan (Aimad Security) is a BSc Computer Science graduate from the University of Peshawar with a focus on network security, ethical hacking, digital forensics, and security operations. Cisco-certified in Networking, Cybersecurity, Linux Essentials, and Ethical Hacking. Trained in Digital Forensics & Incident Response (DFIR) by BlueCapeSecurity.",
+  "biography": "Aimad ul Islam Khan (Aimad Security) is a BSc Computer Science graduate from the University of Peshawar focusing on network defense, digital forensics, and SOC workflows. Holds Cisco Networking Academy credentials in Networking Essentials, Cybersecurity, Linux Essentials, and Ethical Hacker, alongside completed CEH coursework at Carver Institute of Peshawar and practical DFIR training from BlueCapeSecurity.",
   "resume_button_link": "#resume",
   "bg_animation_opacity": 0.85,
   "hero_image": "/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg",
   "trust_badges": [
     {
-      "name": "Cisco",
+      "name": "Cisco NetAcad",
       "icon": "fa-solid fa-network-wired",
-      "label": "Certified"
+      "label": "Cisco Networking Academy"
     },
     {
       "name": "TryHackMe",
       "icon": "fa-solid fa-terminal",
-      "label": "Top Rank"
+      "label": "Hands-On Security Labs"
     },
     {
       "name": "BlueCape DFIR",
       "icon": "fa-solid fa-shield-cat",
-      "label": "Incident Response"
+      "label": "DFIR Training"
     },
     {
       "name": "Univ of Peshawar",
       "icon": "fa-solid fa-graduation-cap",
-      "label": "BSc CompSci"
+      "label": "BSc Computer Science"
     }
   ],
   "show_trust_badges": true,

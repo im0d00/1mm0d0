@@ -4,7 +4,7 @@ import path from 'path';
 // Generate a valid PDF-1.4 file with text streams
 function createPdfBuffer(lines) {
   let contentStream = 'BT\n/F1 16 Tf\n50 750 Td\n(Aimad Ul Islam - Cybersecurity Resume) Tj\n';
-  contentStream += 'ET\nBT\n/F2 10 Tf\n50 730 Td\n(Email: info@aimadulislam.dpdns.org | Web: https://aimadulislam.dpdns.org | GitHub: https://github.com/im0d00) Tj\nET\n';
+  contentStream += 'ET\nBT\n/F2 10 Tf\n50 730 Td\n(Email: info@aimadulislam.dpdns.org | Web: https://aimadulislam.dpdns.org | GitHub: https://github.com/AIMADULISLAM) Tj\nET\n';
   
   let y = 690;
   contentStream += 'BT\n/F1 12 Tf\n50 ' + y + ' Td\n(PROFESSIONAL SUMMARY) Tj\nET\n';

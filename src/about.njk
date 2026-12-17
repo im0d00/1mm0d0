@@ -1,9 +1,9 @@
 ---
 layout: layouts/base.njk
 permalink: /about/index.html
-title: "About Aimad ul Islam | Cybersecurity & Network Security Professional"
-seo_title: "About Aimad ul Islam | Cybersecurity & Network Security Professional"
-seo_description: "Professional background of Aimad ul Islam Khan (Aimad Security): BSc Computer Science graduate from University of Peshawar, Cisco certified, SOC analyst enthusiast, and DFIR researcher from Pakistan."
+title: "About Aimad ul Islam | Computer Science & Cybersecurity"
+seo_title: "About Aimad ul Islam | Computer Science & Cybersecurity"
+seo_description: "Profile of Aimad ul Islam Khan (Aimad Security): BSc Computer Science graduate from University of Peshawar focusing on network defense, SOC workflows, and DFIR."
 canonical_url: "https://aimadulislam.dpdns.org/about/"
 ---
 
@@ -15,29 +15,35 @@ canonical_url: "https://aimadulislam.dpdns.org/about/"
         <span style="color: var(--white); font-weight: 600;">About</span>
     </nav>
 
-    <!-- Cyber Header Hero Dossier Card -->
-    <header class="card cyber-dossier-card" style="padding: 2.5rem; margin-bottom: 2.5rem; border: 1px solid rgba(0, 217, 255, 0.3); background: linear-gradient(180deg, rgba(10, 22, 40, 0.92) 0%, rgba(7, 18, 37, 0.97) 100%); box-shadow: 0 16px 45px rgba(0, 0, 0, 0.7), 0 0 25px rgba(8, 123, 255, 0.2); position: relative; overflow: hidden; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);">
+    <!-- Introduction Header -->
+    <header class="card cyber-dossier-card">
         <div class="card-glow"></div>
-        <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center;">
-            <div style="flex-shrink: 0; width: 140px; height: 140px; position: relative;">
-                <div class="cyber-avatar-hud-ring" style="width: 148px; height: 148px; top: -4px; left: -4px;" aria-hidden="true"></div>
-                <div style="width: 140px; height: 140px; border-radius: 50%; overflow: hidden; border: 2px solid var(--cyan); box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);">
-                    <img src="{{ about.profile_image or hero.hero_image or settings.profile_picture or '/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg' }}" alt="Aimad ul Islam Khan - Cybersecurity Professional" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div class="corner tl"></div>
+        <div class="corner br"></div>
+        <div class="about-dossier-flex">
+            <div class="about-hud-avatar-frame">
+                <span class="hud-bracket tl" aria-hidden="true"></span>
+                <span class="hud-bracket tr" aria-hidden="true"></span>
+                <span class="hud-bracket bl" aria-hidden="true"></span>
+                <span class="hud-bracket br" aria-hidden="true"></span>
+                <div class="about-hud-avatar-inner">
+                    <img src="{{ about.profile_image or hero.hero_image or settings.profile_picture or '/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg' }}" alt="Aimad ul Islam Khan portrait" width="144" height="144" />
                 </div>
+                <div class="about-hud-telemetry" aria-hidden="true">ID // AIMAD-SEC</div>
             </div>
             <div style="flex: 1; min-width: 280px;">
-                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; text-transform: uppercase; color: var(--cyan); letter-spacing: 1.5px; margin-bottom: 0.4rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 217, 255, 0.08); padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(0, 217, 255, 0.25);">
-                    <i class="fa-solid fa-user-shield"></i> Verified SOC & DFIR Dossier
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; text-transform: uppercase; color: var(--cyan); letter-spacing: 1.5px; margin-bottom: 0.4rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 212, 255, 0.08); padding: 4px 12px; border-radius: 4px; border: 1px solid rgba(0, 212, 255, 0.25);">
+                    <i class="fa-solid fa-user-shield"></i> Computer Science &amp; Cybersecurity
                 </div>
-                <h1 style="font-size: 2.4rem; font-weight: 700; color: var(--white); margin: 0.6rem 0; line-height: 1.2; font-family: 'Space Grotesk', sans-serif;">
+                <h1 style="font-size: 2.3rem; font-weight: 700; color: var(--white); margin: 0.6rem 0; line-height: 1.2; font-family: 'Space Grotesk', sans-serif;">
                     Aimad ul Islam Khan
                 </h1>
-                <p style="color: var(--silver); font-size: 1.05rem; margin-bottom: 1.2rem; line-height: 1.6; max-width: 800px;">
-                    Cybersecurity Practitioner • SOC Analyst Enthusiast • Network Security Engineer • DFIR Researcher
+                <p style="color: var(--silver); font-size: 1.02rem; margin-bottom: 1.2rem; line-height: 1.6; max-width: 800px;">
+                    BSc Computer Science Graduate (University of Peshawar) • Focus on Network Defense, SOC Monitoring &amp; Digital Forensics
                 </p>
                 <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
                     <a href="/projects/" class="btn primary btn-sm"><i class="fa-solid fa-folder-open"></i> View Projects</a>
-                    <a href="/research/" class="btn outline btn-sm"><i class="fa-solid fa-microscope"></i> Read Research</a>
+                    <a href="/labs/" class="btn outline btn-sm"><i class="fa-solid fa-flask"></i> Explore Labs</a>
                     <a href="/blog/" class="btn outline btn-sm"><i class="fa-solid fa-pen-nib"></i> Technical Blog</a>
                     <a href="/contact/" class="btn outline btn-sm"><i class="fa-solid fa-envelope"></i> Contact Me</a>
                 </div>
@@ -45,85 +51,223 @@ canonical_url: "https://aimadulislam.dpdns.org/about/"
         </div>
     </header>
 
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
-        <!-- Biography & Academic Foundations -->
+    <!-- Background & Core Competencies -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
         <article class="card" style="padding: 2rem; border: 1px solid var(--border); background: var(--card);">
-            <h2 style="font-size: 1.35rem; color: var(--white); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;">
-                <i class="fa-solid fa-book-open" style="color: var(--cyan);"></i> Background & Philosophy
+            <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-book-open" style="color: var(--cyan);"></i> Background &amp; Focus
             </h2>
             <p style="color: var(--silver); line-height: 1.7; margin-bottom: 1rem;">
-                {{ about.biography or "I'm Aimad Ul Islam, a Computer Science graduate from the University of Peshawar, Pakistan, with a dedicated specialization in cybersecurity, network security, and security operations." }}
+                {{ about.biography }}
             </p>
             <p style="color: var(--silver); line-height: 1.7; margin-bottom: 1rem;">
-                {{ about.personal_description or "My journey began with a fascination for how computer systems communicate — and how they can be compromised, analyzed, and hardened against modern adversary tradecraft." }}
+                {{ about.personal_description }}
             </p>
-            <p style="color: var(--silver); line-height: 1.7;">
-                <strong>Career Objectives:</strong> {{ about.career_objectives or "To leverage my education, Cisco credentials, and hands-on DFIR training in a dedicated SOC Analyst, Security Researcher, or Network Security Engineer role." }}
+            <p style="color: var(--silver); line-height: 1.7; margin-bottom: 0;">
+                <strong>Objective:</strong> {{ about.career_objectives }}
             </p>
         </article>
 
-        <!-- Technical Competencies & Specializations -->
         <article class="card" style="padding: 2rem; border: 1px solid var(--border); background: var(--card);">
-            <h2 style="font-size: 1.35rem; color: var(--white); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem;">
-                <i class="fa-solid fa-microchip" style="color: var(--green);"></i> Core Competencies
+            <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-microchip" style="color: var(--green);"></i> Core Focus Areas
             </h2>
-            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem;">
                 {% for skill in about.skills %}
                 <span class="tag tag-cyber">{{ skill }}</span>
                 {% endfor %}
             </div>
 
-            <h3 style="font-size: 1.05rem; color: var(--white); margin-bottom: 0.8rem;">Primary Focus Areas:</h3>
-            <ul style="color: var(--silver); line-height: 1.8; padding-left: 1.2rem; margin-bottom: 1.5rem;">
+            <h3 style="font-size: 1rem; color: var(--white); margin-bottom: 0.7rem;">Technical Practice Areas</h3>
+            <ul style="color: var(--silver); line-height: 1.75; padding-left: 1.2rem; margin-bottom: 1.1rem;">
                 {% for interest in about.interests %}
                 <li>{{ interest }}</li>
                 {% endfor %}
             </ul>
 
-            <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
-                <div style="font-size: 0.88rem; color: var(--muted); margin-bottom: 0.4rem;">Location & Timezone</div>
-                <div style="color: var(--white); font-weight: 500;"><i class="fa-solid fa-location-dot text-cyan"></i> Peshawar, Pakistan (UTC+5 PKT)</div>
+            <div style="display:flex; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.2rem;">
+                <a href="/#skills" class="btn btn-outline btn-sm"><i class="fa-solid fa-layer-group"></i> Full Skills Matrix</a>
+                <a href="/labs/" class="btn btn-outline btn-sm"><i class="fa-solid fa-flask"></i> Practical Labs</a>
+            </div>
+
+            <div style="border-top: 1px solid var(--border); padding-top: 1rem; display: flex; flex-wrap: wrap; gap: 1.5rem;">
+                <div>
+                    <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem;">Location</div>
+                    <div style="color: var(--white); font-weight: 500; font-size: 0.92rem;"><i class="fa-solid fa-location-dot text-cyan"></i> Peshawar, Pakistan (UTC+5)</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 0.25rem;">Languages</div>
+                    <div style="color: var(--white); font-weight: 500; font-size: 0.92rem;">English, Urdu, Pashto</div>
+                </div>
             </div>
         </article>
     </div>
 
-    <!-- Education & Verified Certifications -->
+    <!-- Practical Experience & Academic Projects -->
     <section class="card" style="padding: 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border); background: var(--card);">
-        <h2 style="font-size: 1.35rem; color: var(--white); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.6rem;">
-            <i class="fa-solid fa-graduation-cap" style="color: var(--violet2);"></i> Education & Verified Credentials
+        <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-laptop-code" style="color: var(--cyan);"></i> Practical Experience &amp; Academic Projects
         </h2>
-        
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
-            <!-- Degree -->
-            <div style="background: rgba(10, 22, 40, 0.6); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border2);">
-                <div style="color: var(--cyan); font-weight: 600; font-size: 1rem; margin-bottom: 0.3rem;">BSc Computer Science</div>
-                <div style="color: var(--silver); font-size: 0.9rem; margin-bottom: 0.5rem;">University of Peshawar, Pakistan</div>
-                <p style="color: var(--muted); font-size: 0.85rem; margin: 0;">Comprehensive study in algorithms, operating systems, data communications, network protocols, and software security.</p>
-            </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem;">Self-directed security home labs, open-source tooling, and academic computer science projects (kept distinct from formal industry employment).</p>
 
-            {% for cert in certifications.items %}
-            <div style="background: rgba(10, 22, 40, 0.6); padding: 1.2rem; border-radius: 8px; border: 1px solid var(--border2);">
-                <div style="color: var(--white); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.2rem;">{{ cert.name }}</div>
-                <div style="color: var(--cyan); font-size: 0.85rem; margin-bottom: 0.4rem;">{{ cert.provider }}</div>
-                <p style="color: var(--muted); font-size: 0.82rem; margin-bottom: 0.8rem; line-height: 1.5;">{{ cert.description }}</p>
-                {% if cert.credential_url %}
-                <a href="{{ cert.credential_url }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; color: var(--green); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
-                    <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i> Verify Credential
-                </a>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.2rem;">
+            {% for exp in experience.items %}
+            {% if exp.published != false %}
+            <article class="dossier-subcard">
+                <div style="font-size: 0.78rem; color: var(--cyan); font-family: 'JetBrains Mono', monospace; margin-bottom: 0.3rem;">{{ exp.employment_type }} • {{ exp.start_date }} – {% if exp.current %}Present{% else %}{{ exp.end_date }}{% endif %}</div>
+                <h3 style="font-size: 1.05rem; color: var(--white); margin-bottom: 0.25rem;">{{ exp.position }}</h3>
+                <div style="font-size: 0.86rem; color: var(--silver); margin-bottom: 0.7rem;">{{ exp.company }}</div>
+                <p style="font-size: 0.86rem; color: var(--silver); line-height: 1.55; margin-bottom: 0.8rem;">{{ exp.description }}</p>
+                {% if exp.responsibilities %}
+                <ul style="padding-left: 1.1rem; margin: 0 0 0.8rem; color: var(--muted); font-size: 0.84rem; line-height: 1.6;">
+                    {% for r in exp.responsibilities %}
+                    <li>{{ r }}</li>
+                    {% endfor %}
+                </ul>
                 {% endif %}
+                {% if exp.technologies %}
+                <div style="display:flex; gap:0.35rem; flex-wrap:wrap;">
+                    {% for tech in exp.technologies %}
+                    <span class="stag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </article>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Education & Cybersecurity Training -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border); background: var(--card);">
+        <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-graduation-cap" style="color: var(--green);"></i> Formal Education &amp; Cybersecurity Training
+        </h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.4rem;">University degree study alongside structured training coursework. Completing the CEH training curriculum is noted separately from holding the external EC-Council exam certification.</p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.2rem;">
+            {% for edu in education.items %}
+            {% if edu.published != false %}
+            <div class="dossier-subcard">
+                <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--green); margin-bottom: 0.3rem;">{{ edu.program_type or 'Training' }} • {{ edu.start_date }}{% if edu.end_date %} – {{ edu.end_date }}{% endif %}</div>
+                <div style="color: var(--white); font-weight: 600; font-size: 0.98rem; margin-bottom: 0.2rem;">{{ edu.course }}</div>
+                <div style="color: var(--cyan); font-size: 0.85rem; margin-bottom: 0.45rem;">{{ edu.institution }}</div>
+                {% if edu.exam_status %}
+                <div style="margin-bottom: 0.5rem;"><span class="badge b-warn" style="font-size: 0.72rem; display: inline-block;">{{ edu.exam_status }}</span></div>
+                {% endif %}
+                <p style="color: var(--muted); font-size: 0.83rem; margin: 0; line-height: 1.5;">{{ edu.description }}</p>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- Certifications & Learning Track -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border); background: var(--card);">
+        <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 1.4rem; display: flex; align-items: center; gap: 0.6rem;">
+            <i class="fa-solid fa-award" style="color: var(--violet2);"></i> Certifications, Pending Exams &amp; Learning Track
+        </h2>
+
+        {% for grpKey in ["Earned Certifications", "Certification Examination Pending", "Training Completed", "Currently Learning"] %}
+        <div style="margin-bottom: 1.6rem;">
+            <h3 style="font-size: 1.02rem; color: var(--cyan); margin-bottom: 0.85rem;">{{ grpKey }}</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem;">
+                {% for cert in certifications.items %}
+                {% if cert.published != false and (cert.category or 'Earned Certifications') == grpKey %}
+                <div class="dossier-subcard">
+                    <div style="color: var(--white); font-weight: 600; font-size: 0.94rem; margin-bottom: 0.2rem;">{{ cert.name }}</div>
+                    <div style="color: var(--cyan); font-size: 0.82rem; margin-bottom: 0.4rem;">{{ cert.provider }} • {{ cert.status }}</div>
+                    {% if cert.exam_status %}
+                    <div style="margin-bottom: 0.45rem;"><span class="badge b-warn" style="font-size: 0.7rem; display: inline-block;">{{ cert.exam_status }}</span></div>
+                    {% endif %}
+                    <p style="color: var(--muted); font-size: 0.82rem; margin-bottom: 0.5rem; line-height: 1.45;">{{ cert.description }}</p>
+                    {% if cert.verification_url %}
+                    <a href="{{ cert.verification_url | safeUrl }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; color: var(--green); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i> Verify Credential
+                    </a>
+                    {% elif cert.credential_url %}
+                    <a href="{{ cert.credential_url | safeUrl }}" target="_blank" rel="noopener noreferrer" style="font-size: 0.8rem; color: var(--cyan); text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i> Credential Link
+                    </a>
+                    {% endif %}
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- Currently Learning Pathways -->
+    <section class="card" style="padding: 2rem; margin-bottom: 2.5rem; border: 1px solid var(--border); background: var(--card);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.1rem;">
+            <h2 style="font-size: 1.3rem; color: var(--white); margin: 0; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-cloud" style="color: var(--cyan);"></i> {{ learning_pathways.section_title or "Currently Learning Pathways" }}
+            </h2>
+            <a href="/#learning-pathways" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Full Roadmap</a>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.3rem;">{{ learning_pathways.section_subtitle }}</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem;">
+            {% for item in learning_pathways.items %}
+            <div class="dossier-subcard">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.45rem;">
+                    <i class="{{ item.icon or 'fa-solid fa-cloud' }}" style="color:var(--cyan);"></i>
+                    <span class="pathway-status ps-{{ item.badge_tone or 'cyan' }}">{{ item.status }}</span>
+                </div>
+                <div style="color: var(--white); font-weight: 600; font-size: 0.94rem; margin-bottom: 0.25rem;">{{ item.title }}</div>
+                <p style="color: var(--muted); font-size: 0.82rem; margin: 0; line-height: 1.45;">{{ item.description }}</p>
             </div>
             {% endfor %}
         </div>
     </section>
 
+    <!-- Training Platforms & Security Tools -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 2rem; margin-bottom: 2.5rem;">
+        <section class="card" style="padding: 2rem; border: 1px solid var(--border); background: var(--card);">
+            <h2 style="font-size: 1.25rem; color: var(--white); margin-bottom: 1.1rem; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-terminal" style="color: var(--violet2);"></i> Learning Platforms
+            </h2>
+            <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                {% for plat in platforms.items %}
+                <div class="dossier-subcard" style="padding: 0.85rem 1rem;">
+                    <div style="font-weight: 600; color: var(--white); font-size: 0.95rem;"><i class="{{ plat.logo or 'fa-solid fa-cube' }} text-cyan"></i> {{ plat.name }}</div>
+                    <div style="font-size: 0.82rem; color: var(--cyan); margin: 0.2rem 0;">{{ plat.focus }}</div>
+                    <div style="font-size: 0.82rem; color: var(--muted); line-height: 1.45;">{{ plat.notes }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="card" style="padding: 2rem; border: 1px solid var(--border); background: var(--card); display:flex; flex-direction:column;">
+            <h2 style="font-size: 1.25rem; color: var(--white); margin-bottom: 0.65rem; display: flex; align-items: center; gap: 0.6rem;">
+                <i class="fa-solid fa-wrench" style="color: var(--green);"></i> Core Hands-On Toolkit
+            </h2>
+            <p style="font-size: 0.84rem; color: var(--muted); line-height: 1.5; margin-bottom: 1rem;">
+                Primary tools used regularly in virtual labs; additional working-knowledge and active-study tools are organized by tier in the main toolkit directory.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 1.2rem;">
+                {% for tool in tools.items %}
+                {% if tool.level == "Hands-on experience" %}
+                <span class="mini-tag" style="padding: 0.35rem 0.65rem; font-size: 0.82rem;">
+                    <i class="{{ tool.icon or 'fa-solid fa-microchip' }}"></i> {{ tool.name }}
+                </span>
+                {% endif %}
+                {% endfor %}
+            </div>
+            <div style="margin-top:auto;">
+                <a href="/#tools" class="btn btn-outline btn-sm"><i class="fa-solid fa-sliders"></i> View All {{ tools.items | length }} Tools by Experience Tier</a>
+            </div>
+        </section>
+    </div>
+
     <!-- Social & Contact Channels -->
     <section class="card" style="padding: 2rem; border: 1px solid var(--border); background: var(--panel); text-align: center;">
-        <h2 style="font-size: 1.35rem; color: var(--white); margin-bottom: 0.8rem;">Connect with Aimad Ul Islam</h2>
-        <p style="color: var(--silver); max-width: 600px; margin: 0 auto 1.5rem; font-size: 0.95rem;">
-            Whether you want to discuss incident response methodologies, explore technical research collaborations, or inquire about open SOC roles, feel free to reach out.
+        <h2 style="font-size: 1.3rem; color: var(--white); margin-bottom: 0.7rem;">Connect with Aimad ul Islam</h2>
+        <p style="color: var(--silver); max-width: 600px; margin: 0 auto 1.4rem; font-size: 0.94rem;">
+            Open to entry-level SOC Analyst roles, cybersecurity internships, technical collaboration, and DFIR learning discussions.
         </p>
-        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-            <a href="{{ settings.public_github_url or settings.github_url or contact.github or 'https://github.com/im0d00' }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub ({{ settings.public_github_username or contact.github_username or 'im0d00' }})</a>
+        <div style="display: flex; justify-content: center; gap: 0.9rem; flex-wrap: wrap;">
+            <a href="{{ settings.public_github_url or settings.github_url or contact.github or 'https://github.com/AIMADULISLAM' }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub ({{ settings.public_github_username or contact.github_username or 'AIMADULISLAM' }})</a>
             <a href="https://linkedin.com/in/aimad-ulislam" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
             <a href="mailto:info@aimadulislam.dpdns.org" class="btn btn-cyan btn-sm"><i class="fa-solid fa-envelope"></i> info@aimadulislam.dpdns.org</a>
             <a href="/contact/" class="btn btn-ghost btn-sm"><i class="fa-solid fa-paper-plane"></i> Contact Form</a>

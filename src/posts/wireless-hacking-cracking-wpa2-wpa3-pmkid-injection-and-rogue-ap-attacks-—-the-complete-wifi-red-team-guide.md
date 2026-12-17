@@ -25,14 +25,22 @@ seo_description: "Complete WiFi red team guide: WPA2 4-way handshake cracking,
   WPS PIN brute force. 802.11 byte structures, tools, commands, 7-command attack
   chain."
 og_image: /images/wi-fi-security-attack-infographic.png
-canonical_url: wireless-hacking-wpa2-wpa3-pmkid-rogue-ap
 layout: layouts/post.njk
+article_format: "Cybersecurity Research Article"
+related_projects:
+  - wireshark-network-analysis-lab
+related_labs:
+  - network-reconnaissance-enumeration
+related_skills:
+  - Network Security and Reconnaissance
+  - Penetration Testing and Security Testing
+related_articles:
+  - nmap-complete-guide
+  - kali-linux-setup-guide
+imageAlt: "802.11 WiFi security architecture infographic covering WPA2 handshake, PMKID, WPA3 SAE, and rogue AP concepts"
 ---
 <div style="max-width: 100%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; line-height: 1.6;">
 
-
-
-<h1>Wireless Hacking: Cracking WPA2/WPA3, PMKID Injection, and Rogue AP Attacks</h1>
 
 
 
@@ -3364,7 +3372,7 @@ aireplay-ng --deauth 5 -a AA:BB:CC:DD:EE:FF \
 
 
 
-<p><strong>Author:</strong> Aimad Ul Islam — Cybersecurity Student, Certified Ethical Hacker , Blue Cape DFIR Certified.</p>
+<p><strong>Author:</strong> Aimad ul Islam — BSc Computer Science Graduate, CEH Coursework Completed (Carver Institute) &amp; BlueCapeSecurity DFIR Training.</p>
 
 
 

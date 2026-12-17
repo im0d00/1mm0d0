@@ -51,12 +51,115 @@ module.exports = function(eleventyConfig) {
     return markdownLibrary.render(content);
   });
 
+  function stripMarkdownAndHtml(text) {
+    if (!text) return "";
+    return String(text)
+      .replace(/^---[\s\S]*?---\s*/, "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/https?:\/\/\S+/gi, " ")
+      .replace(/[#>*_`~|\[\]()]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
   eleventyConfig.addFilter("calcReadingTime", (content, overrideTime) => {
     if (overrideTime && Number(overrideTime) > 0) return Number(overrideTime);
     if (!content) return 5;
-    const words = String(content).replace(/<[^>]*>/g, "").split(/\s+/).filter(Boolean).length;
+    const cleaned = String(content)
+      .replace(/^---[\s\S]*?---\s*/, "")
+      .replace(/<[^>]*>/g, " ");
+    const words = cleaned.split(/\s+/).filter(Boolean).length;
     const mins = Math.ceil(words / 200);
     return mins > 0 ? mins : 1;
+  });
+
+  eleventyConfig.addFilter("postReadingTime", (post) => {
+    if (!post) return 5;
+    const data = post.data || {};
+    if (data.readingTime && Number(data.readingTime) > 0) return Number(data.readingTime);
+    const source = post.rawInput || "";
+    if (!source) return 5;
+    const cleaned = String(source)
+      .replace(/^---[\s\S]*?---\s*/, "")
+      .replace(/<[^>]*>/g, " ");
+    const words = cleaned.split(/\s+/).filter(Boolean).length;
+    const mins = Math.ceil(words / 200);
+    return mins > 0 ? mins : 1;
+  });
+
+  eleventyConfig.addFilter("postSearchText", (post, maxLen = 1500) => {
+    if (!post) return "";
+    const raw = post.rawInput || "";
+    if (!raw) return "";
+    const text = stripMarkdownAndHtml(raw).toLowerCase();
+    return text.slice(0, Number(maxLen) || 1500);
+  });
+
+  eleventyConfig.addFilter("postYear", (dateObj) => {
+    if (!dateObj) return String(DateTime.now().year);
+    if (dateObj instanceof Date) return DateTime.fromJSDate(dateObj, { zone: "utc" }).toFormat("yyyy");
+    if (typeof dateObj === "string") {
+      const dt = DateTime.fromISO(dateObj, { zone: "utc" });
+      if (dt.isValid) return dt.toFormat("yyyy");
+      const d = new Date(dateObj);
+      if (!isNaN(d.getTime())) return DateTime.fromJSDate(d, { zone: "utc" }).toFormat("yyyy");
+    }
+    return String(DateTime.now().year);
+  });
+
+  eleventyConfig.addFilter("resolveRelatedItems", (refs, collection, kind = "item") => {
+    if (!refs || !Array.isArray(refs) || refs.length === 0) return [];
+    const items = Array.isArray(collection) ? collection : [];
+    const results = [];
+    const seen = new Set();
+
+    refs.forEach((rawRef) => {
+      if (!rawRef) return;
+      const refStr = typeof rawRef === "string" ? rawRef.trim() : String(rawRef.slug || rawRef.url || rawRef.title || rawRef.name || "").trim();
+      if (!refStr) return;
+      const normRef = refStr.toLowerCase().replace(/^https?:\/\/[^/]+/, "").replace(/^\/+|\/+$/g, "");
+
+      if (kind === "skill") {
+        const match = items.find((cat) => {
+          const name = String((cat && cat.category_name) || "").toLowerCase();
+          return name === normRef || name.includes(normRef) || normRef.includes(name);
+        });
+        if (match && !seen.has(match.category_name)) {
+          seen.add(match.category_name);
+          results.push({
+            title: match.category_name,
+            url: "/#skills",
+            meta: (match.tools || []).slice(0, 3).join(", ") || "Technical Skill Domain",
+            icon: match.icon || "fa-solid fa-layer-group"
+          });
+        }
+        return;
+      }
+
+      const matched = items.find((entry) => {
+        if (!entry || !entry.url) return false;
+        const entryUrl = String(entry.url).toLowerCase().replace(/^\/+|\/+$/g, "");
+        const slug = String(entry.fileSlug || (entry.data && entry.data.slug) || "").toLowerCase();
+        const title = String((entry.data && (entry.data.title || entry.data.name)) || "").toLowerCase();
+        return entryUrl === normRef || slug === normRef || entryUrl.endsWith("/" + normRef) || title === normRef;
+      });
+
+      if (matched && !seen.has(matched.url)) {
+        seen.add(matched.url);
+        const d = matched.data || {};
+        results.push({
+          title: d.title || d.name || matched.fileSlug,
+          url: matched.url,
+          meta: d.category || (Array.isArray(d.categories) ? d.categories[0] : "") || d.platform || "",
+          status: d.status || ""
+        });
+      }
+    });
+
+    return results;
   });
 
   eleventyConfig.addFilter("readableDate", dateObj => {
@@ -96,10 +199,31 @@ module.exports = function(eleventyConfig) {
   });
   
   eleventyConfig.addFilter("head", (array, n) => {
-    if( n < 0 ) {
+    if (!array) return [];
+    if (!Array.isArray(array)) {
+      if (typeof array[Symbol.iterator] === "function" && typeof array !== "string") {
+        array = Array.from(array);
+      } else {
+        return [];
+      }
+    }
+    if (n < 0) {
       return array.slice(n);
     }
     return array.slice(0, n);
+  });
+
+  eleventyConfig.addFilter("labTools", (val) => {
+    if (!val) return [];
+    if (Array.isArray(val)) return val.filter(Boolean);
+    if (typeof val === "object") {
+      return Object.keys(val)
+        .filter((k) => /^\d+$/.test(k))
+        .sort((a, b) => Number(a) - Number(b))
+        .map((k) => val[k])
+        .filter((v) => typeof v === "string" && v.trim().length > 0);
+    }
+    return [];
   });
 
   eleventyConfig.addFilter("min", (...numbers) => {
@@ -128,35 +252,92 @@ module.exports = function(eleventyConfig) {
     return url;
   });
 
+  eleventyConfig.addFilter("safeUrl", (url) => {
+    if (!url || typeof url !== "string") return "#";
+    const trimmed = url.trim();
+    if (
+      trimmed.startsWith("/") ||
+      trimmed.startsWith("#") ||
+      /^https?:\/\//i.test(trimmed) ||
+      /^mailto:/i.test(trimmed)
+    ) {
+      return trimmed;
+    }
+    return "#";
+  });
+
   // Helper to filter published posts
   function isPublishedPost(item) {
     if (!item || !item.data) return false;
     if (item.data.status && String(item.data.status).toLowerCase() === "draft") return false;
-    if (item.data.draft === true) return false;
-    if (item.data.published === false) return false;
+    if (item.data.status && String(item.data.status).toLowerCase() === "unpublished") return false;
+    if (item.data.draft === true || item.data.draft === "true") return false;
+    if (item.data.published === false || item.data.published === "false") return false;
     return true;
   }
+
+  function isDraftData(data) {
+    if (!data) return false;
+    if (data.draft === true || data.draft === "true") return true;
+    if (data.published === false || data.published === "false") return true;
+    if (data.status && ["draft", "unpublished"].includes(String(data.status).toLowerCase())) return true;
+    return false;
+  }
+
+  // Prevent unpublished/draft entries from generating public files
+  eleventyConfig.addGlobalData("eleventyComputed", {
+    permalink: (data) => (isDraftData(data) ? false : data.permalink),
+    eleventyExcludeFromCollections: (data) =>
+      isDraftData(data) ? true : data.eleventyExcludeFromCollections,
+  });
 
   // Collections
   eleventyConfig.addCollection("posts", function(collectionApi) {
     return collectionApi.getFilteredByGlob("src/posts/*.md")
       .filter(isPublishedPost)
-      .reverse();
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
   });
 
   eleventyConfig.addCollection("featuredPosts", function(collectionApi) {
     const posts = collectionApi.getFilteredByGlob("src/posts/*.md")
       .filter(isPublishedPost)
-      .reverse();
+      .sort((a, b) => new Date(b.date) - new Date(a.date));
     return posts.filter(post => post.data && (post.data.featured === true || post.data.pinned === true));
   });
 
+  eleventyConfig.addCollection("postYears", function(collectionApi) {
+    const years = new Set();
+    collectionApi.getFilteredByGlob("src/posts/*.md")
+      .filter(isPublishedPost)
+      .forEach(item => {
+        if (item.date) {
+          const d = new Date(item.date);
+          if (!isNaN(d.getTime())) years.add(String(d.getUTCFullYear()));
+        }
+      });
+    return Array.from(years).sort((a, b) => Number(b) - Number(a));
+  });
+
   eleventyConfig.addCollection("projects", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("src/projects/*.md").reverse();
+    return collectionApi.getFilteredByGlob("src/projects/*.md")
+      .filter(isPublishedPost)
+      .sort((a, b) => {
+        const orderA = Number((a.data && a.data.order) || 999);
+        const orderB = Number((b.data && b.data.order) || 999);
+        if (orderA !== orderB) return orderA - orderB;
+        return String((a.data && a.data.title) || a.fileSlug || "").localeCompare(String((b.data && b.data.title) || b.fileSlug || ""));
+      });
   });
 
   eleventyConfig.addCollection("labs", function(collectionApi) {
-    return collectionApi.getFilteredByGlob("src/labs/*.md").reverse();
+    return collectionApi.getFilteredByGlob("src/labs/*.md")
+      .filter(isPublishedPost)
+      .sort((a, b) => {
+        const orderA = Number((a.data && a.data.order) || 999);
+        const orderB = Number((b.data && b.data.order) || 999);
+        if (orderA !== orderB) return orderA - orderB;
+        return String(a.fileSlug || "").localeCompare(String(b.fileSlug || ""));
+      });
   });
 
   eleventyConfig.addCollection("research", function(collectionApi) {

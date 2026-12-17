@@ -1,38 +1,33 @@
 ---
 layout: layouts/base.njk
-title: "Cybersecurity Research Center & Threat Intelligence | Aimad ul Islam"
-seo_title: "Cybersecurity Research Center & Threat Intelligence | Aimad ul Islam"
-seo_description: "Technical research papers, threat intelligence whitepapers, malware case studies, vulnerability advisories, and DFIR investigation reports by Aimad ul Islam Khan."
+title: "Cybersecurity Research & Technical Notes | Aimad ul Islam"
+seo_title: "Cybersecurity Research & Technical Notes | Aimad ul Islam"
+seo_description: "Cybersecurity study focus areas, technical documentation, and upcoming research notes by Aimad ul Islam Khan covering DFIR, network defense, and SOC workflows."
 canonical_url: "https://aimadulislam.dpdns.org/research/"
 ---
+
+{% set hasReports = (reports.items.length > 0 or collections.research.length > 0) %}
 
 <!-- HERO SECTION -->
 <section id="blog-hero" aria-labelledby="research-hero-title">
   <canvas id="blog-hero-canvas" aria-hidden="true"></canvas>
   <div class="blog-hero-inner container">
-    <div class="blog-hero-eye"><i class="fa-solid fa-microscope"></i> Threat Intelligence & Whitepaper Vault</div>
+    <div class="blog-hero-eye"><i class="fa-solid fa-microscope"></i> Technical Study &amp; Documentation</div>
     <h1 class="blog-hero-title" id="research-hero-title">
-      Security <span class="accent">Research Center</span>
+      Security <span class="accent">Research</span>
     </h1>
-    <p class="blog-hero-sub">In-depth technical white papers, zero-trust implementation blueprints, automated malware triage reports, and SOC threat intelligence digests.</p>
+    <p class="blog-hero-sub">Standalone research papers and technical advisories are documented here as completed. Current writeups and lab studies are published in the blog and open-source repositories.</p>
 
+    {% if hasReports %}
     <!-- Research Stats -->
     <div class="sidebar-stats-grid">
       <div class="s-stat-box card">
         <div class="s-stat-val">{{ reports.items.length + collections.research.length }}</div>
-        <div class="s-stat-lbl">White Papers</div>
+        <div class="s-stat-lbl">Publications</div>
       </div>
       <div class="s-stat-box card">
-        <div class="s-stat-val text-cyan">PDF</div>
-        <div class="s-stat-lbl">Open Standard</div>
-      </div>
-      <div class="s-stat-box card">
-        <div class="s-stat-val">2026</div>
-        <div class="s-stat-lbl">Latest Edition</div>
-      </div>
-      <div class="s-stat-box card">
-        <div class="s-stat-val text-green">Verified</div>
-        <div class="s-stat-lbl">Peer-Reviewed</div>
+        <div class="s-stat-val text-cyan">Technical</div>
+        <div class="s-stat-lbl">Documentation</div>
       </div>
     </div>
 
@@ -40,7 +35,7 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
     <div class="search-filter-container card">
       <div class="search-wrap" role="search">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="research-search" placeholder="Search papers by CVE, title, malware analysis, SIEM, or keyword..." autocomplete="off" aria-label="Search research papers"/>
+        <input type="search" id="research-search" placeholder="Search papers by title, topic, or keyword..." autocomplete="off" aria-label="Search research papers"/>
       </div>
 
       <div class="filter-controls-row">
@@ -52,7 +47,7 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
             <option value="security report">Security Reports</option>
             <option value="case study">Case Studies</option>
             <option value="advisory">Security Advisories</option>
-            <option value="malware">Malware Reports</option>
+            <option value="malware">Threat Analysis</option>
           </select>
         </div>
       </div>
@@ -61,33 +56,33 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
     <!-- Category Pills -->
     <div id="categories-bar" class="categories-bar-wrapper">
       <div class="categories-scroll" role="list">
-        <button class="cat-btn active" data-cat="all" role="listitem"><i class="fa-solid fa-border-all fa-xs"></i> All Publications</button>
-        <button class="cat-btn" data-cat="whitepaper" role="listitem"><i class="fa-solid fa-file-invoice fa-xs"></i> White Papers</button>
-        <button class="cat-btn" data-cat="security report" role="listitem"><i class="fa-solid fa-shield-halved fa-xs"></i> Security Reports</button>
-        <button class="cat-btn" data-cat="case study" role="listitem"><i class="fa-solid fa-flask-vial fa-xs"></i> Case Studies</button>
-        <button class="cat-btn" data-cat="malware" role="listitem"><i class="fa-solid fa-bug fa-xs"></i> Threat Analysis</button>
+        <button type="button" class="cat-btn active" data-cat="all" role="listitem"><i class="fa-solid fa-border-all fa-xs"></i> All Publications</button>
+        <button type="button" class="cat-btn" data-cat="whitepaper" role="listitem"><i class="fa-solid fa-file-invoice fa-xs"></i> White Papers</button>
+        <button type="button" class="cat-btn" data-cat="security report" role="listitem"><i class="fa-solid fa-shield-halved fa-xs"></i> Security Reports</button>
+        <button type="button" class="cat-btn" data-cat="case study" role="listitem"><i class="fa-solid fa-flask-vial fa-xs"></i> Case Studies</button>
+        <button type="button" class="cat-btn" data-cat="malware" role="listitem"><i class="fa-solid fa-bug fa-xs"></i> Threat Analysis</button>
       </div>
     </div>
+    {% endif %}
   </div>
 </section>
 
 <!-- MAIN CONTENT -->
-<main class="container">
+<div class="container">
   <section id="research-section" class="articles-main-section">
+    {% if hasReports %}
     <div class="section-flex-header">
-      <h2 class="articles-section-title"><i class="fa-solid fa-book-journal-whills"></i> Publications & Technical Reports</h2>
+      <h2 class="articles-section-title"><i class="fa-solid fa-book-journal-whills"></i> Publications &amp; Technical Reports</h2>
       <span class="posts-count-badge" id="research-count">Showing All Reports</span>
     </div>
 
     <div id="research-grid" class="articles-grid">
-      
-      <!-- Data items from JSON -->
       {% for rep in reports.items %}
       <article class="card article-card research-card"
                data-category="{{ (rep.category or 'Whitepaper') | lower }}"
                data-title="{{ rep.title | lower }}"
                data-summary="{{ rep.summary | lower }}"
-               data-author="{{ (rep.author or 'Aimad Ul Islam') | lower }}">
+               data-author="{{ (rep.author or 'Aimad ul Islam') | lower }}">
         <div class="card-glow"></div>
         <div class="article-card-img-wrap" style="height: 180px;">
           <div class="article-card-img-placeholder">
@@ -99,7 +94,7 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
         <div class="article-card-body">
           <div class="article-card-tags">
             <span class="tag tag-cyber"><i class="fa-solid fa-flask"></i> {{ rep.category }}</span>
-            <span class="tag tag-tut"><i class="fa-solid fa-hard-drive"></i> {{ rep.file_size or "2.0 MB" }}</span>
+            {% if rep.file_size %}<span class="tag tag-tut"><i class="fa-solid fa-hard-drive"></i> {{ rep.file_size }}</span>{% endif %}
           </div>
 
           <h3 class="article-card-title">{{ rep.title }}</h3>
@@ -107,40 +102,37 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
 
           <div class="article-card-footer" style="margin-top: 1.2rem;">
             {% if rep.pdf_url %}
-            <a href="{{ rep.pdf_url }}" target="_blank" class="btn btn-sm btn-cyan btn-full"><i class="fa-solid fa-file-arrow-down"></i> Download PDF Paper</a>
+            <a href="{{ rep.pdf_url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan btn-full"><i class="fa-solid fa-file-arrow-down"></i> Download PDF Paper</a>
             {% endif %}
           </div>
         </div>
       </article>
       {% endfor %}
 
-      <!-- Markdown Collection Items from Decap CMS -->
       {% for rep in collections.research %}
       <article class="card article-card research-card"
                data-category="{{ (rep.data.category or 'Research') | lower }}"
                data-title="{{ rep.data.title | lower }}"
                data-summary="{{ (rep.data.summary or rep.data.description or '') | lower }}"
-               data-author="{{ (rep.data.author or 'Aimad Ul Islam') | lower }}"
-               onclick="window.location='{{ rep.url }}'">
+               data-author="{{ (rep.data.author or 'Aimad ul Islam') | lower }}">
         <div class="card-glow"></div>
-        <div class="article-card-img-wrap" style="height: 180px;">
+        <a href="{{ rep.url }}" class="article-card-img-wrap" style="height: 180px; display:block;">
           {% if rep.data.featured_image or rep.data.image %}
-          <img class="article-card-img" src="{{ rep.data.featured_image or rep.data.image }}" alt="{{ rep.data.title }}" loading="lazy"/>
+          <img class="article-card-img" src="{{ rep.data.featured_image or rep.data.image }}" alt="{{ rep.data.title }}" loading="lazy" width="600" height="340"/>
           {% else %}
           <div class="article-card-img-placeholder">
             <i class="fa-solid fa-book-journal-whills text-cyan" style="font-size: 3rem;"></i>
           </div>
           {% endif %}
           <span class="card-diff-badge intermediate">{{ rep.data.category or "Research" }}</span>
-        </div>
+        </a>
 
         <div class="article-card-body">
           <div class="article-card-tags">
-            <span class="tag tag-cyber"><i class="fa-solid fa-flask"></i> {{ rep.data.category or "Threat Research" }}</span>
-            <span class="tag tag-tut text-green"><i class="fa-solid fa-shield-halved"></i> Peer-Reviewed</span>
+            <span class="tag tag-cyber"><i class="fa-solid fa-flask"></i> {{ rep.data.category or "Technical Research" }}</span>
           </div>
 
-          <h3 class="article-card-title">{{ rep.data.title }}</h3>
+          <h3 class="article-card-title"><a href="{{ rep.url }}" style="color:inherit; text-decoration:none;">{{ rep.data.title }}</a></h3>
           <p class="article-card-excerpt">{{ rep.data.summary or rep.data.description }}</p>
 
           <div class="article-card-footer" style="margin-top: 1.2rem;">
@@ -149,24 +141,51 @@ canonical_url: "https://aimadulislam.dpdns.org/research/"
         </div>
       </article>
       {% endfor %}
-
     </div>
 
     <!-- No Results Fallback -->
     <div class="no-results card" id="no-research-results" style="display:none; text-align: center; padding: 3rem 1.5rem;">
       <i class="fa-solid fa-book-journal-whills text-cyan" style="font-size: 3rem; margin-bottom: 1rem;"></i>
       <h3>No Research Reports Match Query</h3>
-      <p>Try searching for CVE identifiers, threat intelligence, malware, or SIEM automation.</p>
-      <button class="btn btn-cyan mt-3" onclick="resetResearchSearch()"><i class="fa-solid fa-rotate"></i> Reset All Filters</button>
+      <p>Try clearing filters or searching another cybersecurity topic.</p>
+      <button type="button" class="btn btn-cyan mt-3" id="research-reset-btn"><i class="fa-solid fa-rotate"></i> Reset All Filters</button>
     </div>
 
-    <!-- Pagination Controls -->
-    <div class="pagination-container" id="research-pagination-controls">
-      <!-- Dynamically rendered -->
+    <div class="pagination-container" id="research-pagination-controls"></div>
+    {% else %}
+    <div class="card" style="padding: 2.5rem; border: 1px solid var(--border); background: var(--card); margin-bottom: 2rem;">
+      <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1rem;">
+        <i class="fa-solid fa-book-journal-whills text-cyan" style="font-size: 1.5rem;"></i>
+        <h2 style="margin:0; font-size: 1.4rem; color: var(--white);">Research Focus &amp; Publications in Progress</h2>
+      </div>
+      <p style="color: var(--silver); line-height: 1.7; max-width: 760px; margin-bottom: 1.5rem;">
+        Formal standalone papers and PDF case studies are currently in preparation. While long-form reports are being compiled, completed technical investigations, packet analysis labs, and system hardening guides are published directly in the Technical Blog and GitHub repositories.
+      </p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:1.2rem; margin-bottom: 1.8rem;">
+        <div class="dossier-subcard">
+          <h3 style="font-size:1rem; color:var(--cyan); margin-bottom:0.4rem;">Memory &amp; Disk Forensics (DFIR)</h3>
+          <p style="font-size:0.86rem; color:var(--silver); line-height:1.55; margin:0;">Analyzing Windows RAM dumps with Volatility 3 and reconstructing incident timelines in Autopsy.</p>
+        </div>
+        <div class="dossier-subcard">
+          <h3 style="font-size:1rem; color:var(--cyan); margin-bottom:0.4rem;">Network Telemetry &amp; PCAP Analysis</h3>
+          <p style="font-size:0.86rem; color:var(--silver); line-height:1.55; margin:0;">Inspecting anomalous network traffic, Snort IDS alert signatures, and automated Python packet parsing.</p>
+        </div>
+        <div class="dossier-subcard">
+          <h3 style="font-size:1rem; color:var(--cyan); margin-bottom:0.4rem;">Linux System Hardening</h3>
+          <p style="font-size:0.86rem; color:var(--silver); line-height:1.55; margin:0;">Documenting SSH, firewall, and service configuration controls across lab environments.</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:0.9rem; flex-wrap:wrap;">
+        <a href="/blog/" class="btn btn-cyan btn-sm"><i class="fa-solid fa-pen-nib"></i> Read Technical Writeups</a>
+        <a href="/projects/" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> View Security Repositories</a>
+        <a href="/labs/" class="btn btn-outline btn-sm"><i class="fa-solid fa-flask"></i> Explore Labs</a>
+      </div>
     </div>
+    {% endif %}
   </section>
-</main>
+</div>
 
+{% if hasReports %}
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("research-search");
@@ -177,6 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const countBadge = document.getElementById("research-count");
   const noResults = document.getElementById("no-research-results");
   const paginationControls = document.getElementById("research-pagination-controls");
+  const resetBtn = document.getElementById("research-reset-btn");
 
   let currentSearch = "";
   let currentCat = "all";
@@ -189,13 +209,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const summary = card.getAttribute("data-summary") || "";
       const cat = card.getAttribute("data-category") || "";
 
-      const matchSearch = currentSearch === "" || 
-                          title.includes(currentSearch) || 
-                          summary.includes(currentSearch) || 
+      const matchSearch = currentSearch === "" ||
+                          title.includes(currentSearch) ||
+                          summary.includes(currentSearch) ||
                           cat.includes(currentSearch);
 
       const matchCat = currentCat === "all" || cat.includes(currentCat.toLowerCase());
-
       return matchSearch && matchCat;
     });
 
@@ -233,23 +252,28 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let html = `<div class="cyber-pagination">`;
-    html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="changeResearchPage(${currentPage - 1})"><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
-
+    html += `<button type="button" class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
     for (let i = 1; i <= totalPages; i++) {
-      html += `<button class="page-num ${i === currentPage ? 'active' : ''}" onclick="changeResearchPage(${i})">${i}</button>`;
+      html += `<button type="button" class="page-num ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
     }
-
-    html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="changeResearchPage(${currentPage + 1})">Next <i class="fa-solid fa-chevron-right"></i></button>`;
+    html += `<button type="button" class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Next <i class="fa-solid fa-chevron-right"></i></button>`;
     html += `</div>`;
 
     paginationControls.innerHTML = html;
   }
 
-  window.changeResearchPage = (page) => {
-    currentPage = page;
-    filterResearch();
-    document.getElementById("research-section").scrollIntoView({ behavior: 'smooth' });
-  };
+  if (paginationControls) {
+    paginationControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const p = parseInt(btn.getAttribute("data-page"), 10);
+      if (p >= 1) {
+        currentPage = p;
+        filterResearch();
+        document.getElementById("research-section")?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
@@ -271,13 +295,13 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       catBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentCat = btn.getAttribute("data-cat");
+      currentCat = btn.getAttribute("data-cat") || "all";
       currentPage = 1;
       filterResearch();
     });
   });
 
-  window.resetResearchSearch = () => {
+  function resetResearchSearch() {
     if (searchInput) searchInput.value = "";
     if (catSelect) catSelect.value = "all";
     currentSearch = "";
@@ -288,8 +312,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     currentPage = 1;
     filterResearch();
-  };
+  }
+
+  if (resetBtn) resetBtn.addEventListener("click", resetResearchSearch);
+  window.resetResearchSearch = resetResearchSearch;
 
   filterResearch();
 });
 </script>
+{% endif %}

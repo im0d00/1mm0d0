@@ -10,6 +10,19 @@ categories: ["Programming", "Cybersecurity", "Tutorials"]
 tags: ["python", "dll-injection", "code-injection", "backdoor", "penetration-testing"]
 readingTime: 24
 emoji: "🐉"
+seo_title: "Understanding DLL & Process Injection Concepts | Aimad ul Islam"
+seo_description: "Technical study guide explaining Windows remote thread creation, DLL loading, code injection mechanics, and blue-team detection indicators."
+article_format: "Technical Tutorial"
+related_projects:
+  - soc-monitoring-lab
+related_labs:
+  - windows-security-active-directory
+related_skills:
+  - Security Development and Analysis
+  - Linux and Windows Security
+related_articles:
+  - advanced-malware-evasion-bypassing-edrs-with-direct-syscalls-etw-patching-and-amsi-bypass-—-the-complete-guide
+  - python-for-security
 ---
 
 ## Introduction

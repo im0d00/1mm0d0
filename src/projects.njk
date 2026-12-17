@@ -1,38 +1,51 @@
 ---
 layout: layouts/base.njk
-title: "Cybersecurity Projects & Engineering Center | Aimad ul Islam"
-seo_title: "Cybersecurity Projects & Engineering Center | Aimad ul Islam"
-seo_description: "Comprehensive directory of open-source cybersecurity engineering projects, DFIR tools, SOC automation scripts, and network defense architectures by Aimad ul Islam Khan."
+title: "Cybersecurity Projects & Case Studies | Aimad ul Islam"
+seo_title: "Cybersecurity Projects & Case Studies | Aimad ul Islam"
+seo_description: "Documented cybersecurity project case studies, Python PCAP tooling, Linux hardening scripts, and isolated SOC and DFIR lab architectures by Aimad ul Islam Khan."
 canonical_url: "https://aimadulislam.dpdns.org/projects/"
 ---
+
+{% set totalProjCount = (collections.projects | length) + (projects.items | length) %}
+
+{# Build deduplicated list of non-empty categories from published projects #}
+{% set projCats = [] %}
+{% for proj in collections.projects %}
+  {% if proj.data.category and proj.data.category not in projCats %}
+    {% set projCats = (projCats.push(proj.data.category), projCats) %}
+  {% endif %}
+{% endfor %}
+{% for proj in projects.items %}
+  {% if proj.published != false and proj.category and proj.category not in projCats %}
+    {% set projCats = (projCats.push(proj.category), projCats) %}
+  {% endif %}
+{% endfor %}
 
 <!-- HERO SECTION -->
 <section id="blog-hero" aria-labelledby="projects-hero-title">
   <canvas id="blog-hero-canvas" aria-hidden="true"></canvas>
   <div class="blog-hero-inner container">
-    <div class="blog-hero-eye"><i class="fa-solid fa-code-branch"></i> Security Engineering & Development Vault</div>
+    <div class="blog-hero-eye"><i class="fa-solid fa-code-branch"></i> Documented Engineering &amp; Lab Case Studies</div>
     <h1 class="blog-hero-title" id="projects-hero-title">
-      Projects <span class="accent">Showcase Center</span>
+      Cybersecurity <span class="accent">Projects</span>
     </h1>
-    <p class="blog-hero-sub">Hands-on security engineering, custom threat parsers, SIEM automation scripts, packet analysis engines, and enterprise virtual network setups.</p>
+    <p class="blog-hero-sub">Structured case studies documenting objectives, isolated lab environments, toolchains, methodology, lessons learned, and public GitHub repositories.</p>
 
     <!-- Quick Stats Bar -->
     <div class="sidebar-stats-grid">
       <div class="s-stat-box card">
-        <div class="s-stat-val" id="stat-proj-count">{{ projects.items.length + collections.projects.length }}</div>
-        <div class="s-stat-lbl">Projects</div>
+        <div class="s-stat-val" id="stat-proj-count">{{ totalProjCount }}</div>
+        <div class="s-stat-lbl">Documented Case Studies</div>
       </div>
       <div class="s-stat-box card">
-        <div class="s-stat-val">100%</div>
-        <div class="s-stat-lbl">Open Source</div>
+        <div class="s-stat-val text-cyan">{{ projCats | length }}</div>
+        <div class="s-stat-lbl">Active Domains</div>
       </div>
       <div class="s-stat-box card">
-        <div class="s-stat-val">15+</div>
-        <div class="s-stat-lbl">Tools & Frameworks</div>
-      </div>
-      <div class="s-stat-box card">
-        <div class="s-stat-val text-cyan">Active</div>
-        <div class="s-stat-lbl">Status</div>
+        <a href="{{ settings.public_github_url or 'https://github.com/AIMADULISLAM' }}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+          <div class="s-stat-val text-cyan"><i class="fa-brands fa-github"></i> @AIMADULISLAM</div>
+          <div class="s-stat-lbl">Public GitHub Profile</div>
+        </a>
       </div>
     </div>
 
@@ -40,75 +53,48 @@ canonical_url: "https://aimadulislam.dpdns.org/projects/"
     <div class="search-filter-container card">
       <div class="search-wrap" role="search">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="proj-search" placeholder="Search projects by title, tool (Splunk, Scapy, Burp), category, or tag..." autocomplete="off" aria-label="Search projects"/>
+        <input type="search" id="proj-search" placeholder="Search case studies by title, tool (Splunk, Scapy, Wireshark, Volatility), or category..." autocomplete="off" aria-label="Search projects"/>
       </div>
 
       <div class="filter-controls-row">
         <div class="filter-group">
-          <label for="difficulty-select"><i class="fa-solid fa-layer-group"></i> Level:</label>
-          <select id="difficulty-select" class="cyber-select">
-            <option value="all">All Difficulties</option>
-            <option value="beginner">Beginner</option>
-            <option value="intermediate">Intermediate</option>
-            <option value="advanced">Advanced</option>
-            <option value="expert">Expert</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
           <label for="status-select"><i class="fa-solid fa-circle-check"></i> Status:</label>
-          <select id="status-select" class="cyber-select">
+          <select id="status-select" class="cyber-select" aria-label="Filter projects by status">
             <option value="all">All Statuses</option>
             <option value="completed">Completed</option>
-            <option value="active">Active</option>
-            <option value="in-progress">In-Progress</option>
+            <option value="learning exercise">Learning Exercise</option>
+            <option value="in progress">In Progress</option>
           </select>
         </div>
 
         <div class="filter-group">
           <label for="sort-select"><i class="fa-solid fa-arrow-down-wide-short"></i> Sort By:</label>
-          <select id="sort-select" class="cyber-select">
-            <option value="newest">Latest Added</option>
+          <select id="sort-select" class="cyber-select" aria-label="Sort projects">
+            <option value="newest">Case Study Order</option>
             <option value="title">Title (A-Z)</option>
             <option value="difficulty">Difficulty</option>
           </select>
         </div>
+
+        <div class="filter-group filter-clear-wrap">
+          <button type="button" class="btn btn-outline btn-sm" id="proj-clear-btn" style="display:none; width:100%; justify-content:center;">
+            <i class="fa-solid fa-xmark"></i> Clear Filters
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Category Pills with Auto Counts -->
+    <!-- Non-Empty Category Filter Pills -->
     <div id="categories-bar" class="categories-bar-wrapper">
-      <div class="categories-scroll" role="list">
-        <button class="cat-btn active" data-cat="all" role="listitem">
-          <i class="fa-solid fa-border-all fa-xs"></i> All Categories
+      <div class="categories-scroll" role="list" aria-label="Filter projects by category">
+        <button type="button" class="cat-btn active" data-cat="all" role="listitem">
+          <i class="fa-solid fa-border-all fa-xs"></i> All Categories ({{ totalProjCount }})
         </button>
-        <button class="cat-btn" data-cat="home lab" role="listitem">
-          <i class="fa-solid fa-server fa-xs"></i> Home Lab
+        {% for cat in projCats %}
+        <button type="button" class="cat-btn" data-cat="{{ cat | lower }}" role="listitem">
+          <i class="fa-solid fa-folder fa-xs"></i> {{ cat }}
         </button>
-        <button class="cat-btn" data-cat="automation" role="listitem">
-          <i class="fa-solid fa-robot fa-xs"></i> Automation
-        </button>
-        <button class="cat-btn" data-cat="digital forensics" role="listitem">
-          <i class="fa-solid fa-magnifying-glass-location fa-xs"></i> DFIR
-        </button>
-        <button class="cat-btn" data-cat="networking" role="listitem">
-          <i class="fa-solid fa-network-wired fa-xs"></i> Network Security
-        </button>
-        <button class="cat-btn" data-cat="web security" role="listitem">
-          <i class="fa-solid fa-globe fa-xs"></i> Web Security
-        </button>
-        <button class="cat-btn" data-cat="penetration testing" role="listitem">
-          <i class="fa-solid fa-user-ninja fa-xs"></i> Pentesting
-        </button>
-        <button class="cat-btn" data-cat="malware analysis" role="listitem">
-          <i class="fa-solid fa-bug fa-xs"></i> Malware
-        </button>
-        <button class="cat-btn" data-cat="cloud security" role="listitem">
-          <i class="fa-solid fa-cloud fa-xs"></i> Cloud Security
-        </button>
-        <button class="cat-btn" data-cat="python" role="listitem">
-          <i class="fa-brands fa-python fa-xs"></i> Python
-        </button>
+        {% endfor %}
       </div>
     </div>
   </div>
@@ -118,25 +104,85 @@ canonical_url: "https://aimadulislam.dpdns.org/projects/"
 <div class="container">
   <section id="projects-section" class="articles-main-section">
     <div class="section-flex-header">
-      <h2 class="articles-section-title"><i class="fa-solid fa-cubes-stacked"></i> Engineering Projects Directory</h2>
-      <span class="posts-count-badge" id="projects-count">Displaying All Projects</span>
+      <h2 class="articles-section-title"><i class="fa-solid fa-cubes-stacked"></i> Security Case Studies &amp; Repositories</h2>
+      <span class="posts-count-badge" id="projects-count">Displaying {{ totalProjCount }} Projects</span>
     </div>
 
     <div id="projects-grid" class="articles-grid">
-      
-      <!-- Data items from JSON -->
-      {% for proj in projects.items %}
+
+      <!-- Markdown Case Studies (Primary Collection) -->
+      {% for proj in collections.projects %}
+      {% set searchTools %}{% if proj.data.technologies %}{% for t in proj.data.technologies %}{{ t | lower }} {% endfor %}{% endif %}{% if proj.data.tools_used %}{% for t in proj.data.tools_used %}{{ t.name | lower }} {% endfor %}{% endif %}{% endset %}
       <article class="card article-card project-card"
-               data-category="{{ (proj.category or 'General') | lower }}"
+               data-category="{{ (proj.data.category or 'Cybersecurity') | lower }}"
+               data-title="{{ proj.data.title | lower }}"
+               data-description="{{ (proj.data.description or '') | lower }} {{ (proj.data.objective or '') | lower }} {{ (proj.data.timeframe or '') | lower }}"
+               data-tech="{{ searchTools | trim }}"
+               data-difficulty="{{ (proj.data.difficulty or 'intermediate') | lower }}"
+               data-status="{{ (proj.data.status or 'learning exercise') | lower }}">
+        <div class="card-glow"></div>
+        <a href="{{ proj.url }}" class="article-card-img-wrap" style="height: 175px; display: block;">
+          {% if proj.data.featured_image or proj.data.image %}
+          <img class="article-card-img" src="{{ proj.data.featured_image or proj.data.image }}" alt="{{ proj.data.title }} — {{ proj.data.cover_image_label or 'Project cover artwork' }}" loading="lazy" width="600" height="340" onerror="this.onerror=null; this.src='/images/cybersecurity-search-operations.png';"/>
+          {% else %}
+          <div class="article-card-img-placeholder">
+            <i class="fa-solid fa-diagram-project text-cyan" style="font-size: 2.5rem;"></i>
+          </div>
+          {% endif %}
+          <span class="card-diff-badge {{ (proj.data.difficulty or 'Intermediate') | lower }}">{{ proj.data.difficulty or "Intermediate" }}</span>
+        </a>
+
+        <div class="article-card-body">
+          <div class="article-card-tags">
+            <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ proj.data.category }}</span>
+            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ proj.data.status or "Learning Exercise" }}</span>
+          </div>
+
+          <h3 class="article-card-title"><a href="{{ proj.url }}" style="color:inherit; text-decoration:none;">{{ proj.data.title }}</a></h3>
+          <p class="article-card-excerpt">{{ proj.data.description }}</p>
+
+          {% if proj.data.timeframe %}
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--muted); margin-top:0.55rem;">
+            <i class="fa-regular fa-calendar fa-xs"></i> {{ proj.data.timeframe }}
+          </div>
+          {% endif %}
+
+          {% if proj.data.technologies %}
+          <div class="article-tags-mini" style="margin-top: 0.75rem;">
+            {% for tech in proj.data.technologies %}
+            <span class="mini-tag"><i class="fa-solid fa-microchip fa-xs"></i> {{ tech }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <div class="article-card-footer" style="margin-top: 1.2rem;">
+            <div class="project-actions" style="display: flex; gap: 0.5rem; width: 100%; flex-wrap: wrap;">
+              <a href="{{ proj.url }}" class="btn btn-sm btn-cyan" style="flex: 1; text-align: center; justify-content: center;"><i class="fa-solid fa-book-open"></i> Case Study</a>
+              {% if proj.data.github_link %}
+              <a href="{{ proj.data.github_link | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="flex: 1; text-align: center; justify-content: center;"><i class="fa-brands fa-github"></i> Repository</a>
+              {% elif proj.data.related_lab_url %}
+              <a href="{{ proj.data.related_lab_url | safeUrl }}" class="btn btn-sm btn-outline" style="flex: 1; text-align: center; justify-content: center;"><i class="fa-solid fa-flask"></i> Related Lab</a>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+
+      <!-- Optional Quick-Link Project Cards from Data Collection -->
+      {% for proj in projects.items %}
+      {% if proj.published != false %}
+      <article class="card article-card project-card"
+               data-category="{{ (proj.category or 'Cybersecurity') | lower }}"
                data-title="{{ proj.title | lower }}"
-               data-description="{{ proj.description | lower }}"
+               data-description="{{ (proj.purpose or '') | lower }} {{ (proj.description or '') | lower }}"
                data-tech="{% if proj.technologies %}{% for t in proj.technologies %}{{ t | lower }} {% endfor %}{% endif %}"
                data-difficulty="{{ (proj.difficulty or 'intermediate') | lower }}"
-               data-status="{{ (proj.status or 'completed') | lower }}">
+               data-status="{{ (proj.status or 'learning exercise') | lower }}">
         <div class="card-glow"></div>
-        <div class="article-card-img-wrap" style="height: 180px;">
+        <div class="article-card-img-wrap" style="height: 175px;">
           {% if proj.featured_image %}
-          <img class="article-card-img" src="{{ proj.featured_image }}" alt="{{ proj.title }}" loading="lazy" onerror="this.onerror=null; this.src='/images/cybersecurity-search-operations.png';"/>
+          <img class="article-card-img" src="{{ proj.featured_image }}" alt="{{ proj.title }}" loading="lazy" width="600" height="340" onerror="this.onerror=null; this.src='/images/cybersecurity-search-operations.png';"/>
           {% else %}
           <div class="article-card-img-placeholder">
             <i class="fa-solid fa-diagram-project text-cyan" style="font-size: 2.5rem;"></i>
@@ -148,14 +194,16 @@ canonical_url: "https://aimadulislam.dpdns.org/projects/"
         <div class="article-card-body">
           <div class="article-card-tags">
             <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ proj.category }}</span>
-            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ proj.status or "Completed" }}</span>
+            {% if proj.status %}
+            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ proj.status }}</span>
+            {% endif %}
           </div>
 
           <h3 class="article-card-title">{{ proj.title }}</h3>
-          <p class="article-card-excerpt">{{ proj.description }}</p>
+          <p class="article-card-excerpt">{{ proj.purpose or proj.description }}</p>
 
           {% if proj.technologies %}
-          <div class="article-tags-mini" style="margin-top: 0.8rem;">
+          <div class="article-tags-mini" style="margin-top: 0.75rem;">
             {% for tech in proj.technologies %}
             <span class="mini-tag"><i class="fa-solid fa-microchip fa-xs"></i> {{ tech }}</span>
             {% endfor %}
@@ -163,63 +211,18 @@ canonical_url: "https://aimadulislam.dpdns.org/projects/"
           {% endif %}
 
           <div class="article-card-footer" style="margin-top: 1.2rem;">
-            <div class="project-actions" style="display: flex; gap: 0.5rem; width: 100%;">
+            <div class="project-actions" style="display: flex; gap: 0.5rem; width: 100%; flex-wrap: wrap;">
               {% if proj.github_link %}
-              <a href="{{ proj.github_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="flex: 1; text-align: center;"><i class="fa-brands fa-github"></i> Code</a>
+              <a href="{{ proj.github_link | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline" style="flex: 1; text-align: center; justify-content: center;"><i class="fa-brands fa-github"></i> Repository</a>
               {% endif %}
-              {% if proj.live_demo %}
-              <a href="{{ proj.live_demo }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-cyan" style="flex: 1; text-align: center;"><i class="fa-solid fa-arrow-up-right-from-square"></i> Demo</a>
+              {% if proj.documentation %}
+              <a href="{{ proj.documentation | safeUrl }}" class="btn btn-sm btn-cyan" style="flex: 1; text-align: center; justify-content: center;"><i class="fa-solid fa-book-open"></i> Writeup</a>
               {% endif %}
             </div>
           </div>
         </div>
       </article>
-      {% endfor %}
-
-      <!-- Markdown Collection Items from Decap CMS -->
-      {% for proj in collections.projects %}
-      <article class="card article-card project-card"
-               data-category="{{ (proj.data.category or 'General') | lower }}"
-               data-title="{{ proj.data.title | lower }}"
-               data-description="{{ (proj.data.description or proj.data.summary or '') | lower }}"
-               data-tech="{% if proj.data.technologies %}{% for t in proj.data.technologies %}{{ t | lower }} {% endfor %}{% endif %}"
-               data-difficulty="{{ (proj.data.difficulty or 'intermediate') | lower }}"
-               data-status="{{ (proj.data.status or 'completed') | lower }}"
-               onclick="window.location='{{ proj.url }}'">
-        <div class="card-glow"></div>
-        <div class="article-card-img-wrap" style="height: 180px;">
-          {% if proj.data.featured_image or proj.data.image %}
-          <img class="article-card-img" src="{{ proj.data.featured_image or proj.data.image }}" alt="{{ proj.data.title }}" loading="lazy" onerror="this.onerror=null; this.src='/images/cybersecurity-search-operations.png';"/>
-          {% else %}
-          <div class="article-card-img-placeholder">
-            <i class="fa-solid fa-code-branch text-cyan" style="font-size: 2.5rem;"></i>
-          </div>
-          {% endif %}
-          <span class="card-diff-badge {{ (proj.data.difficulty or 'Intermediate') | lower }}">{{ proj.data.difficulty or "Intermediate" }}</span>
-        </div>
-
-        <div class="article-card-body">
-          <div class="article-card-tags">
-            <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ proj.data.category }}</span>
-            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ proj.data.status or "Completed" }}</span>
-          </div>
-
-          <h3 class="article-card-title">{{ proj.data.title }}</h3>
-          <p class="article-card-excerpt">{{ proj.data.description or proj.data.summary }}</p>
-
-          {% if proj.data.technologies %}
-          <div class="article-tags-mini" style="margin-top: 0.8rem;">
-            {% for tech in proj.data.technologies %}
-            <span class="mini-tag"><i class="fa-solid fa-microchip fa-xs"></i> {{ tech }}</span>
-            {% endfor %}
-          </div>
-          {% endif %}
-
-          <div class="article-card-footer" style="margin-top: 1.2rem;">
-            <a href="{{ proj.url }}" class="btn btn-sm btn-cyan btn-full"><i class="fa-solid fa-book-open"></i> Full Project Blueprint</a>
-          </div>
-        </div>
-      </article>
+      {% endif %}
       {% endfor %}
 
     </div>
@@ -228,21 +231,18 @@ canonical_url: "https://aimadulislam.dpdns.org/projects/"
     <div class="no-results card" id="no-proj-results" style="display:none; text-align: center; padding: 3rem 1.5rem;">
       <i class="fa-solid fa-laptop-code text-cyan" style="font-size: 3rem; margin-bottom: 1rem;"></i>
       <h3>No Security Projects Match Your Query</h3>
-      <p>Try clearing difficulty filters, clearing search inputs, or selecting another technical category.</p>
-      <button class="btn btn-cyan mt-3" onclick="resetProjSearch()"><i class="fa-solid fa-rotate"></i> Reset All Filters</button>
+      <p>Try clearing active filters, searching by a different tool name, or selecting another domain.</p>
+      <button type="button" class="btn btn-cyan mt-3" id="proj-reset-btn"><i class="fa-solid fa-rotate"></i> Clear Active Filters</button>
     </div>
 
     <!-- Pagination Controls -->
-    <div class="pagination-container" id="proj-pagination-controls">
-      <!-- Dynamically rendered -->
-    </div>
+    <div class="pagination-container" id="proj-pagination-controls"></div>
   </section>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("proj-search");
-  const diffSelect = document.getElementById("difficulty-select");
   const statusSelect = document.getElementById("status-select");
   const sortSelect = document.getElementById("sort-select");
   const catBtns = document.querySelectorAll(".cat-btn");
@@ -251,48 +251,51 @@ document.addEventListener("DOMContentLoaded", () => {
   const countBadge = document.getElementById("projects-count");
   const noResults = document.getElementById("no-proj-results");
   const paginationControls = document.getElementById("proj-pagination-controls");
+  const resetBtn = document.getElementById("proj-reset-btn");
+  const clearBtn = document.getElementById("proj-clear-btn");
 
   let currentSearch = "";
   let currentCat = "all";
-  let currentDiff = "all";
   let currentStatus = "all";
   let currentSort = "newest";
   let currentPage = 1;
-  const itemsPerPage = 6;
+  const itemsPerPage = 9;
+
+  function updateClearVisibility() {
+    if (!clearBtn) return;
+    const hasActive = currentSearch !== "" || currentCat !== "all" || currentStatus !== "all" || currentSort !== "newest";
+    clearBtn.style.display = hasActive ? "inline-flex" : "none";
+  }
 
   function filterProjects() {
+    updateClearVisibility();
     let filtered = cards.filter(card => {
       const title = card.getAttribute("data-title") || "";
       const desc = card.getAttribute("data-description") || "";
       const cat = card.getAttribute("data-category") || "";
       const tech = card.getAttribute("data-tech") || "";
-      const diff = card.getAttribute("data-difficulty") || "";
       const status = card.getAttribute("data-status") || "";
 
-      const matchSearch = currentSearch === "" || 
-                          title.includes(currentSearch) || 
-                          desc.includes(currentSearch) || 
-                          cat.includes(currentSearch) || 
+      const matchSearch = currentSearch === "" ||
+                          title.includes(currentSearch) ||
+                          desc.includes(currentSearch) ||
+                          cat.includes(currentSearch) ||
                           tech.includes(currentSearch);
 
-      const matchCat = currentCat === "all" || cat.includes(currentCat.toLowerCase());
-      const matchDiff = currentDiff === "all" || diff === currentDiff.toLowerCase();
+      const matchCat = currentCat === "all" || cat === currentCat.toLowerCase();
       const matchStatus = currentStatus === "all" || status === currentStatus.toLowerCase();
 
-      return matchSearch && matchCat && matchDiff && matchStatus;
+      return matchSearch && matchCat && matchStatus;
     });
 
-    // Sort
-    filtered.sort((a, b) => {
-      if (currentSort === "title") {
-        return (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || "");
-      } else if (currentSort === "difficulty") {
-        return (a.getAttribute("data-difficulty") || "").localeCompare(b.getAttribute("data-difficulty") || "");
-      }
-      return 0;
-    });
+    if (currentSort === "title") {
+      filtered.sort((a, b) => (a.getAttribute("data-title") || "").localeCompare(b.getAttribute("data-title") || ""));
+    } else if (currentSort === "difficulty") {
+      const rank = { beginner: 1, intermediate: 2, advanced: 3, expert: 4 };
+      filtered.sort((a, b) => (rank[a.getAttribute("data-difficulty")] || 9) - (rank[b.getAttribute("data-difficulty")] || 9));
+    }
 
-    if (countBadge) countBadge.textContent = `${filtered.length} Projects Displayed`;
+    if (countBadge) countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Project' : 'Projects'} Displayed`;
 
     cards.forEach(c => c.style.display = "none");
 
@@ -326,35 +329,34 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let html = `<div class="cyber-pagination">`;
-    html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="changeProjPage(${currentPage - 1})"><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
+    html += `<button type="button" class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
 
     for (let i = 1; i <= totalPages; i++) {
-      html += `<button class="page-num ${i === currentPage ? 'active' : ''}" onclick="changeProjPage(${i})">${i}</button>`;
+      html += `<button type="button" class="page-num ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
     }
 
-    html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="changeProjPage(${currentPage + 1})">Next <i class="fa-solid fa-chevron-right"></i></button>`;
+    html += `<button type="button" class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Next <i class="fa-solid fa-chevron-right"></i></button>`;
     html += `</div>`;
 
     paginationControls.innerHTML = html;
   }
 
-  window.changeProjPage = (page) => {
-    currentPage = page;
-    filterProjects();
-    document.getElementById("projects-section").scrollIntoView({ behavior: 'smooth' });
-  };
+  if (paginationControls) {
+    paginationControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const p = parseInt(btn.getAttribute("data-page"), 10);
+      if (p >= 1) {
+        currentPage = p;
+        filterProjects();
+        document.getElementById("projects-section")?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
-      currentPage = 1;
-      filterProjects();
-    });
-  }
-
-  if (diffSelect) {
-    diffSelect.addEventListener("change", (e) => {
-      currentDiff = e.target.value;
       currentPage = 1;
       filterProjects();
     });
@@ -380,20 +382,18 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       catBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentCat = btn.getAttribute("data-cat");
+      currentCat = btn.getAttribute("data-cat") || "all";
       currentPage = 1;
       filterProjects();
     });
   });
 
-  window.resetProjSearch = () => {
+  function resetProjSearch() {
     if (searchInput) searchInput.value = "";
-    if (diffSelect) diffSelect.value = "all";
     if (statusSelect) statusSelect.value = "all";
     if (sortSelect) sortSelect.value = "newest";
     currentSearch = "";
     currentCat = "all";
-    currentDiff = "all";
     currentStatus = "all";
     currentSort = "newest";
     catBtns.forEach(b => {
@@ -402,7 +402,11 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     currentPage = 1;
     filterProjects();
-  };
+  }
+
+  if (resetBtn) resetBtn.addEventListener("click", resetProjSearch);
+  if (clearBtn) clearBtn.addEventListener("click", resetProjSearch);
+  window.resetProjSearch = resetProjSearch;
 
   filterProjects();
 });

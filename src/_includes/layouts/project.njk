@@ -13,33 +13,40 @@ layout: layouts/base.njk
         </div>
 
         <div class="article-layout">
-            <!-- Main Content Column -->
+            <!-- Main Case Study Column -->
             <div class="article-main">
+                <!-- 1. PROJECT OVERVIEW -->
                 <header class="article-header card">
                     <div class="article-cats">
-                        <span class="tag tag-cyber"><i class="fa-solid fa-folder-open"></i> {{ category or "Security Engineering" }}</span>
-                        <span class="tag tag-tut"><i class="fa-solid fa-layer-group"></i> {{ difficulty or "Intermediate" }}</span>
-                        <span class="tag tag-status"><i class="fa-solid fa-circle-check"></i> {{ status or "Completed" }}</span>
+                        <span class="tag tag-cyber"><i class="fa-solid fa-folder-open"></i> {{ category or "Cybersecurity" }}</span>
+                        <span class="tag tag-tut"><i class="fa-solid fa-gauge-high"></i> {{ difficulty or "Intermediate" }}</span>
+                        <span class="tag tag-status"><i class="fa-solid fa-circle-check"></i> {{ status or "Learning Exercise" }}</span>
                     </div>
-                    
+
                     <h1 class="article-title">{{ title }}</h1>
-                    
+
                     {% if description %}
                     <p class="article-subtitle">{{ description }}</p>
                     {% endif %}
-                    
+
                     <div class="article-meta">
                         <div class="article-meta-item">
                             <i class="fa-solid fa-user-shield"></i>
-                            <span>Engineer: <strong>{{ author or "Aimad Ul Islam" }}</strong></span>
+                            <span>Author: <strong>{{ author or "Aimad ul Islam" }}</strong></span>
                         </div>
+                        {% if timeframe or date %}
                         <div class="article-meta-item">
                             <i class="fa-regular fa-calendar"></i>
-                            <span>Date: <strong>{{ date | readableDate if date else "2026" }}</strong></span>
+                            <span>Timeframe: <strong>{{ timeframe or (date | readableDate) }}</strong></span>
+                        </div>
+                        {% endif %}
+                        <div class="article-meta-item">
+                            <i class="fa-solid fa-signal"></i>
+                            <span>Status: <strong>{{ status or "Learning Exercise" }}</strong></span>
                         </div>
                     </div>
 
-                    {% if technologies %}
+                    {% if technologies and technologies | length > 0 %}
                     <div class="article-tags" style="margin-top: 1rem;">
                         {% for tech in technologies %}
                         <span class="tag tag-tut"><i class="fa-solid fa-microchip"></i> {{ tech }}</span>
@@ -47,107 +54,184 @@ layout: layouts/base.njk
                     </div>
                     {% endif %}
 
-                    <div class="project-links-row" style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div class="project-links-row" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
                         {% if github_link %}
-                        <a href="{{ github_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm"><i class="fa-brands fa-github"></i> View GitHub Repository</a>
+                        <a href="{{ github_link | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm"><i class="fa-brands fa-github"></i> GitHub Repository</a>
+                        {% endif %}
+                        {% if related_lab_url %}
+                        <a href="{{ related_lab_url | safeUrl }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-flask"></i> Related Lab</a>
+                        {% endif %}
+                        {% if documentation %}
+                        <a href="{{ documentation | safeUrl }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-book-open"></i> Related Documentation</a>
                         {% endif %}
                         {% if live_demo %}
-                        <a href="{{ live_demo }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
+                        <a href="{{ live_demo | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>
                         {% endif %}
                         {% if pdf %}
-                        <a href="{{ pdf }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-pdf"></i> Download PDF Report</a>
+                        <a href="{{ pdf | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-solid fa-file-pdf"></i> PDF Report</a>
                         {% endif %}
+                        <a href="/projects/" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
                     </div>
                 </header>
 
-                <!-- Featured Image -->
-                {% if featured_image or image %}
-                <div class="project-hero-media card" style="margin-bottom: 2rem; overflow: hidden;">
-                    <img src="{{ featured_image or image }}" alt="{{ title }}" style="width: 100%; max-height: 480px; object-fit: cover; border-radius: var(--radius);"/>
-                </div>
-                {% endif %}
-
-                <!-- Key Sections (Problem Statement, Methodology, Objectives) -->
-                {% if problem_statement or methodology or objectives %}
-                <div class="project-spec-grid card" style="margin-bottom: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; padding: 1.5rem;">
-                    {% if problem_statement %}
-                    <div class="spec-block">
-                        <h3 style="color: var(--cyan); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-triangle-exclamation"></i> Problem Statement</h3>
-                        <p style="font-size: 0.95rem; color: var(--light);">{{ problem_statement }}</p>
-                    </div>
-                    {% endif %}
-                    {% if methodology %}
-                    <div class="spec-block">
-                        <h3 style="color: var(--violet2); font-size: 1.1rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-diagram-project"></i> Methodology</h3>
-                        <p style="font-size: 0.95rem; color: var(--light);">{{ methodology }}</p>
-                    </div>
-                    {% endif %}
-                </div>
-                {% endif %}
-
-                <!-- Article Body -->
+                <!-- 2. CASE STUDY BODY -->
                 <div class="article-body card">
-                    {{ content | safe }}
-                </div>
+                    {% set objText = objective or problem_statement or purpose %}
+                    {% if objText %}
+                    <h2><i class="fa-solid fa-bullseye" style="color:var(--cyan); margin-right:0.4rem;"></i> Objective</h2>
+                    <p>{{ objText }}</p>
+                    {% endif %}
 
-                <!-- Lessons Learned & Future Improvements -->
-                {% if lessons_learned or future_improvements %}
-                <div class="lessons-grid card" style="margin-top: 2rem; padding: 1.5rem;">
+                    {% if environment %}
+                    <h2><i class="fa-solid fa-server" style="color:var(--green); margin-right:0.4rem;"></i> Environment</h2>
+                    <p>{{ environment }}</p>
+                    {% endif %}
+
+                    {% if tools_used and tools_used | length > 0 %}
+                    <h2><i class="fa-solid fa-screwdriver-wrench" style="color:var(--violet2); margin-right:0.4rem;"></i> Tools &amp; Technologies</h2>
+                    <div class="tools-purpose-grid">
+                        {% for tool in tools_used %}
+                        <div class="tool-purpose-card">
+                            <div class="tool-purpose-name"><i class="fa-solid fa-terminal fa-xs"></i> {{ tool.name }}</div>
+                            {% if tool.purpose %}<p class="tool-purpose-desc">{{ tool.purpose }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif technologies and technologies | length > 0 %}
+                    <h2><i class="fa-solid fa-screwdriver-wrench" style="color:var(--violet2); margin-right:0.4rem;"></i> Tools &amp; Technologies</h2>
+                    <ul>
+                        {% for tech in technologies %}
+                        <li><strong>{{ tech }}</strong></li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if methodology_steps and methodology_steps | length > 0 %}
+                    <h2><i class="fa-solid fa-diagram-project" style="color:var(--cyan); margin-right:0.4rem;"></i> Methodology</h2>
+                    <ol class="methodology-steps">
+                        {% for step in methodology_steps %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                    {% elif methodology %}
+                    <h2><i class="fa-solid fa-diagram-project" style="color:var(--cyan); margin-right:0.4rem;"></i> Methodology</h2>
+                    <p>{{ methodology }}</p>
+                    {% endif %}
+
+                    {% if content and content | trim %}
+                    {{ content | safe }}
+                    {% endif %}
+
+                    {% if findings or observations or lessons_learned or future_improvements or scope_note %}
+                    <h2><i class="fa-solid fa-magnifying-glass-chart" style="color:var(--green); margin-right:0.4rem;"></i> Findings &amp; Learning</h2>
+                    {% if scope_note %}
+                    <div class="scope-banner">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div><strong>Scope &amp; Verification Boundary:</strong> {{ scope_note }}</div>
+                    </div>
+                    {% endif %}
+                    {% if findings or observations %}
+                    <p><strong>Observed Results:</strong> {{ findings or observations }}</p>
+                    {% endif %}
                     {% if lessons_learned %}
-                    <h3 style="color: var(--cyan); margin-bottom: 0.5rem;"><i class="fa-solid fa-lightbulb"></i> Lessons Learned</h3>
-                    <p style="margin-bottom: 1rem; color: var(--light);">{{ lessons_learned }}</p>
+                    <p><strong>Technical Lessons Learned:</strong> {{ lessons_learned }}</p>
                     {% endif %}
                     {% if future_improvements %}
-                    <h3 style="color: var(--green); margin-bottom: 0.5rem;"><i class="fa-solid fa-rocket"></i> Future Enhancements</h3>
-                    <p style="color: var(--light);">{{ future_improvements }}</p>
+                    <p><strong>Planned Improvements:</strong> {{ future_improvements }}</p>
+                    {% endif %}
+                    {% endif %}
+
+                    <!-- EVIDENCE & VISUAL ARTIFACTS -->
+                    <h2><i class="fa-solid fa-images" style="color:var(--cyan); margin-right:0.4rem;"></i> Evidence &amp; Artifacts</h2>
+                    {% if evidence_note %}
+                    <p>{{ evidence_note }}</p>
+                    {% endif %}
+
+                    {% if screenshots and screenshots | length > 0 %}
+                    <div class="evidence-gallery">
+                        {% for shot in screenshots %}
+                        {% set shotImg = shot.image or shot %}
+                        {% if shotImg %}
+                        <figure class="evidence-figure">
+                            <div class="evidence-label"><i class="fa-solid fa-camera fa-xs"></i> {{ shot.evidence_type or "Project Evidence" }}</div>
+                            <img src="{{ shotImg }}" alt="{{ shot.caption or (title ~ ' Evidence Screenshot') }}" loading="lazy" />
+                            {% if shot.caption %}
+                            <figcaption>{{ shot.caption }}</figcaption>
+                            {% endif %}
+                        </figure>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if featured_image or image %}
+                    <figure class="evidence-figure cover-art-figure">
+                        <div class="evidence-label evidence-label-art"><i class="fa-solid fa-palette fa-xs"></i> {{ cover_image_label or "Illustrative Cover Art — Conceptual Portfolio Visual (Not Live Evidence)" }}</div>
+                        <img src="{{ featured_image or image }}" alt="{{ title }} — Illustrative Cover Art" loading="lazy" />
+                        <figcaption>{{ cover_image_label or "Illustrative Cover Art — Used strictly as visual header artwork; actual technical workflows are documented in the Methodology and GitHub repository." }}</figcaption>
+                    </figure>
                     {% endif %}
                 </div>
-                {% endif %}
 
-                <!-- Author Box -->
+                <!-- 3. AUTHOR / RETURN BAR -->
                 <div class="author-box card" style="margin-top: 2rem;">
                     <div class="author-avatar"><i class="fa-solid fa-user-check"></i></div>
                     <div class="author-info">
-                        <h3>{{ author or "Aimad Ul Islam" }}</h3>
-                        <p class="author-bio">Cybersecurity practitioner & security engineer specializing in digital forensics, SOC triage, network security, and automated threat parsers.</p>
+                        <h2>{{ author or "Aimad ul Islam" }}</h2>
+                        <p class="author-bio">BSc Computer Science graduate focusing on network security, SOC workflows, digital forensics, and Python security scripting.</p>
                         <div class="author-links">
-                            <a href="{{ contact.github or settings.public_github_url or settings.github_url or 'https://github.com/im0d00' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+                            <a href="/projects/"><i class="fa-solid fa-arrow-left"></i> Return to Projects</a>
+                            <a href="{{ contact.github or settings.public_github_url or settings.github_url or 'https://github.com/AIMADULISLAM' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
                             <a href="{{ contact.linkedin or settings.linkedin_url or 'https://linkedin.com/in/aimad-ulislam' }}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Article Sidebar -->
+            <!-- Case Study Sidebar -->
             <aside class="sidebar">
-                <!-- Tech Stack Widget -->
                 <div class="sidebar-widget card">
-                    <h3 class="widget-title"><i class="fa-solid fa-screwdriver-wrench"></i> Stack & Tools</h3>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                        {% for tech in technologies or tools %}
+                    <h2 class="widget-title"><i class="fa-solid fa-circle-info"></i> Project Overview</h2>
+                    <div class="sidebar-cat-list">
+                        <div class="sidebar-cat-item">
+                            <span>Category:</span> <strong>{{ category or "Cybersecurity" }}</strong>
+                        </div>
+                        <div class="sidebar-cat-item">
+                            <span>Status:</span> <strong style="color: var(--green);">{{ status or "Learning Exercise" }}</strong>
+                        </div>
+                        <div class="sidebar-cat-item">
+                            <span>Level:</span> <strong>{{ difficulty or "Intermediate" }}</strong>
+                        </div>
+                        {% if timeframe %}
+                        <div class="sidebar-cat-item">
+                            <span>Timeframe:</span> <strong>{{ timeframe }}</strong>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if technologies and technologies | length > 0 %}
+                <div class="sidebar-widget card">
+                    <h2 class="widget-title"><i class="fa-solid fa-screwdriver-wrench"></i> Stack Summary</h2>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;">
+                        {% for tech in technologies %}
                         <span class="tag tag-cyber">{{ tech }}</span>
                         {% endfor %}
                     </div>
                 </div>
+                {% endif %}
 
-                <!-- Project Quick Meta -->
-                <div class="sidebar-widget card">
-                    <h3 class="widget-title"><i class="fa-solid fa-circle-info"></i> Details</h3>
-                    <div class="sidebar-cat-list">
-                        <div class="sidebar-cat-item">
-                            <span>Category:</span> <strong>{{ category }}</strong>
-                        </div>
-                        <div class="sidebar-cat-item">
-                            <span>Difficulty:</span> <strong>{{ difficulty }}</strong>
-                        </div>
-                        <div class="sidebar-cat-item">
-                            <span>Status:</span> <strong style="color: var(--green);">{{ status }}</strong>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Back to Projects -->
-                <div class="sidebar-widget card">
+                <div class="sidebar-widget card" style="display:flex; flex-direction:column; gap:0.65rem;">
+                    <h2 class="widget-title"><i class="fa-solid fa-link"></i> Project Links</h2>
+                    {% if github_link %}
+                    <a href="{{ github_link | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full"><i class="fa-brands fa-github"></i> GitHub Repository</a>
+                    {% endif %}
+                    {% if related_lab_url %}
+                    <a href="{{ related_lab_url | safeUrl }}" class="btn btn-outline btn-full"><i class="fa-solid fa-flask"></i> Related Lab Page</a>
+                    {% endif %}
+                    {% if documentation %}
+                    <a href="{{ documentation | safeUrl }}" class="btn btn-outline btn-full"><i class="fa-solid fa-book-open"></i> Documentation / Guide</a>
+                    {% endif %}
                     <a href="/projects/" class="btn btn-cyan btn-full"><i class="fa-solid fa-arrow-left"></i> All Projects</a>
                 </div>
             </aside>

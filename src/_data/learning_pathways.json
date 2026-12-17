@@ -1,0 +1,52 @@
+{
+  "section_eyebrow": "Continuous Skill Evolution",
+  "section_title": "Currently Learning Pathways",
+  "section_subtitle": "Active focus areas expanding my cybersecurity background into cloud architecture, containerization, and cloud-native defense.",
+  "items": [
+    {
+      "title": "Cloud Computing & Architecture (Huawei Cloud)",
+      "icon": "fa-solid fa-cloud",
+      "status": "In Progress",
+      "badge_tone": "cyan",
+      "focus_area": "Huawei Cloud Solution Architecture Track",
+      "description": "Designing resilient multi-tier cloud topologies with ECS/CCE compute, VPC network segmentation, OBS storage, RDS databases, and high-availability patterns aligned with Huawei Cloud Solution Architecture exam preparation.",
+      "topics": ["Huawei Cloud Services", "VPC Networking", "Elastic Compute", "High Availability", "Solution Design"]
+    },
+    {
+      "title": "Cloud Security",
+      "icon": "fa-solid fa-shield-halved",
+      "status": "Currently Studying",
+      "badge_tone": "green",
+      "focus_area": "Identity, Posture & Workload Defense",
+      "description": "Studying the cloud shared responsibility model, IAM least-privilege policies, security group rules, key management, and cloud audit log monitoring for secure deployments.",
+      "topics": ["IAM & RBAC", "Security Groups", "Data Encryption", "Cloud Telemetry", "Posture Hardening"]
+    },
+    {
+      "title": "Containers & Docker",
+      "icon": "fa-brands fa-docker",
+      "status": "In Progress",
+      "badge_tone": "cyan",
+      "focus_area": "Container Runtime & Image Hygiene",
+      "description": "Building isolated container environments, writing lean multi-stage Dockerfiles, inspecting image layers, enforcing non-root execution, and isolating lab services safely.",
+      "topics": ["Dockerfiles", "Namespaces & cgroups", "Non-Root Containers", "Image Scanning", "Compose Networks"]
+    },
+    {
+      "title": "Kubernetes & Container Orchestration",
+      "icon": "fa-solid fa-cubes",
+      "status": "Exploring",
+      "badge_tone": "violet",
+      "focus_area": "Cluster Workloads & Policy Control",
+      "description": "Learning core Kubernetes architecture including Pods, Deployments, Services, Ingress routing, cluster RBAC permissions, and network policy isolation.",
+      "topics": ["Pods & Deployments", "Cluster RBAC", "Network Policies", "Ingress & Services", "Secrets Management"]
+    },
+    {
+      "title": "Cloud-Native Infrastructure",
+      "icon": "fa-solid fa-server",
+      "status": "Next Learning Stage",
+      "badge_tone": "amber",
+      "focus_area": "Automated, Observable Deployments",
+      "description": "Connecting containers, CI/CD security checks, Infrastructure-as-Code concepts, and centralized observability to bridge cybersecurity operations with modern cloud infrastructure.",
+      "topics": ["Infrastructure as Code", "CI/CD Security", "Zero Trust Architecture", "Observability", "Service Resilience"]
+    }
+  ]
+}

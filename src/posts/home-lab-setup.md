@@ -10,6 +10,20 @@ categories: ["Cybersecurity", "Tutorials", "Personal Projects"]
 tags: ["home-lab", "virtualbox", "lab-setup", "beginners", "free-tools"]
 readingTime: 10
 emoji: "🏠"
+seo_title: "Building a Cybersecurity Home Lab on a Budget | Aimad ul Islam"
+seo_description: "Step-by-step guide to building a virtualized cybersecurity and forensics home lab using VirtualBox, Kali Linux, and free open-source tools."
+article_format: "Practical Lab Walkthrough"
+related_projects:
+  - soc-home-lab-splunk-snort
+  - enterprise-network-topology-simulation
+related_labs:
+  - active-directory-homelab
+  - penetration-testing-methodology-reporting
+related_skills:
+  - Active Directory and Enterprise Security
+related_articles:
+  - kali-linux-setup-guide
+  - metasploitable-complete-guide
 ---
 
 ## Introduction

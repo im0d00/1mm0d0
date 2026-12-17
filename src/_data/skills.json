@@ -1,48 +1,259 @@
 {
   "categories": [
     {
-      "category_name": "Networking",
+      "category_name": "Network Security and Reconnaissance",
       "icon": "fa-solid fa-network-wired",
+      "summary": "Network protocol analysis, active/passive reconnaissance, packet forensics, and controlled traffic resilience testing.",
+      "tools": ["Nmap", "Wireshark", "Cisco Packet Tracer", "Masscan", "Subfinder", "Amass", "theHarvester", "Maltego", "SpiderFoot", "WhatWeb", "curl", "HTTPie"],
       "skills": [
-        { "name": "TCP/IP & OSI Model", "percentage": 92, "color": "#00D4FF", "icon": "fa-solid fa-layer-group", "description": "Protocol stack analysis, packet structures, header inspection" },
-        { "name": "Routing & Switching", "percentage": 88, "color": "#00D4FF", "icon": "fa-solid fa-route", "description": "VLANs, OSPF, BGP, Static routing, Cisco Packet Tracer" },
-        { "name": "Subnetting & IP Addressing", "percentage": 95, "color": "#00D4FF", "icon": "fa-solid fa-calculator", "description": "CIDR notation, VLSM, IPv4 & IPv6 address allocation" },
-        { "name": "DNS, DHCP & VPNs", "percentage": 90, "color": "#00D4FF", "icon": "fa-solid fa-server", "description": "Infrastructure services, IPsec & OpenVPN configurations" }
+        {
+          "name": "TCP/IP, Port Scanning & Service Discovery",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-radar",
+          "tools": ["Nmap", "Cisco Packet Tracer", "Masscan"],
+          "description": "TCP/UDP port scanning, Nmap Scripting Engine (NSE) checks, CIDR subnetting, VLAN/ACL topologies, and asynchronous discovery concepts in isolated lab ranges."
+        },
+        {
+          "name": "Packet Inspection & Protocol Analysis",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-fish",
+          "tools": ["Wireshark", "TShark", "PyShark", "Scapy"],
+          "description": "PCAP triage, TCP stream reconstruction, HTTP/DNS anomaly review, and custom filter workflows documented in open-source lab repositories."
+        },
+        {
+          "name": "OSINT, Subdomain & Attack-Surface Mapping",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-globe",
+          "tools": ["Subfinder", "Amass", "theHarvester", "Maltego", "SpiderFoot", "WhatWeb", "curl", "HTTPie"],
+          "description": "DNS record inspection, certificate transparency enumeration, OSINT entity correlation, and HTTP technology fingerprinting studied across CEH and recon workflows."
+        },
+        {
+          "name": "DDoS Traffic Mechanics & Mitigation Testing (Lab)",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-shield-halved",
+          "tools": ["Wireshark", "Snort / Suricata", "pfSense"],
+          "description": "Evaluating SYN flood, UDP amplification, and HTTP request-flood patterns alongside rate-limiting and IDS signature detection strictly inside isolated virtual test networks."
+        }
       ]
     },
     {
-      "category_name": "Cybersecurity & Defenses",
-      "icon": "fa-solid fa-shield-halved",
+      "category_name": "Vulnerability Assessment",
+      "icon": "fa-solid fa-shield-virus",
+      "summary": "Identifying misconfigurations, weak services, TLS posture gaps, and prioritizing remediation across hosts.",
+      "tools": ["OpenVAS / Greenbone", "Nessus", "Nuclei", "Nikto", "Burp Suite", "OWASP ZAP", "testssl.sh"],
       "skills": [
-        { "name": "SOC & Log Analysis", "percentage": 85, "color": "#00FF88", "icon": "fa-solid fa-chart-line", "description": "SIEM, event correlation, syslog triage, incident logging" },
-        { "name": "Digital Forensics (DFIR)", "percentage": 88, "color": "#00FF88", "icon": "fa-solid fa-microscope", "description": "Disk image examination, memory forensics, chain of custody" },
-        { "name": "Packet Analysis (Wireshark)", "percentage": 90, "color": "#00FF88", "icon": "fa-solid fa-fish", "description": "Deep packet inspection, pcap carving, protocol anomaly detection" },
-        { "name": "Firewalls & IDS/IPS", "percentage": 82, "color": "#00FF88", "icon": "fa-solid fa-fire-flame-curved", "description": "Rule creation, Snort syntax, traffic filtering policies" }
+        {
+          "name": "Service Misconfiguration & Posture Auditing",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-magnifying-glass",
+          "tools": ["Nmap", "Snort / Suricata", "Splunk Enterprise"],
+          "description": "Identifying exposed ports, weak default service settings, and insecure permissions in VirtualBox test hosts paired with hardening fixes."
+        },
+        {
+          "name": "Vulnerability Scanning & Web Server Checks",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-shield-halved",
+          "tools": ["OpenVAS / Greenbone", "Nessus", "Nuclei", "Nikto", "testssl.sh"],
+          "description": "Understanding CVE template matching, credentialed vs. unauthenticated scan workflows, TLS/cipher checks, and false-positive verification."
+        },
+        {
+          "name": "Web Proxy & Automated DAST Fundamentals",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-bug",
+          "tools": ["Burp Suite", "OWASP ZAP"],
+          "description": "Baseline passive/active request inspection, HTTP security header validation, and structured vulnerability verification."
+        }
       ]
     },
     {
-      "category_name": "Offensive Security",
+      "category_name": "Web Application Security",
+      "icon": "fa-solid fa-globe",
+      "summary": "Analyzing HTTP workflows, OWASP Top 10 classes, content fuzzing, token validation, and secure remediation patterns.",
+      "tools": ["Burp Suite", "OWASP ZAP", "SQLmap", "Gobuster", "FFUF", "Dirb", "WPScan", "Nikto", "JWT Tool"],
+      "skills": [
+        {
+          "name": "HTTP Interception & OWASP Lab Testing",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-bug",
+          "tools": ["Burp Suite", "SQLmap", "Gobuster"],
+          "description": "Testing SQL injection, XSS, IDOR, and directory exposure in controlled DVWA, OWASP Juice Shop, and PortSwigger Web Security Academy labs."
+        },
+        {
+          "name": "Web Enumeration & CMS Auditing Tools",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-folder-tree",
+          "tools": ["OWASP ZAP", "Nikto", "Dirb", "WPScan", "Gobuster"],
+          "description": "Wordlist-driven path discovery, web stack identification, and evaluating common CMS and web server misconfiguration risks."
+        },
+        {
+          "name": "API Fuzzing, Authorization & Session Token Security",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-code",
+          "tools": ["FFUF", "JWT Tool", "Burp Suite"],
+          "description": "Parameter and endpoint fuzzing, REST/BOLA authorization checks, JWT signature and claim verification, and SSRF test methodologies."
+        }
+      ]
+    },
+    {
+      "category_name": "Penetration Testing and Security Testing",
       "icon": "fa-solid fa-user-ninja",
+      "summary": "Structured assessment methodology across reconnaissance, enumeration, controlled validation, and technical reporting.",
+      "tools": ["Metasploit Framework", "Nmap", "Burp Suite", "SQLmap", "Hashcat", "Hydra", "NetExec (nxc)"],
       "skills": [
-        { "name": "Ethical Hacking Methodologies", "percentage": 84, "color": "#A78BFA", "icon": "fa-solid fa-skull-crossbones", "description": "Reconnaissance, scanning, exploitation, post-exploitation" },
-        { "name": "Nmap & Vulnerability Scanning", "percentage": 92, "color": "#A78BFA", "icon": "fa-solid fa-radar", "description": "Port scanning, NSE scripts, service enumeration" },
-        { "name": "Web Application Security", "percentage": 80, "color": "#A78BFA", "icon": "fa-solid fa-bug", "description": "OWASP Top 10, SQLi, XSS, CSRF, Burp Suite proxying" }
+        {
+          "name": "Controlled Lab Exploitation & Validation",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-skull",
+          "tools": ["Metasploit Framework", "Nmap", "Burp Suite", "SQLmap"],
+          "description": "Executing repeatable reconnaissance and vulnerability verification in Metasploitable and TryHackMe lab ranges under ethical hacking coursework."
+        },
+        {
+          "name": "Password Auditing & Authentication Testing",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-key",
+          "tools": ["Hashcat", "John the Ripper", "Hydra"],
+          "description": "Dictionary and rule-based password policy auditing, login rate-limit evaluation, and secure authentication hardening controls."
+        },
+        {
+          "name": "Post-Exploitation Enumeration & Assessment Reporting",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-file-shield",
+          "tools": ["NetExec (nxc)", "LinPEAS", "WinPEAS"],
+          "description": "Structured scope management, host enumeration checks, evidence logging, risk severity classification, and remediation-focused reporting."
+        }
       ]
     },
     {
-      "category_name": "Operating Systems & Linux",
+      "category_name": "Linux and Windows Security",
       "icon": "fa-brands fa-linux",
+      "summary": "Operating system administration, baseline hardening, log telemetry, and privilege audit concepts.",
+      "tools": ["Kali Linux", "Linux CLI", "Bash Scripting", "Sysmon", "LinPEAS", "WinPEAS"],
       "skills": [
-        { "name": "Linux Systems Administration", "percentage": 90, "color": "#FFB700", "icon": "fa-brands fa-ubuntu", "description": "Bash scripting, file permissions, systemd, SSH, Kali Linux" },
-        { "name": "Windows Administration & AD", "percentage": 80, "color": "#FFB700", "icon": "fa-brands fa-windows", "description": "PowerShell, Event Viewer, Active Directory concepts" }
+        {
+          "name": "Linux Administration & Baseline Hardening",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-brands fa-ubuntu",
+          "tools": ["Kali Linux", "Ubuntu Server", "Linux CLI", "UFW", "OpenSSH"],
+          "description": "File permissions, systemd service hardening, SSH configuration audits, UFW firewall rules, and package integrity checks."
+        },
+        {
+          "name": "Windows Telemetry & SOC Event Monitoring",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-brands fa-windows",
+          "tools": ["Sysmon", "Splunk Enterprise", "PowerShell Logs"],
+          "description": "Forwarding Windows security and Sysmon event logs into Splunk SIEM and inspecting suspicious PowerShell activity."
+        },
+        {
+          "name": "System Enumeration & Privilege Audit Utilities",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-terminal",
+          "tools": ["LinPEAS", "WinPEAS", "Windows Event Viewer"],
+          "description": "Reviewing SUID binaries, cron/scheduled tasks, sudo permissions, and service configurations to eliminate local privilege escalation paths."
+        }
       ]
     },
     {
-      "category_name": "Programming & Scripting",
-      "icon": "fa-solid fa-code",
+      "category_name": "Active Directory and Enterprise Security",
+      "icon": "fa-solid fa-sitemap",
+      "summary": "Windows domain lab setup, SIEM forwarding, identity attack-path review, and enterprise network segmentation.",
+      "tools": ["Windows Server", "Active Directory", "Splunk Enterprise", "pfSense", "BloodHound Community Edition", "NetExec (nxc)", "Impacket", "ADRecon"],
       "skills": [
-        { "name": "Python for Automation & Security", "percentage": 85, "color": "#00D4FF", "icon": "fa-brands fa-python", "description": "Socket programming, log parsers, Scapy, automation scripts" },
-        { "name": "Bash & Shell Scripting", "percentage": 88, "color": "#00D4FF", "icon": "fa-solid fa-terminal", "description": "CLI automation, log processing, cron tasks" }
+        {
+          "name": "Active Directory & Segmented Lab Operations",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-server",
+          "tools": ["Windows Server", "Active Directory", "pfSense", "Splunk Enterprise"],
+          "description": "Deploying an isolated Domain Controller, Windows workstation, pfSense firewall, and Splunk collector for Blue Team monitoring."
+        },
+        {
+          "name": "AD Identity Graph & Attack-Path Analysis",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-diagram-next",
+          "tools": ["BloodHound Community Edition", "Active Directory", "Sysmon"],
+          "description": "Mapping domain permissions, group memberships, and privilege paths in isolated AD lab topologies to prioritize least-privilege hardening."
+        },
+        {
+          "name": "Windows Domain Protocol & Enumeration Utilities",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-brands fa-windows",
+          "tools": ["NetExec (nxc)", "Impacket", "ADRecon"],
+          "description": "Evaluating SMB/WinRM configuration posture, Kerberos delegation risks, and AD inventory extraction alongside SOC detection signals."
+        }
+      ]
+    },
+    {
+      "category_name": "Digital Forensics and Cryptography",
+      "icon": "fa-solid fa-microscope",
+      "summary": "RAM/disk evidence acquisition, forensic timelines, hashing integrity, and cryptographic failure concepts.",
+      "tools": ["Volatility 3", "Autopsy", "FTK Imager", "Hashcat", "CyberChef"],
+      "skills": [
+        {
+          "name": "Memory & Disk Forensics Investigation",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-memory",
+          "tools": ["Volatility 3", "Autopsy", "FTK Imager"],
+          "description": "RAM process and DLL inspection, disk image acquisition, registry persistence review, and timeline reconstruction under BlueCapeSecurity DFIR training."
+        },
+        {
+          "name": "Encoding, Hashing & Applied Cryptography Basics",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-lock",
+          "tools": ["Hashcat", "CyberChef"],
+          "description": "Multi-layer data decoding, cryptographic hash auditing (MD5/SHA/bcrypt/Argon2), salting flaws, and symmetric/asymmetric failure concepts."
+        }
+      ]
+    },
+    {
+      "category_name": "Security Development and Analysis",
+      "icon": "fa-solid fa-code",
+      "summary": "Automation scripting for packet and host checks plus static code review and repository secret scanning.",
+      "tools": ["Python", "Bash Scripting", "Semgrep", "CodeQL", "TruffleHog"],
+      "skills": [
+        {
+          "name": "Python Security & Packet Tooling",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-brands fa-python",
+          "tools": ["Python", "Scapy", "PyShark"],
+          "description": "Developing custom PCAP parsers, socket utilities, and structured JSON security summaries published on GitHub."
+        },
+        {
+          "name": "Bash Automation & Hardening Scripts",
+          "level": "Hands-on experience",
+          "color": "#00FF88",
+          "icon": "fa-solid fa-terminal",
+          "tools": ["Bash Scripting", "Linux CLI"],
+          "description": "Building modular Linux repair and baseline security audit scripts for Ubuntu and Debian-based environments."
+        },
+        {
+          "name": "Static Analysis (SAST) & Secret Scanning Concepts",
+          "level": "Working knowledge",
+          "color": "#00D4FF",
+          "icon": "fa-solid fa-file-code",
+          "tools": ["Semgrep", "CodeQL", "TruffleHog"],
+          "description": "Applying rule-based source-code inspection patterns, semantic query concepts, and Git commit secret-detection workflows."
+        }
       ]
     }
   ]

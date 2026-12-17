@@ -2,16 +2,13 @@
   "section_order": [
     "hero",
     "about",
-    "education",
-    "certifications",
+    "experience_training_certifications",
     "skills",
     "tools",
+    "learning_pathways",
     "projects",
     "labs",
     "reports",
-    "downloads",
-    "experience",
-    "dashboard",
     "timeline",
     "contact"
   ],
@@ -26,36 +23,36 @@
     "about": {
       "enabled": true,
       "title": "About Me",
-      "subtitle": "Cybersecurity Student & SOC Enthusiast",
+      "subtitle": "BSc Computer Science Graduate & Cybersecurity Learner",
       "bg_style": "subtle_dark",
       "animation": "slide_left"
     },
-    "education": {
+    "experience_training_certifications": {
       "enabled": true,
-      "title": "Education & Academic Credentials",
-      "subtitle": "Formal Qualifications & Academic Honors",
-      "bg_style": "glass_card",
-      "animation": "fade_in"
-    },
-    "certifications": {
-      "enabled": true,
-      "title": "Certifications & Professional Badges",
-      "subtitle": "Verified Industry Credentials",
+      "title": "Experience, Training & Certifications",
+      "subtitle": "Practical Experience, Formal Education, Pending Examinations & Technical Training",
       "bg_style": "hud_grid",
-      "animation": "zoom_in"
+      "animation": "fade_in"
     },
     "skills": {
       "enabled": true,
       "title": "Technical Skills Matrix",
-      "subtitle": "Core Competencies & Expertise Levels",
+      "subtitle": "Core Capabilities & Experience Tiers",
       "bg_style": "subtle_dark",
       "animation": "stagger_children"
     },
     "tools": {
       "enabled": true,
-      "title": "Tools & Security Arsenal",
-      "subtitle": "Platforms, Utilities & Environment",
+      "title": "Security Tools & Platforms",
+      "subtitle": "Classified by Verified Experience Tier",
       "bg_style": "glass_card",
+      "animation": "fade_in_up"
+    },
+    "learning_pathways": {
+      "enabled": true,
+      "title": "Currently Learning Pathways",
+      "subtitle": "Cloud Architecture, Cloud Security, Containers, Docker & Kubernetes",
+      "bg_style": "hud_grid",
       "animation": "fade_in_up"
     },
     "projects": {
@@ -68,49 +65,35 @@
     "labs": {
       "enabled": true,
       "title": "Virtual Cyber Labs & Ranges",
-      "subtitle": "Active Directory, SIEM & DFIR Environments",
+      "subtitle": "Controlled Lab Environments & Study Tracks",
       "bg_style": "subtle_dark",
       "animation": "slide_right"
     },
     "reports": {
       "enabled": true,
-      "title": "Research Papers & Advisories",
-      "subtitle": "Whitepapers & Vulnerability Analysis",
+      "title": "Research Reports & Technical Notes",
+      "subtitle": "Whitepapers & Technical Documentation",
       "bg_style": "glass_card",
       "animation": "fade_in_up"
     },
     "downloads": {
-      "enabled": true,
+      "enabled": false,
       "title": "Resource & Download Center",
-      "subtitle": "Forensic Cheat Sheets, Scripts & Guides",
+      "subtitle": "Resume, Scripts & Study Guides",
       "bg_style": "subtle_dark",
       "animation": "zoom_in"
     },
-    "experience": {
-      "enabled": true,
-      "title": "Professional Experience & Work History",
-      "subtitle": "Roles & Project Track Record",
-      "bg_style": "hud_grid",
-      "animation": "stagger_children"
-    },
-    "dashboard": {
-      "enabled": true,
-      "title": "Live SOC Threat Operations Dashboard",
-      "subtitle": "Real-time Metrics & Triage Statistics",
-      "bg_style": "glass_card",
-      "animation": "fade_in"
-    },
     "timeline": {
       "enabled": true,
-      "title": "Career & Learning Milestones",
-      "subtitle": "Chronological Growth Track",
+      "title": "Education & Learning Milestones",
+      "subtitle": "Chronological Learning Track",
       "bg_style": "subtle_dark",
       "animation": "slide_left"
     },
     "contact": {
       "enabled": true,
-      "title": "Contact & Security Advisory Engagement",
-      "subtitle": "Get in Touch for Opportunities & Inquiries",
+      "title": "Contact & Collaboration",
+      "subtitle": "Get in Touch for Entry-Level Roles & Inquiries",
       "bg_style": "hud_grid",
       "animation": "fade_in_up"
     }

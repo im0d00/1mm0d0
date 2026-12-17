@@ -39,7 +39,7 @@ layout: layouts/base.njk
 
                     <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                         {% if pdf_url or pdf %}
-                        <a href="{{ pdf_url or pdf }}" target="_blank" class="btn btn-cyan btn-sm"><i class="fa-solid fa-file-arrow-down"></i> Download Full Paper (PDF)</a>
+                        <a href="{{ (pdf_url or pdf) | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-cyan btn-sm"><i class="fa-solid fa-file-arrow-down"></i> Download Full Paper (PDF)</a>
                         {% endif %}
                     </div>
                 </header>

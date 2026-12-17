@@ -10,6 +10,18 @@ categories: ["Cybersecurity", "Programming", "Tutorials"]
 tags: ["keylogger", "pynput", "ethical-hacking", "defenses", "cybersecurity-education"]
 readingTime: 21
 emoji: "🎹"
+seo_title: "How Keyloggers Work & Defensive Detection | Aimad ul Islam"
+seo_description: "Educational breakdown of keyboard monitoring mechanics, system hooks, and practical defensive detection strategies for Windows and Linux."
+article_format: "Technical Tutorial"
+related_projects:
+  - soc-monitoring-lab
+related_labs:
+  - windows-security-active-directory
+related_skills:
+  - Security Development and Analysis
+related_articles:
+  - python-for-security
+  - python-backdoor-injection
 ---
 
 ## Introduction: Why Understanding Keyloggers Matters

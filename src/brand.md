@@ -1,55 +1,55 @@
 ---
 layout: layouts/base.njk
-title: "Brand Identity Reference & Verification Specification | Aimad Ul Islam"
-description: "Official brand identity, verified credentials, canonical domain rules, and attribution guidelines for Aimad Ul Islam."
+title: "Brand Identity Reference | Aimad ul Islam"
+seo_title: "Brand Identity Reference | Aimad ul Islam"
+seo_description: "Verified profile information, canonical domain identity, credentials, and attribution guidelines for Aimad ul Islam Khan (Aimad Security)."
 permalink: /brand/index.html
 canonical_url: "https://aimadulislam.dpdns.org/brand/"
 ---
 
-# Brand Identity Reference: Aimad Ul Islam
+# Brand Identity Reference: Aimad ul Islam
 
-> **Document Type:** Public Brand Identity & Verified Reference Specification  
+> **Document Type:** Public Identity & Verified Reference Specification  
 > **Canonical Domain:** `https://aimadulislam.dpdns.org/`  
-> **Last Verified:** October 2026  
-> **Status:** Active / Production
+> **Status:** Active
 
 ---
 
-## 1. Brand Overview
+## 1. Identity Overview
 
-* **Brand Name:** Aimad Security (Aimad ul Islam)
+* **Brand Name:** Aimad Security
 * **Full Legal Name:** Aimad ul Islam Khan
-* **Professional Name:** Aimad ul Islam
-* **Security Brand:** Aimad Security
+* **Preferred Public Name:** Aimad ul Islam
+* **Field:** Computer Science & Cybersecurity
 * **Website:** [https://aimadulislam.dpdns.org/](https://aimadulislam.dpdns.org/)
 * **Website Owner / Author:** Aimad ul Islam Khan
-* **GitHub Username:** `im0d00`
-* **GitHub Profile:** [https://github.com/im0d00](https://github.com/im0d00)
+* **GitHub Username:** `AIMADULISLAM`
+* **GitHub Profile:** [https://github.com/AIMADULISLAM](https://github.com/AIMADULISLAM)
 * **LinkedIn Profile:** [https://linkedin.com/in/aimad-ulislam](https://linkedin.com/in/aimad-ulislam)
 * **Primary Contact Email:** `info@aimadulislam.dpdns.org`
 * **Geographic Location:** Peshawar, Khyber Pakhtunkhwa, Pakistan
 
 ---
 
-## 2. Professional Biography
+## 2. Profile Summary
 
-### Short Biography (50 Words)
-Aimad Ul Islam is a Computer Science graduate from the University of Peshawar, Pakistan, specializing in Cybersecurity, Digital Forensics & Incident Response (DFIR), and Security Operations Center (SOC) engineering. He holds multiple Cisco certifications and builds open-source threat analysis and network defense tooling.
+### Short Summary
+Aimad ul Islam Khan (Aimad Security) is a BSc Computer Science graduate from the University of Peshawar, Pakistan, focused on Cybersecurity, Network Defense, Digital Forensics & Incident Response (DFIR), and Security Operations Center (SOC) workflows. He maintains open-source security labs and technical writeups at [aimadulislam.dpdns.org](https://aimadulislam.dpdns.org/).
 
-### Extended Professional Biography (150 Words)
-Aimad Ul Islam is a dedicated cybersecurity practitioner, SOC analyst enthusiast, and network security engineer with a Bachelor of Science in Computer Science from the University of Peshawar. His core competencies span Digital Forensics & Incident Response (DFIR), SIEM log ingestion and correlation (Splunk, Snort), network packet dissection (Wireshark, Scapy), enterprise network architecture (Cisco OSPF, ACLs, IPsec VPNs), and Linux system administration.
+### Extended Summary
+Aimad ul Islam holds a Bachelor of Science in Computer Science from the University of Peshawar. His hands-on work covers Security Operations Center (SOC) home lab monitoring (Splunk, Snort IDS), Digital Forensics & Incident Response (Volatility 3, Autopsy, FTK Imager), network packet dissection (Wireshark, Scapy, PyShark), virtualized network topologies (Cisco Packet Tracer, OSPF, ACLs, IPsec VPNs), and Linux system hardening.
 
-Aimad holds certifications from Cisco Networking Academy in Networking Essentials, Introduction to Cybersecurity, Linux Essentials, and Ethical Hacking, alongside practical DFIR training through BlueCapeSecurity and real-world simulation experience via the Mastercard Cybersecurity program on Forage. He authors technical research writeups, builds virtual cyber range homelabs, and develops security automation scripts to contribute to the global cybersecurity community.
+His verified learning milestones include Cisco Networking Academy coursework (Networking Essentials, Introduction to Cybersecurity, Linux Essentials, Ethical Hacker), the Cisco Learn-A-Thon 2026 Achievement Award, the Mastercard Cybersecurity Job Simulation on Forage, and practical DFIR training through BlueCapeSecurity.
 
 ---
 
-## 3. Core Professional Focus & Technical Domains
+## 3. Core Technical Focus Areas
 
-* **Security Operations Center (SOC) Operations:** Threat detection engineering, alert triage, incident containment, and SIEM monitoring (Splunk Enterprise).
-* **Digital Forensics & Incident Response (DFIR):** Volatile RAM memory extraction and analysis (Volatility 3), disk forensics (Autopsy, TSK), file carving, timeline reconstruction, and chain-of-custody compliance.
-* **Network Security & Engineering:** Packet-level protocol analysis (Wireshark), firewall segmentation (pfSense), IDS/IPS signature tuning (Snort), routing and switching (Cisco Packet Tracer).
-* **Vulnerability Assessment & Hardening:** Penetration testing methodologies (OWASP Top 10), port scanning and service enumeration (Nmap, NSE), Metasploit exploitation, and Linux kernel hardening.
-* **Security Automation & Scripting:** Python automation using Scapy, PyShark, and standard sockets; Bash administrative scripting; YARA pattern rule design.
+* **SOC & Security Monitoring:** Home lab telemetry ingestion, Snort alert rules, and Splunk log triage.
+* **Digital Forensics & Incident Response (DFIR):** Memory inspection with Volatility 3, disk triage in Autopsy, and timeline reconstruction.
+* **Network Security & Packet Analysis:** Packet-level dissection with Wireshark and custom Python Scapy/PyShark parsers.
+* **Vulnerability Assessment & Hardening:** Controlled reconnaissance with Nmap and Burp Suite paired with Linux host hardening.
+* **Security Scripting:** Open-source Python and Bash utilities published at `github.com/AIMADULISLAM`.
 
 ---
 
@@ -62,29 +62,28 @@ Aimad holds certifications from Cisco Networking Academy in Networking Essential
   * Ethical Hacker Certification
   * Networking Essentials Certification
   * Introduction to Cybersecurity Certification
-* **BlueCapeSecurity:** Digital Forensics & Incident Response (DFIR) Foundations & Techniques.
-* **Mastercard / Forage:** Cybersecurity Job Simulation (Incident Management & Security Awareness).
+* **BlueCapeSecurity:** Practical Digital Forensics & Incident Response (DFIR) Training.
+* **Mastercard / Forage:** Cybersecurity Job Simulation.
 
 ---
 
-## 5. Public Content & Platform Architecture
+## 5. Public Platform Architecture
 
-* **Homepage (`/`):** Primary identity overview, interactive terminal search, verified credentials, and highlighted artifacts.
-* **About Page (`/about/`):** Full academic background, technical philosophy, skill competencies, and career objectives.
-* **Projects Showcase (`/projects/`):** Open-source security projects, memory forensic orchestrators, PCAP parsers, and enterprise network topologies.
-* **Cyber Labs (`/labs/`):** Documented virtual range setups (Active Directory, Splunk, pfSense, Snort).
-* **Research Center (`/research/`):** Threat intelligence whitepapers, zero-trust implementation blueprints, and vulnerability reports.
-* **Technical Blog (`/blog/`):** Peer-level, deeply technical writeups covering DFIR, Nmap enumeration, Metasploit exploitation, Python scripting, and Linux essentials.
-* **Downloads Vault (`/downloads/`):** Verified security cheat sheets, forensic command references, and downloadable assets.
-* **Compliance & Resources (`/resources/`):** Responsible disclosure guidelines, security policy, privacy commitments, terms of service, and human sitemap.
-* **Contact (`/contact/`):** Verified email, PGP/security channels, and collaboration points.
+* **Homepage (`/`):** Identity summary, core domains, projects, labs, credentials, and recent technical articles.
+* **About Page (`/about/`):** Academic background, verified certifications, practical experience, and career goals.
+* **Projects Showcase (`/projects/`):** Open-source GitHub security repositories and lab engineering builds.
+* **Cyber Labs (`/labs/`):** Virtual cybersecurity practice environments and writeup references.
+* **Research Center (`/research/`):** Study focus areas and standalone research documentation as completed.
+* **Technical Blog (`/blog/`):** Step-by-step writeups covering DFIR, Nmap, Metasploit lab practice, Python scripting, and Linux essentials.
+* **Downloads Vault (`/downloads/`):** Resume and verified study documentation.
+* **Contact (`/contact/`):** Direct email, GitHub, LinkedIn, and inquiry form.
 
 ---
 
 ## 6. Official Profiles & Communication Channels
 
 * **Website:** `https://aimadulislam.dpdns.org/`
-* **GitHub:** `https://github.com/im0d00`
+* **GitHub:** `https://github.com/AIMADULISLAM`
 * **LinkedIn:** `https://linkedin.com/in/aimad-ulislam`
 * **X / Twitter:** `https://x.com/aimadulislam`
 * **YouTube:** `https://youtube.com/@aimadulislam`
@@ -94,25 +93,8 @@ Aimad holds certifications from Cisco Networking Academy in Networking Essential
 
 ---
 
-## 7. Visual Identity & Brand Voice
+## 7. Content Accuracy Guidelines
 
-* **Brand Tone:** Rigorous, technical, defensive, professional, and fact-checked.
-* **Color Palette:**
-  * Primary Neon Cyan: `#00D4FF`
-  * Secondary Electric Violet: `#7C3AED`
-  * Deep Terminal Slate: `#050810`
-  * Elevation Dark Panel: `#0A1628`
-  * Alert / Success Green: `#00FF88`
-* **Typography:**
-  * Primary Headings: `Space Grotesk`
-  * Body Copy: `Inter`
-  * Code & Terminal Emulation: `JetBrains Mono`
-* **Favicon & Identity Assets:** Stored in `/images/` and served via `/manifest.json` and `<link rel="icon">`.
-
----
-
-## 8. Content Accuracy & Integrity Guidelines
-
-1. **Zero Artificial Claims:** Every certification, credential, and project listed reflects real academic study, verifiable badges, and documented repositories.
-2. **Strict Legal Boundaries:** All tools and techniques published on this platform are for educational, defensive, and authorized testing purposes only.
-3. **No Secret Leaks:** No personal credentials, private API tokens, or unpublished keys are ever committed to public repositories.
+1. **Factual Credentials Only:** Every listed degree, certification, training program, and repository corresponds to real completed work.
+2. **Educational & Defensive Scope:** All tutorials and scripts published on this site are strictly for defensive security, education, and authorized lab environments.
+3. **No Secret Exposure:** Private credentials, OAuth tokens, and administration keys are never committed to public repositories.

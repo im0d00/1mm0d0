@@ -3,6 +3,7 @@ layout: layouts/base.njk
 ---
 <div class="container lab-layout-wrap">
     <article class="article-hero">
+        <!-- Breadcrumbs -->
         <div class="breadcrumb">
             <a href="/"><i class="fa-solid fa-house"></i> Home</a>
             <span>/</span>
@@ -12,59 +13,221 @@ layout: layouts/base.njk
         </div>
 
         <div class="article-layout">
+            <!-- Main Lab Documentation Column -->
             <div class="article-main">
+                <!-- 1. LAB OVERVIEW -->
                 <header class="article-header card">
                     <div class="article-cats">
-                        <span class="tag tag-cyber"><i class="fa-solid fa-server"></i> {{ platform or category or "Virtual Lab" }}</span>
-                        <span class="tag tag-tut"><i class="fa-solid fa-gauge-high"></i> {{ difficulty or "Intermediate" }}</span>
-                        <span class="tag tag-status"><i class="fa-solid fa-bolt"></i> {{ status or "Active" }}</span>
+                        <span class="tag tag-cyber"><i class="fa-solid fa-folder-open"></i> {{ category or "Cybersecurity Lab" }}</span>
+                        <span class="tag tag-tut"><i class="fa-solid fa-server"></i> {{ platform or "VirtualBox / Home Lab" }}</span>
+                        {% if difficulty %}
+                        <span class="tag tag-tut"><i class="fa-solid fa-gauge-high"></i> {{ difficulty }}</span>
+                        {% endif %}
+                        <span class="tag tag-status"><i class="fa-solid fa-bolt"></i> {{ status or "Practiced in a controlled lab" }}</span>
                     </div>
-                    
+
                     <h1 class="article-title">{{ title or name }}</h1>
-                    
-                    {% if description %}
-                    <p class="article-subtitle">{{ description }}</p>
+
+                    {% set summaryText = summary or description %}
+                    {% if summaryText %}
+                    <p class="article-subtitle">{{ summaryText }}</p>
                     {% endif %}
 
-                    {% if tools %}
+                    <div class="article-meta">
+                        <div class="article-meta-item">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span>Practitioner: <strong>{{ author or "Aimad ul Islam" }}</strong></span>
+                        </div>
+                        {% if timeframe or date %}
+                        <div class="article-meta-item">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Date: <strong>{{ timeframe or (date | readableDate) }}</strong></span>
+                        </div>
+                        {% endif %}
+                        <div class="article-meta-item">
+                            <i class="fa-solid fa-signal"></i>
+                            <span>Status: <strong>{{ status or "Practiced in a controlled lab" }}</strong></span>
+                        </div>
+                    </div>
+
+                    {% set resolvedTools = lab_tools or (tools | labTools) %}
+                    {% if resolvedTools and resolvedTools | length > 0 %}
                     <div class="article-tags" style="margin-top: 1rem;">
-                        {% for tool in tools %}
+                        {% for tool in resolvedTools %}
                         <span class="tag tag-tut"><i class="fa-solid fa-wrench"></i> {{ tool }}</span>
                         {% endfor %}
                     </div>
                     {% endif %}
 
-                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <div class="project-links-row" style="margin-top: 1.5rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        {% if related_project_url %}
+                        <a href="{{ related_project_url | safeUrl }}" class="btn btn-cyan btn-sm"><i class="fa-solid fa-diagram-project"></i> Related Project</a>
+                        {% endif %}
                         {% if writeup_url %}
-                        <a href="{{ writeup_url }}" class="btn btn-cyan btn-sm"><i class="fa-solid fa-book-open"></i> Read Technical Writeup</a>
+                        <a href="{{ writeup_url | safeUrl }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-book-open"></i> Related Write-up</a>
+                        {% endif %}
+                        {% if documentation_url %}
+                        <a href="{{ documentation_url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fa-brands fa-github"></i> GitHub Notes</a>
                         {% endif %}
                         {% if config_download %}
-                        <a href="{{ config_download }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-download"></i> Download Lab Config (.zip/.pcap)</a>
+                        <a href="{{ config_download | safeUrl }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-download"></i> Config / File</a>
                         {% endif %}
+                        <a href="/labs/" class="btn btn-ghost btn-sm"><i class="fa-solid fa-arrow-left"></i> All Labs</a>
                     </div>
                 </header>
 
+                <!-- 2. STRUCTURED LAB DOCUMENTATION BODY -->
                 <div class="article-body card">
+                    {% if scope_note %}
+                    <div class="scope-banner" style="margin-top: 0;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <div><strong>Authorized Scope:</strong> {{ scope_note }}</div>
+                    </div>
+                    {% endif %}
+
+                    {% set objText = learning_objective or objective %}
+                    {% if objText %}
+                    <h2><i class="fa-solid fa-bullseye" style="color:var(--cyan); margin-right:0.4rem;"></i> Learning Objectives</h2>
+                    <p>{{ objText }}</p>
+                    {% endif %}
+
+                    {% if environment %}
+                    <h2><i class="fa-solid fa-server" style="color:var(--green); margin-right:0.4rem;"></i> Lab Environment</h2>
+                    <p>{{ environment }}</p>
+                    {% endif %}
+
+                    {% if tools_detailed and tools_detailed | length > 0 %}
+                    <h2><i class="fa-solid fa-screwdriver-wrench" style="color:var(--violet2); margin-right:0.4rem;"></i> Tools Used</h2>
+                    <div class="tools-purpose-grid">
+                        {% for tool in tools_detailed %}
+                        <div class="tool-purpose-card">
+                            <div class="tool-purpose-name"><i class="fa-solid fa-terminal fa-xs"></i> {{ tool.name }}</div>
+                            {% if tool.purpose %}<p class="tool-purpose-desc">{{ tool.purpose }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% elif resolvedTools and resolvedTools | length > 0 %}
+                    <h2><i class="fa-solid fa-screwdriver-wrench" style="color:var(--violet2); margin-right:0.4rem;"></i> Tools Used</h2>
+                    <ul>
+                        {% for tool in resolvedTools %}
+                        <li><strong>{{ tool }}</strong></li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+
+                    {% if methodology_steps and methodology_steps | length > 0 %}
+                    <h2><i class="fa-solid fa-list-ol" style="color:var(--cyan); margin-right:0.4rem;"></i> Methodology</h2>
+                    <ol class="methodology-steps">
+                        {% for step in methodology_steps %}
+                        <li>{{ step }}</li>
+                        {% endfor %}
+                    </ol>
+                    {% endif %}
+
+                    {% if commands_used and commands_used | length > 0 %}
+                    <h3>Commands &amp; Configuration Checks</h3>
+                    <div class="lab-cmd-list">
+                        {% for cmd in commands_used %}
+                        <div class="lab-cmd-card">
+                            <pre><code class="language-bash">{{ cmd.command }}</code></pre>
+                            {% if cmd.explanation %}<p class="lab-cmd-note">{{ cmd.explanation }}</p>{% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if observations or troubleshooting %}
+                    <h3>Observations &amp; Troubleshooting</h3>
+                    {% if observations %}<p><strong>Observations:</strong> {{ observations }}</p>{% endif %}
+                    {% if troubleshooting %}<p><strong>Troubleshooting:</strong> {{ troubleshooting }}</p>{% endif %}
+                    {% endif %}
+
+                    {% if content and content | trim %}
                     {{ content | safe }}
+                    {% endif %}
+
+                    <!-- EVIDENCE & SCREENSHOTS -->
+                    <h2><i class="fa-solid fa-images" style="color:var(--cyan); margin-right:0.4rem;"></i> Evidence &amp; Screenshots</h2>
+                    {% if evidence_note %}
+                    <p>{{ evidence_note }}</p>
+                    {% endif %}
+
+                    {% if screenshots and screenshots | length > 0 %}
+                    <div class="evidence-gallery">
+                        {% for shot in screenshots %}
+                        {% set shotImg = shot.image or shot %}
+                        {% if shotImg %}
+                        {% set evType = shot.evidence_type or "Lab Evidence" %}
+                        <figure class="evidence-figure">
+                            <div class="evidence-label {% if 'Diagram' in evType or 'Illustrative' in evType %}evidence-label-art{% endif %}">
+                                <i class="fa-solid {% if 'Diagram' in evType or 'Illustrative' in evType %}fa-diagram-project{% else %}fa-camera{% endif %} fa-xs"></i> {{ evType }}
+                            </div>
+                            <img src="{{ shotImg }}" alt="{{ shot.caption or ((title or name) ~ ' Lab Evidence') }}" loading="lazy" />
+                            {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+                        </figure>
+                        {% endif %}
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="etc-note">No screenshot captures are attached to this module yet. Illustrative diagrams in the methodology above illustrate workflow topology rather than live capture output.</p>
+                    {% endif %}
+
+                    <!-- RESULTS & LESSONS LEARNED -->
+                    <h2><i class="fa-solid fa-circle-check" style="color:var(--green); margin-right:0.4rem;"></i> Results &amp; Lessons Learned</h2>
+                    {% if results %}<p><strong>Demonstrated Scope:</strong> {{ results }}</p>{% endif %}
+                    {% if what_i_learned %}<p><strong>Technical Takeaways:</strong> {{ what_i_learned }}</p>{% endif %}
+                    {% if next_steps %}<p><strong>Next to Explore:</strong> {{ next_steps }}</p>{% endif %}
+
+                    {% set topicsList = topics_covered or skills_learned %}
+                    {% if topicsList and topicsList | length > 0 %}
+                    <h3>Core Concepts Practiced</h3>
+                    <ul>
+                        {% for topic in topicsList %}
+                        <li>{{ topic }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
                 </div>
             </div>
 
+            <!-- Lab Sidebar -->
             <aside class="sidebar">
                 <div class="sidebar-widget card">
-                    <h3 class="widget-title"><i class="fa-solid fa-microchip"></i> Lab Specs</h3>
+                    <h2 class="widget-title"><i class="fa-solid fa-microchip"></i> Lab Specs</h2>
                     <div class="sidebar-cat-list">
+                        {% if category %}
                         <div class="sidebar-cat-item">
-                            <span>Platform:</span> <strong>{{ platform or "Virtual Box / HTB" }}</strong>
+                            <span>Category:</span> <strong>{{ category }}</strong>
+                        </div>
+                        {% endif %}
+                        <div class="sidebar-cat-item">
+                            <span>Platform:</span> <strong>{{ platform or "VirtualBox / Home Lab" }}</strong>
                         </div>
                         <div class="sidebar-cat-item">
-                            <span>Difficulty:</span> <strong>{{ difficulty or "Intermediate" }}</strong>
+                            <span>Status:</span> <strong style="color: var(--cyan);">{{ status or "Practiced in a controlled lab" }}</strong>
                         </div>
+                        {% if difficulty %}
                         <div class="sidebar-cat-item">
-                            <span>Status:</span> <strong style="color: var(--cyan);">{{ status or "Completed" }}</strong>
+                            <span>Difficulty:</span> <strong>{{ difficulty }}</strong>
                         </div>
+                        {% endif %}
+                        {% if timeframe or date %}
+                        <div class="sidebar-cat-item">
+                            <span>Date:</span> <strong>{{ timeframe or (date | readableDate) }}</strong>
+                        </div>
+                        {% endif %}
                     </div>
                 </div>
-                <div class="sidebar-widget card">
+
+                <div class="sidebar-widget card" style="display:flex; flex-direction:column; gap:0.65rem;">
+                    <h2 class="widget-title"><i class="fa-solid fa-link"></i> Related Links</h2>
+                    {% if related_project_url %}
+                    <a href="{{ related_project_url | safeUrl }}" class="btn btn-outline btn-full"><i class="fa-solid fa-diagram-project"></i> Related Project</a>
+                    {% endif %}
+                    {% if documentation_url %}
+                    <a href="{{ documentation_url | safeUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-full"><i class="fa-brands fa-github"></i> GitHub Repository</a>
+                    {% endif %}
+                    <a href="/#skills" class="btn btn-outline btn-full"><i class="fa-solid fa-layer-group"></i> View Technical Skills</a>
                     <a href="/labs/" class="btn btn-cyan btn-full"><i class="fa-solid fa-arrow-left"></i> All Cyber Labs</a>
                 </div>
             </aside>

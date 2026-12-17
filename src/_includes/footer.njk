@@ -39,29 +39,31 @@
 
             <!-- Quick Navigation Column -->
             <div class="footer-col">
-                <h4 class="footer-heading"><i class="fa-solid fa-compass"></i> Navigation</h4>
+                <h2 class="footer-heading"><i class="fa-solid fa-compass"></i> Navigation</h2>
                 <ul class="footer-links-list">
                     {% for item in footer.quick_links %}
                     <li><a href="{{ item.url }}"><i class="fa-solid fa-chevron-right fa-xs"></i> {{ item.label }}</a></li>
                     {% else %}
                     <li><a href="/"><i class="fa-solid fa-chevron-right fa-xs"></i> Home</a></li>
-                    <li><a href="/projects/"><i class="fa-solid fa-chevron-right fa-xs"></i> Projects Center</a></li>
-                    <li><a href="/labs/"><i class="fa-solid fa-chevron-right fa-xs"></i> Virtual Cyber Labs</a></li>
-                    <li><a href="/research/"><i class="fa-solid fa-chevron-right fa-xs"></i> Research & Reports</a></li>
-                    <li><a href="/downloads/"><i class="fa-solid fa-chevron-right fa-xs"></i> Download Hub</a></li>
-                    <li><a href="/blog/"><i class="fa-solid fa-chevron-right fa-xs"></i> Technical Blog</a></li>
-                    <li><a href="/resources/"><i class="fa-solid fa-chevron-right fa-xs"></i> Resources Center</a></li>
+                    <li><a href="/about/"><i class="fa-solid fa-chevron-right fa-xs"></i> About</a></li>
+                    <li><a href="/projects/"><i class="fa-solid fa-chevron-right fa-xs"></i> Projects</a></li>
+                    <li><a href="/labs/"><i class="fa-solid fa-chevron-right fa-xs"></i> Labs</a></li>
+                    <li><a href="/blog/"><i class="fa-solid fa-chevron-right fa-xs"></i> Blog</a></li>
+                    <li><a href="/research/"><i class="fa-solid fa-chevron-right fa-xs"></i> Research</a></li>
+                    <li><a href="/contact/"><i class="fa-solid fa-chevron-right fa-xs"></i> Contact</a></li>
                     {% endfor %}
                 </ul>
             </div>
 
             <!-- Resources & Legal Column -->
             <div class="footer-col">
-                <h4 class="footer-heading"><i class="fa-solid fa-shield-halved"></i> Resources & Legal</h4>
+                <h2 class="footer-heading"><i class="fa-solid fa-shield-halved"></i> Resources &amp; Legal</h2>
                 <ul class="footer-links-list">
                     {% for item in footer.legal_links %}
                     <li><a href="{{ item.url }}"><i class="fa-solid fa-chevron-right fa-xs"></i> {{ item.label }}</a></li>
                     {% else %}
+                    <li><a href="/downloads/"><i class="fa-solid fa-chevron-right fa-xs"></i> Downloads &amp; Resume</a></li>
+                    <li><a href="/resources/"><i class="fa-solid fa-chevron-right fa-xs"></i> Resources Hub</a></li>
                     <li><a href="/resources/privacy-policy/"><i class="fa-solid fa-chevron-right fa-xs"></i> Privacy Policy</a></li>
                     <li><a href="/resources/terms/"><i class="fa-solid fa-chevron-right fa-xs"></i> Terms of Use</a></li>
                     <li><a href="/resources/security-policy/"><i class="fa-solid fa-chevron-right fa-xs"></i> Security Policy</a></li>
@@ -75,7 +77,7 @@
 
             <!-- Contact & Social Column -->
             <div class="footer-col">
-                <h4 class="footer-heading"><i class="fa-solid fa-headset"></i> Connect</h4>
+                <h2 class="footer-heading"><i class="fa-solid fa-headset"></i> Connect</h2>
                 <div class="footer-contact-details">
                     <div class="f-con-row"><i class="fa-solid fa-envelope"></i> <a href="mailto:{{ footer.contact_info.email or contact.email or 'info@aimadulislam.dpdns.org' }}">{{ footer.contact_info.email or contact.email or 'info@aimadulislam.dpdns.org' }}</a></div>
                     <div class="f-con-row"><i class="fa-solid fa-location-dot"></i> <span>{{ footer.contact_info.location or contact.location or 'Peshawar, Pakistan' }}</span></div>
@@ -84,7 +86,7 @@
                     {% for soc in footer.social_links or settings.social_media_links %}
                     <a href="{{ (settings.public_github_url or settings.github_url or soc.url) if (soc.platform | lower == 'github') else soc.url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ soc.platform }}"><i class="{{ soc.icon }}"></i></a>
                     {% else %}
-                    <a href="{{ contact.github or settings.public_github_url or settings.github_url or 'https://github.com/im0d00' }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                    <a href="{{ contact.github or settings.public_github_url or settings.github_url or 'https://github.com/AIMADULISLAM' }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
                     <a href="{{ contact.linkedin or settings.linkedin_url or 'https://linkedin.com/in/aimad-ulislam' }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
                     <a href="{{ contact.x or settings.x_url or 'https://x.com/aimadulislam' }}" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
                     <a href="{{ contact.youtube or settings.youtube_url or 'https://youtube.com/@aimadulislam' }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
@@ -106,16 +108,6 @@
                     {% if footer.show_last_updated != false %}<span class="footer-tag-date"><i class="fa-regular fa-clock"></i> Updated: {{ footer.last_updated_date or "August 2026" }}</span>{% endif %}
                 </div>
                 {% endif %}
-            </div>
-
-            <!-- WEBSITE CREDIT LINE FOR LIZZDO STUDIO -->
-            <div class="footer-credit-row">
-                <span class="credit-label">{{ footer.footer_branding_style or "Designed & Developed by" }}</span>
-                <a href="{{ footer.credit_url or "https://lizzdo.com" }}" target="_blank" rel="noopener noreferrer" class="lizzdo-credit-link" title="{{ footer.company_name or "Lizzdo Studio" }} — Official Site">
-                    <span class="credit-glow-dot"></span>
-                    <span class="credit-text-name">{{ footer.credit_text or "Lizzdo Studio" }}</span>
-                    <i class="fa-solid fa-arrow-up-right-from-square credit-ext-icon"></i>
-                </a>
             </div>
         </div>
     </div>

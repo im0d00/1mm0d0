@@ -1,38 +1,69 @@
 ---
 layout: layouts/base.njk
-title: "Cybersecurity Virtual Labs & Hands-on Range | Aimad ul Islam"
-seo_title: "Cybersecurity Virtual Labs & Hands-on Range | Aimad ul Islam"
-seo_description: "Hands-on virtual lab environments, Packet Tracer topologies, Active Directory setups, and Blue Team exercises documented by Aimad ul Islam Khan."
+title: "Cybersecurity Labs & Hands-On Practice | Aimad ul Islam"
+seo_title: "Cybersecurity Labs & Hands-On Practice | Aimad ul Islam"
+seo_description: "Controlled cybersecurity labs covering network reconnaissance, vulnerability assessment, web application security, Linux/Windows/Active Directory, and digital forensics by Aimad ul Islam Khan."
 canonical_url: "https://aimadulislam.dpdns.org/labs/"
 ---
+
+{% set pubLabsCount = 0 %}
+{% set labCats = [] %}
+{% set labPlatforms = [] %}
+{% set labStatuses = [] %}
+
+{% for lab in collections.labs %}
+  {% if not lab.data.draft and lab.data.published != false and lab.data.status != 'Draft' %}
+    {% set pubLabsCount = pubLabsCount + 1 %}
+    {% if lab.data.category and lab.data.category not in labCats %}
+      {% set labCats = (labCats.push(lab.data.category), labCats) %}
+    {% endif %}
+    {% if lab.data.platform and lab.data.platform not in labPlatforms %}
+      {% set labPlatforms = (labPlatforms.push(lab.data.platform), labPlatforms) %}
+    {% endif %}
+    {% if lab.data.status and lab.data.status not in labStatuses %}
+      {% set labStatuses = (labStatuses.push(lab.data.status), labStatuses) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
+
+{% for lab in labs.items %}
+  {% if not lab.draft and lab.published != false and lab.status != 'Draft' %}
+    {% set pubLabsCount = pubLabsCount + 1 %}
+    {% if lab.category and lab.category not in labCats %}
+      {% set labCats = (labCats.push(lab.category), labCats) %}
+    {% endif %}
+    {% if lab.platform and lab.platform not in labPlatforms %}
+      {% set labPlatforms = (labPlatforms.push(lab.platform), labPlatforms) %}
+    {% endif %}
+    {% if lab.status and lab.status not in labStatuses %}
+      {% set labStatuses = (labStatuses.push(lab.status), labStatuses) %}
+    {% endif %}
+  {% endif %}
+{% endfor %}
 
 <!-- HERO SECTION -->
 <section id="blog-hero" aria-labelledby="labs-hero-title">
   <canvas id="blog-hero-canvas" aria-hidden="true"></canvas>
   <div class="blog-hero-inner container">
-    <div class="blog-hero-eye"><i class="fa-solid fa-flask-vial"></i> Interactive Cyber Training Range</div>
+    <div class="blog-hero-eye"><i class="fa-solid fa-flask-vial"></i> Controlled Virtual Environments &amp; Authorized Practice</div>
     <h1 class="blog-hero-title" id="labs-hero-title">
-      Virtual <span class="accent">Cybersecurity Labs</span>
+      Cybersecurity <span class="accent">Labs</span>
     </h1>
-    <p class="blog-hero-sub">Hands-on threat simulation, PCAP analysis, Blue Team incident response, Packet Tracer network design, and offensive security exercises.</p>
+    <p class="blog-hero-sub">Structured documentation of controlled virtual labs, reconnaissance exercises, vulnerability assessments, web security testing, Linux/Windows/AD administration, and DFIR practice.</p>
 
     <!-- Lab Stats -->
     <div class="sidebar-stats-grid">
       <div class="s-stat-box card">
-        <div class="s-stat-val">{{ labs.items.length + collections.labs.length }}</div>
-        <div class="s-stat-lbl">Active Labs</div>
+        <div class="s-stat-val">{{ pubLabsCount }}</div>
+        <div class="s-stat-lbl">Documented Labs</div>
       </div>
       <div class="s-stat-box card">
-        <div class="s-stat-val text-cyan">100%</div>
-        <div class="s-stat-lbl">Documented</div>
+        <div class="s-stat-val text-cyan">{{ labCats | length }}</div>
+        <div class="s-stat-lbl">Active Lab Categories</div>
       </div>
       <div class="s-stat-box card">
-        <div class="s-stat-val">5</div>
-        <div class="s-stat-lbl">Platforms</div>
-      </div>
-      <div class="s-stat-box card">
-        <div class="s-stat-val text-green">Ready</div>
-        <div class="s-stat-lbl">Download Configs</div>
+        <div class="s-stat-val text-cyan">Isolated VMs</div>
+        <div class="s-stat-lbl">Authorized Practice Scope</div>
       </div>
     </div>
 
@@ -40,146 +71,189 @@ canonical_url: "https://aimadulislam.dpdns.org/labs/"
     <div class="search-filter-container card">
       <div class="search-wrap" role="search">
         <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-        <input type="search" id="lab-search" placeholder="Search labs by platform (HTB, THM, VirtualBox), tools (Wireshark, Splunk), or topic..." autocomplete="off" aria-label="Search labs"/>
+        <input type="search" id="lab-search" placeholder="Search labs by title, tool (Nmap, Wireshark, Burp, Volatility, BloodHound), or topic..." autocomplete="off" aria-label="Search cybersecurity labs"/>
       </div>
 
       <div class="filter-controls-row">
         <div class="filter-group">
+          <label for="lab-status-select"><i class="fa-solid fa-circle-check"></i> Status:</label>
+          <select id="lab-status-select" class="cyber-select" aria-label="Filter labs by completion status">
+            <option value="all">All Statuses</option>
+            {% for st in labStatuses %}
+            <option value="{{ st | lower }}">{{ st }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="filter-group">
           <label for="platform-select"><i class="fa-solid fa-server"></i> Platform:</label>
-          <select id="platform-select" class="cyber-select">
+          <select id="platform-select" class="cyber-select" aria-label="Filter labs by platform">
             <option value="all">All Platforms</option>
-            <option value="blue team labs">Blue Team Labs</option>
-            <option value="tryhackme">TryHackMe</option>
-            <option value="hack the box">Hack The Box</option>
-            <option value="portswigger">PortSwigger</option>
-            <option value="virtualbox">VirtualBox / Home Lab</option>
-            <option value="cisco">Cisco Packet Tracer</option>
+            {% for plat in labPlatforms %}
+            <option value="{{ plat | lower }}">{{ plat }}</option>
+            {% endfor %}
           </select>
         </div>
 
         <div class="filter-group">
           <label for="lab-diff-select"><i class="fa-solid fa-gauge-high"></i> Difficulty:</label>
-          <select id="lab-diff-select" class="cyber-select">
+          <select id="lab-diff-select" class="cyber-select" aria-label="Filter labs by difficulty">
             <option value="all">All Difficulties</option>
             <option value="beginner">Beginner</option>
             <option value="intermediate">Intermediate</option>
             <option value="advanced">Advanced</option>
           </select>
         </div>
+
+        <div class="filter-group filter-clear-wrap">
+          <button type="button" class="btn btn-outline btn-sm" id="lab-clear-btn" style="display:none; width:100%; justify-content:center;">
+            <i class="fa-solid fa-xmark"></i> Clear Filters
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- Category Pills -->
+    <!-- Non-Empty Category Pills -->
     <div id="categories-bar" class="categories-bar-wrapper">
-      <div class="categories-scroll" role="list">
-        <button class="cat-btn active" data-cat="all" role="listitem"><i class="fa-solid fa-border-all fa-xs"></i> All Exercises</button>
-        <button class="cat-btn" data-cat="blue team" role="listitem"><i class="fa-solid fa-shield-halved fa-xs"></i> Blue Team & DFIR</button>
-        <button class="cat-btn" data-cat="tryhackme" role="listitem"><i class="fa-solid fa-crosshairs fa-xs"></i> TryHackMe</button>
-        <button class="cat-btn" data-cat="hack the box" role="listitem"><i class="fa-solid fa-box fa-xs"></i> Hack The Box</button>
-        <button class="cat-btn" data-cat="portswigger" role="listitem"><i class="fa-solid fa-bug fa-xs"></i> PortSwigger Web</button>
-        <button class="cat-btn" data-cat="virtualbox" role="listitem"><i class="fa-solid fa-desktop fa-xs"></i> VirtualBox / VMware</button>
+      <div class="categories-scroll" role="list" aria-label="Filter labs by category">
+        <button type="button" class="cat-btn active" data-cat="all" role="listitem">
+          <i class="fa-solid fa-border-all fa-xs"></i> All Labs ({{ pubLabsCount }})
+        </button>
+        {% for cat in labCats %}
+        <button type="button" class="cat-btn" data-cat="{{ cat | lower }}" role="listitem">
+          <i class="fa-solid fa-flask fa-xs"></i> {{ cat }}
+        </button>
+        {% endfor %}
       </div>
     </div>
   </div>
 </section>
 
 <!-- MAIN CONTENT -->
-<main class="container">
+<div class="container">
   <section id="labs-section" class="articles-main-section">
     <div class="section-flex-header">
-      <h2 class="articles-section-title"><i class="fa-solid fa-network-wired"></i> Cybersecurity Lab Index</h2>
-      <span class="posts-count-badge" id="labs-count">Showing All Labs</span>
+      <h2 class="articles-section-title"><i class="fa-solid fa-network-wired"></i> Cybersecurity Lab Directory</h2>
+      <span class="posts-count-badge" id="labs-count">Displaying {{ pubLabsCount }} Labs</span>
     </div>
 
     <div id="labs-grid" class="articles-grid">
-      
-      <!-- Data items from JSON -->
-      {% for lab in labs.items %}
+
+      <!-- Structured Lab Detail Pages (Markdown Collection) -->
+      {% for lab in collections.labs %}
+      {% if not lab.data.draft and lab.data.published != false and lab.data.status != 'Draft' %}
+      {% set mLabTools = lab.data.lab_tools or (lab.data.tools | labTools) %}
+      {% set toolSearchStr %}{% for t in mLabTools %}{{ t | lower }} {% endfor %}{% if lab.data.tools_detailed %}{% for td in lab.data.tools_detailed %}{{ td.name | lower }} {% endfor %}{% endif %}{% endset %}
       <article class="card article-card lab-card"
-               data-platform="{{ (lab.platform or 'Virtual Lab') | lower }}"
-               data-name="{{ lab.name | lower }}"
-               data-description="{{ lab.description | lower }}"
-               data-tools="{% if lab.tools %}{% for t in lab.tools %}{{ t | lower }} {% endfor %}{% endif %}"
-               data-tags="{% if lab.tags %}{% for t in lab.tags %}{{ t | lower }} {% endfor %}{% endif %}">
+               data-platform="{{ (lab.data.platform or 'VirtualBox / Home Lab') | lower }}"
+               data-category="{{ (lab.data.category or 'Network Reconnaissance') | lower }}"
+               data-status="{{ (lab.data.status or 'Practiced in a controlled lab') | lower }}"
+               data-difficulty="{{ (lab.data.difficulty or 'Intermediate') | lower }}"
+               data-name="{{ (lab.data.title or lab.data.name) | lower }}"
+               data-description="{{ (lab.data.learning_objective or '') | lower }} {{ (lab.data.summary or lab.data.description or '') | lower }} {{ (lab.data.environment or '') | lower }}"
+               data-tools="{{ toolSearchStr | trim }}"
+               data-tags="{% if lab.data.skills_learned %}{% for s in lab.data.skills_learned %}{{ s | lower }} {% endfor %}{% endif %} {{ (lab.data.category or '') | lower }}">
         <div class="card-glow"></div>
-        <div class="article-card-img-wrap" style="height: 170px;">
+        <a href="{{ lab.url }}" class="article-card-img-wrap" style="height: 165px; display: block;">
+          {% if lab.data.featured_image or lab.data.image %}
+          <img class="article-card-img" src="{{ lab.data.featured_image or lab.data.image }}" alt="{{ lab.data.title }}" loading="lazy" width="600" height="340"/>
+          {% else %}
           <div class="article-card-img-placeholder">
-            <i class="fa-solid fa-flask-vial text-cyan" style="font-size: 2.8rem;"></i>
+            <i class="fa-solid fa-flask-vial text-cyan" style="font-size: 2.5rem;"></i>
           </div>
-          <span class="card-diff-badge intermediate">{{ lab.platform or "Virtual Lab" }}</span>
-        </div>
+          {% endif %}
+          <span class="card-diff-badge {{ (lab.data.difficulty or 'Intermediate') | lower }}">{{ lab.data.difficulty or "Intermediate" }}</span>
+        </a>
 
         <div class="article-card-body">
           <div class="article-card-tags">
-            <span class="tag tag-cyber"><i class="fa-solid fa-microchip"></i> {{ lab.platform }}</span>
-            <span class="tag tag-tut text-green"><i class="fa-solid fa-circle-check"></i> Verified Lab</span>
+            <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ lab.data.category or "Cybersecurity Lab" }}</span>
+            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ lab.data.status or "Practiced in a controlled lab" }}</span>
           </div>
 
-          <h3 class="article-card-title">{{ lab.name }}</h3>
-          <p class="article-card-excerpt">{{ lab.description }}</p>
+          <h3 class="article-card-title"><a href="{{ lab.url }}" style="color:inherit; text-decoration:none;">{{ lab.data.title or lab.data.name }}</a></h3>
+          <p class="article-card-excerpt">{{ lab.data.summary or lab.data.description }}</p>
 
-          {% if lab.tools %}
-          <div class="article-tags-mini" style="margin-top: 0.8rem;">
-            {% for tool in lab.tools %}
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--muted); margin-top:0.5rem;">
+            <i class="fa-solid fa-server fa-xs"></i> {{ lab.data.platform or "VirtualBox / Home Lab" }}
+            {% if lab.data.timeframe %} &middot; <i class="fa-regular fa-calendar fa-xs"></i> {{ lab.data.timeframe }}{% endif %}
+          </div>
+
+          {% if mLabTools and mLabTools | length > 0 %}
+          <div class="article-tags-mini" style="margin-top: 0.75rem;">
+            {% for tool in mLabTools | head(6) %}
             <span class="mini-tag"><i class="fa-solid fa-wrench fa-xs"></i> {{ tool }}</span>
             {% endfor %}
           </div>
           {% endif %}
 
-          <div class="article-card-footer" style="margin-top: 1.2rem;">
-            {% if lab.writeup_url %}
-            <a href="{{ lab.writeup_url }}" class="btn btn-sm btn-cyan btn-full"><i class="fa-solid fa-book-open"></i> Read Writeup Guide</a>
-            {% else %}
-            <button class="btn btn-sm btn-outline btn-full" disabled><i class="fa-solid fa-lock"></i> Writeup Confidential</button>
+          <div class="article-card-footer" style="margin-top: 1.2rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a href="{{ lab.url }}" class="btn btn-sm btn-cyan" style="flex:1; justify-content:center;"><i class="fa-solid fa-book-open"></i> Open Lab</a>
+            {% if lab.data.related_project_url %}
+            <a href="{{ lab.data.related_project_url | safeUrl }}" class="btn btn-sm btn-outline" style="flex:1; justify-content:center;"><i class="fa-solid fa-diagram-project"></i> Project</a>
+            {% elif lab.data.writeup_url %}
+            <a href="{{ lab.data.writeup_url | safeUrl }}" class="btn btn-sm btn-outline" style="flex:1; justify-content:center;"><i class="fa-solid fa-file-lines"></i> Writeup</a>
             {% endif %}
           </div>
         </div>
       </article>
+      {% endif %}
       {% endfor %}
 
-      <!-- Markdown Collection Items from Decap CMS -->
-      {% for lab in collections.labs %}
+      <!-- Platform Practice Modules (Data Collection) -->
+      {% for lab in labs.items %}
+      {% if not lab.draft and lab.published != false and lab.status != 'Draft' %}
       <article class="card article-card lab-card"
-               data-platform="{{ (lab.data.platform or 'Virtual Lab') | lower }}"
-               data-name="{{ (lab.data.title or lab.data.name) | lower }}"
-               data-description="{{ (lab.data.summary or lab.data.description or '') | lower }}"
-               data-tools="{% if lab.data.tools %}{% for t in lab.data.tools %}{{ t | lower }} {% endfor %}{% endif %}"
-               data-tags="{% if lab.data.tags %}{% for t in lab.data.tags %}{{ t | lower }} {% endfor %}{% endif %}"
-               onclick="window.location='{{ lab.url }}'">
+               data-platform="{{ (lab.platform or 'Virtual Lab') | lower }}"
+               data-category="{{ (lab.category or 'Network Reconnaissance') | lower }}"
+               data-status="{{ (lab.status or 'Practiced in a controlled lab') | lower }}"
+               data-difficulty="{{ (lab.difficulty or 'Intermediate') | lower }}"
+               data-name="{{ lab.name | lower }}"
+               data-description="{{ (lab.objective or '') | lower }} {{ (lab.description or '') | lower }} {{ (lab.environment or '') | lower }}"
+               data-tools="{% if lab.tools %}{% for t in lab.tools %}{{ t | lower }} {% endfor %}{% endif %}"
+               data-tags="{% if lab.tags %}{% for t in lab.tags %}{{ t | lower }} {% endfor %}{% endif %} {{ (lab.category or '') | lower }}">
         <div class="card-glow"></div>
-        <div class="article-card-img-wrap" style="height: 170px;">
-          {% if lab.data.featured_image or lab.data.image %}
-          <img class="article-card-img" src="{{ lab.data.featured_image or lab.data.image }}" alt="{{ lab.data.title }}" loading="lazy"/>
-          {% else %}
+        <div class="article-card-img-wrap" style="height: 165px;">
           <div class="article-card-img-placeholder">
-            <i class="fa-solid fa-network-wired text-cyan" style="font-size: 2.8rem;"></i>
+            <i class="fa-solid fa-laptop-code text-cyan" style="font-size: 2.5rem;"></i>
           </div>
-          {% endif %}
-          <span class="card-diff-badge {{ (lab.data.difficulty or 'Intermediate') | lower }}">{{ lab.data.difficulty or "Intermediate" }}</span>
+          <span class="card-diff-badge {{ (lab.difficulty or 'Intermediate') | lower }}">{{ lab.difficulty or "Intermediate" }}</span>
         </div>
 
         <div class="article-card-body">
           <div class="article-card-tags">
-            <span class="tag tag-cyber"><i class="fa-solid fa-microchip"></i> {{ lab.data.platform or "Hands-on Lab" }}</span>
-            <span class="tag tag-tut text-green"><i class="fa-solid fa-circle-check"></i> Verified Lab</span>
+            <span class="tag tag-cyber"><i class="fa-solid fa-folder"></i> {{ lab.category or "Cybersecurity Lab" }}</span>
+            <span class="tag tag-tut text-cyan"><i class="fa-solid fa-circle-check"></i> {{ lab.status or "Practiced in a controlled lab" }}</span>
           </div>
 
-          <h3 class="article-card-title">{{ lab.data.title or lab.data.name }}</h3>
-          <p class="article-card-excerpt">{{ lab.data.summary or lab.data.description }}</p>
+          <h3 class="article-card-title">{{ lab.name }}</h3>
+          <p class="article-card-excerpt">{{ lab.objective or lab.description }}</p>
 
-          {% if lab.data.tools %}
-          <div class="article-tags-mini" style="margin-top: 0.8rem;">
-            {% for tool in lab.data.tools %}
+          <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:var(--muted); margin-top:0.5rem;">
+            <i class="fa-solid fa-server fa-xs"></i> {{ lab.platform }}
+          </div>
+
+          {% if lab.tools %}
+          <div class="article-tags-mini" style="margin-top: 0.75rem;">
+            {% for tool in lab.tools | head(6) %}
             <span class="mini-tag"><i class="fa-solid fa-wrench fa-xs"></i> {{ tool }}</span>
             {% endfor %}
           </div>
           {% endif %}
 
-          <div class="article-card-footer" style="margin-top: 1.2rem;">
-            <a href="{{ lab.url }}" class="btn btn-sm btn-cyan btn-full"><i class="fa-solid fa-book-open"></i> Full Lab Blueprint</a>
+          <div class="article-card-footer" style="margin-top: 1.2rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+            {% if lab.detail_url %}
+            <a href="{{ lab.detail_url | safeUrl }}" class="btn btn-sm btn-cyan" style="flex:1; justify-content:center;"><i class="fa-solid fa-flask"></i> Related Lab</a>
+            {% endif %}
+            {% if lab.writeup_url %}
+            <a href="{{ lab.writeup_url | safeUrl }}" class="btn btn-sm btn-outline" style="flex:1; justify-content:center;"><i class="fa-solid fa-book-open"></i> Writeup</a>
+            {% elif not lab.detail_url %}
+            <span class="tag tag-tut" style="width: 100%; justify-content: center; padding: 0.45rem;"><i class="fa-solid fa-terminal"></i> Platform Practice</span>
+            {% endif %}
           </div>
         </div>
       </article>
+      {% endif %}
       {% endfor %}
 
     </div>
@@ -187,21 +261,20 @@ canonical_url: "https://aimadulislam.dpdns.org/labs/"
     <!-- No Results Fallback -->
     <div class="no-results card" id="no-lab-results" style="display:none; text-align: center; padding: 3rem 1.5rem;">
       <i class="fa-solid fa-flask-vial text-cyan" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-      <h3>No Security Labs Found</h3>
-      <p>Try searching for specific platforms like VirtualBox, Cisco, HTB, or Wireshark tools.</p>
-      <button class="btn btn-cyan mt-3" onclick="resetLabSearch()"><i class="fa-solid fa-rotate"></i> Reset All Filters</button>
+      <h3>No Security Labs Match Your Filters</h3>
+      <p>Try clearing active filters or searching for tools such as Nmap, Wireshark, Burp Suite, Volatility, or BloodHound.</p>
+      <button type="button" class="btn btn-cyan mt-3" id="lab-reset-btn"><i class="fa-solid fa-rotate"></i> Clear Active Filters</button>
     </div>
 
     <!-- Pagination Controls -->
-    <div class="pagination-container" id="lab-pagination-controls">
-      <!-- Dynamically rendered -->
-    </div>
+    <div class="pagination-container" id="lab-pagination-controls"></div>
   </section>
-</main>
+</div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("lab-search");
+  const statusSelect = document.getElementById("lab-status-select");
   const platformSelect = document.getElementById("platform-select");
   const diffSelect = document.getElementById("lab-diff-select");
   const catBtns = document.querySelectorAll(".cat-btn");
@@ -210,35 +283,53 @@ document.addEventListener("DOMContentLoaded", () => {
   const countBadge = document.getElementById("labs-count");
   const noResults = document.getElementById("no-lab-results");
   const paginationControls = document.getElementById("lab-pagination-controls");
+  const resetBtn = document.getElementById("lab-reset-btn");
+  const clearBtn = document.getElementById("lab-clear-btn");
 
   let currentSearch = "";
   let currentCat = "all";
+  let currentStatus = "all";
   let currentPlatform = "all";
   let currentDiff = "all";
   let currentPage = 1;
-  const itemsPerPage = 6;
+  const itemsPerPage = 12;
+
+  function updateClearVisibility() {
+    if (!clearBtn) return;
+    const hasActive = currentSearch !== "" || currentCat !== "all" || currentStatus !== "all" || currentPlatform !== "all" || currentDiff !== "all";
+    clearBtn.style.display = hasActive ? "inline-flex" : "none";
+  }
 
   function filterLabs() {
+    updateClearVisibility();
     let filtered = cards.filter(card => {
       const name = card.getAttribute("data-name") || "";
       const desc = card.getAttribute("data-description") || "";
       const platform = card.getAttribute("data-platform") || "";
+      const category = card.getAttribute("data-category") || "";
+      const status = card.getAttribute("data-status") || "";
+      const difficulty = card.getAttribute("data-difficulty") || "";
       const tools = card.getAttribute("data-tools") || "";
       const tags = card.getAttribute("data-tags") || "";
 
-      const matchSearch = currentSearch === "" || 
-                          name.includes(currentSearch) || 
-                          desc.includes(currentSearch) || 
-                          platform.includes(currentSearch) || 
-                          tools.includes(currentSearch);
+      const matchSearch = currentSearch === "" ||
+                          name.includes(currentSearch) ||
+                          desc.includes(currentSearch) ||
+                          platform.includes(currentSearch) ||
+                          category.includes(currentSearch) ||
+                          status.includes(currentSearch) ||
+                          tools.includes(currentSearch) ||
+                          tags.includes(currentSearch);
 
-      const matchCat = currentCat === "all" || platform.includes(currentCat.toLowerCase()) || tags.includes(currentCat.toLowerCase());
-      const matchPlatform = currentPlatform === "all" || platform.includes(currentPlatform.toLowerCase());
+      const matchCat = currentCat === "all" || category === currentCat.toLowerCase();
+      const matchStatus = currentStatus === "all" || status === currentStatus.toLowerCase();
+      const matchPlatform = currentPlatform === "all" || platform === currentPlatform.toLowerCase();
+      const matchDiff = currentDiff === "all" || difficulty === currentDiff.toLowerCase();
 
-      return matchSearch && matchCat && matchPlatform;
+      return matchSearch && matchCat && matchStatus && matchPlatform && matchDiff;
     });
 
-    if (countBadge) countBadge.textContent = `${filtered.length} Labs Displayed`;
+    if (countBadge) countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Lab' : 'Labs'} Displayed`;
 
     cards.forEach(c => c.style.display = "none");
 
@@ -272,27 +363,42 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let html = `<div class="cyber-pagination">`;
-    html += `<button class="page-btn ${currentPage === 1 ? 'disabled' : ''}" onclick="changeLabPage(${currentPage - 1})"><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
+    html += `<button type="button" class="page-btn ${currentPage === 1 ? 'disabled' : ''}" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''}><i class="fa-solid fa-chevron-left"></i> Prev</button>`;
 
     for (let i = 1; i <= totalPages; i++) {
-      html += `<button class="page-num ${i === currentPage ? 'active' : ''}" onclick="changeLabPage(${i})">${i}</button>`;
+      html += `<button type="button" class="page-num ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</button>`;
     }
 
-    html += `<button class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" onclick="changeLabPage(${currentPage + 1})">Next <i class="fa-solid fa-chevron-right"></i></button>`;
+    html += `<button type="button" class="page-btn ${currentPage === totalPages ? 'disabled' : ''}" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''}>Next <i class="fa-solid fa-chevron-right"></i></button>`;
     html += `</div>`;
 
     paginationControls.innerHTML = html;
   }
 
-  window.changeLabPage = (page) => {
-    currentPage = page;
-    filterLabs();
-    document.getElementById("labs-section").scrollIntoView({ behavior: 'smooth' });
-  };
+  if (paginationControls) {
+    paginationControls.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const p = parseInt(btn.getAttribute("data-page"), 10);
+      if (p >= 1) {
+        currentPage = p;
+        filterLabs();
+        document.getElementById("labs-section")?.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  }
 
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       currentSearch = e.target.value.toLowerCase().trim();
+      currentPage = 1;
+      filterLabs();
+    });
+  }
+
+  if (statusSelect) {
+    statusSelect.addEventListener("change", (e) => {
+      currentStatus = e.target.value;
       currentPage = 1;
       filterLabs();
     });
@@ -306,29 +412,45 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  if (diffSelect) {
+    diffSelect.addEventListener("change", (e) => {
+      currentDiff = e.target.value;
+      currentPage = 1;
+      filterLabs();
+    });
+  }
+
   catBtns.forEach(btn => {
     btn.addEventListener("click", () => {
       catBtns.forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      currentCat = btn.getAttribute("data-cat");
+      currentCat = btn.getAttribute("data-cat") || "all";
       currentPage = 1;
       filterLabs();
     });
   });
 
-  window.resetLabSearch = () => {
+  function resetLabSearch() {
     if (searchInput) searchInput.value = "";
+    if (statusSelect) statusSelect.value = "all";
     if (platformSelect) platformSelect.value = "all";
+    if (diffSelect) diffSelect.value = "all";
     currentSearch = "";
     currentCat = "all";
+    currentStatus = "all";
     currentPlatform = "all";
+    currentDiff = "all";
     catBtns.forEach(b => {
       if (b.getAttribute("data-cat") === "all") b.classList.add("active");
       else b.classList.remove("active");
     });
     currentPage = 1;
     filterLabs();
-  };
+  }
+
+  if (resetBtn) resetBtn.addEventListener("click", resetLabSearch);
+  if (clearBtn) clearBtn.addEventListener("click", resetLabSearch);
+  window.resetLabSearch = resetLabSearch;
 
   filterLabs();
 });

@@ -1,36 +1,58 @@
 /**
  * Decap CMS GitHub OAuth Authenticator Cloudflare Worker
  * Strict Identity Verification: Authorized User "im0d00" ONLY
+ * Security Hardened: CSRF state cookie verification, strict postMessage origin allowlist,
+ * zero arbitrary CORS reflection, and strict CSP/security headers.
  */
+
+const DEFAULT_ALLOWED_ORIGINS = ["https://aimadulislam.dpdns.org"];
+const STATE_COOKIE_NAME = "__Host-decap_oauth_state";
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const origin = request.headers.get("Origin") || "*";
+    const allowedOriginsRaw = env.ALLOWED_ORIGINS || DEFAULT_ALLOWED_ORIGINS.join(",");
+    const ALLOWED_ORIGINS = allowedOriginsRaw
+      .split(",")
+      .map((o) => o.trim())
+      .filter(Boolean);
 
-    // CORS headers
+    const requestOrigin = request.headers.get("Origin");
+    const isAllowedCorsOrigin = requestOrigin && ALLOWED_ORIGINS.includes(requestOrigin);
+
     const corsHeaders = {
-      "Access-Control-Allow-Origin": origin,
+      Vary: "Origin",
       "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      ...(isAllowedCorsOrigin ? { "Access-Control-Allow-Origin": requestOrigin } : {}),
     };
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+      if (!isAllowedCorsOrigin) {
+        return new Response(null, { status: 403, headers: { Vary: "Origin" } });
+      }
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
-    // Allowed GitHub User (Default: im0d00)
+    // Internal CMS Admin GitHub Account ONLY (Default: im0d00)
     const allowedRaw = env.ALLOWED_GITHUB_USER || "im0d00";
-    const ALLOWED_USERS = allowedRaw.split(",").map(u => u.trim().toLowerCase()).filter(Boolean);
+    const ALLOWED_USERS = allowedRaw
+      .split(",")
+      .map((u) => u.trim().toLowerCase())
+      .filter(Boolean);
 
-    // 1. /auth - Redirect user to GitHub OAuth login
+    // 1. /auth - Redirect user to GitHub OAuth login with bound CSRF state cookie
     if (url.pathname === "/auth") {
       const clientId = env.GITHUB_CLIENT_ID;
       if (!clientId) {
-        return renderHtmlError("Configuration Error: GITHUB_CLIENT_ID environment variable is missing on Cloudflare Worker.", 500);
+        return renderHtmlError(
+          "Configuration Error: GITHUB_CLIENT_ID environment variable is missing on Cloudflare Worker.",
+          500
+        );
       }
 
-      const scope = url.searchParams.get("scope") || "repo";
+      const requestedScope = url.searchParams.get("scope") || "repo";
+      const scope = /^[a-zA-Z0-9_:, ]+$/.test(requestedScope) ? requestedScope : "repo";
       const state = crypto.randomUUID();
 
       const githubAuthUrl = new URL("https://github.com/login/oauth/authorize");
@@ -38,32 +60,59 @@ export default {
       githubAuthUrl.searchParams.set("scope", scope);
       githubAuthUrl.searchParams.set("state", state);
 
-      return Response.redirect(githubAuthUrl.toString(), 302);
+      const headers = new Headers({
+        Location: githubAuthUrl.toString(),
+        "Cache-Control": "no-store",
+        "Set-Cookie": `${STATE_COOKIE_NAME}=${state}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=600`,
+      });
+
+      return new Response(null, { status: 302, headers });
     }
 
-    // 2. /callback - Receive OAuth code from GitHub & Verify User
+    // 2. /callback - Verify CSRF state, exchange OAuth code, verify GitHub identity
     if (url.pathname === "/callback") {
       const code = url.searchParams.get("code");
+      const returnedState = url.searchParams.get("state");
+      const cookies = parseCookies(request.headers.get("Cookie") || "");
+      const expectedState = cookies[STATE_COOKIE_NAME];
+
+      const clearCookieHeader = `${STATE_COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0`;
+
+      if (!returnedState || !expectedState || !timingSafeEqual(returnedState, expectedState)) {
+        return renderHtmlError(
+          "Invalid or expired OAuth state parameter. Please restart the CMS login flow.",
+          403,
+          clearCookieHeader
+        );
+      }
+
       if (!code) {
-        return renderHtmlError("Missing authorization code in GitHub OAuth response.", 400);
+        return renderHtmlError(
+          "Missing authorization code in GitHub OAuth response.",
+          400,
+          clearCookieHeader
+        );
       }
 
       const clientId = env.GITHUB_CLIENT_ID;
       const clientSecret = env.GITHUB_CLIENT_SECRET;
 
       if (!clientId || !clientSecret) {
-        return renderHtmlError("Server Configuration Error: GITHUB_CLIENT_ID or GITHUB_CLIENT_SECRET secret missing on Cloudflare Worker.", 500);
+        return renderHtmlError(
+          "Server Configuration Error: GITHUB_CLIENT_ID or GITHUB_CLIENT_SECRET secret missing on Cloudflare Worker.",
+          500,
+          clearCookieHeader
+        );
       }
 
       try {
-        // Exchange code for access token with GitHub
         const oauthEndpoint = env.OAUTH_ENDPOINT || "https://github.com/login/oauth/access_token";
         const tokenResponse = await fetch(oauthEndpoint, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": "Decap-CMS-Cloudflare-Worker"
+            Accept: "application/json",
+            "User-Agent": "Decap-CMS-Cloudflare-Worker",
           },
           body: JSON.stringify({
             client_id: clientId,
@@ -75,7 +124,11 @@ export default {
         const tokenData = await tokenResponse.json();
 
         if (tokenData.error || !tokenData.access_token) {
-          return renderHtmlError(`GitHub OAuth Error: ${tokenData.error_description || tokenData.error || "Failed to retrieve access token"}`, 400);
+          return renderHtmlError(
+            `GitHub OAuth Error: ${tokenData.error_description || tokenData.error || "Failed to retrieve access token"}`,
+            400,
+            clearCookieHeader
+          );
         }
 
         const accessToken = tokenData.access_token;
@@ -83,59 +136,115 @@ export default {
         // Fetch authenticated GitHub user profile directly from GitHub API
         const userResponse = await fetch("https://api.github.com/user", {
           headers: {
-            "Authorization": `token ${accessToken}`,
+            Authorization: `token ${accessToken}`,
             "User-Agent": "Decap-CMS-Cloudflare-Worker",
-            "Accept": "application/vnd.github.v3+json"
+            Accept: "application/vnd.github.v3+json",
           },
         });
 
         if (!userResponse.ok) {
-          return renderHtmlError("Failed to verify authenticated GitHub user profile.", 401);
+          return renderHtmlError(
+            "Failed to verify authenticated GitHub user profile.",
+            401,
+            clearCookieHeader
+          );
         }
 
         const userData = await userResponse.json();
         const authenticatedUsername = (userData.login || "").trim().toLowerCase();
 
-        // STRICT IDENTITY AUTHORIZATION CHECK: Reject all users except authorized account owner im0doo
+        // STRICT IDENTITY AUTHORIZATION CHECK: Reject all users except authorized admin
         if (!ALLOWED_USERS.includes(authenticatedUsername)) {
           console.warn(`Unauthorized CMS access attempt by GitHub user: @${userData.login}`);
-          return renderHtmlAccessDenied(userData.login);
+          return renderHtmlAccessDenied(userData.login, ALLOWED_ORIGINS, clearCookieHeader);
         }
 
-        // Return Decap CMS postMessage response
-        return renderDecapSuccessResponse(accessToken);
-
+        return renderDecapSuccessResponse(accessToken, ALLOWED_ORIGINS, clearCookieHeader);
       } catch (err) {
-        return renderHtmlError(`Authentication failed: ${err.message}`, 500);
+        return renderHtmlError(
+          "Authentication failed due to an unexpected upstream error.",
+          500,
+          clearCookieHeader
+        );
       }
     }
 
-    // Default route response
+    // Default health response (no account enumeration)
     return new Response(
       JSON.stringify({
         status: "online",
         service: "Decap CMS GitHub OAuth Authenticator Worker",
-        authorized_accounts: ALLOWED_USERS,
-        endpoints: ["/auth", "/callback"]
       }),
       {
         headers: {
           ...corsHeaders,
-          "Content-Type": "application/json"
-        }
+          "Content-Type": "application/json",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff",
+          "X-Frame-Options": "DENY",
+          "Referrer-Policy": "no-referrer",
+        },
       }
     );
-  }
+  },
 };
 
+function parseCookies(cookieHeader) {
+  const cookies = {};
+  if (!cookieHeader) return cookies;
+  for (const part of cookieHeader.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) cookies[key] = val;
+  }
+  return cookies;
+}
+
+function timingSafeEqual(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function safeJsonForScript(obj) {
+  return JSON.stringify(obj)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function securityHtmlHeaders(extraHeaders = {}) {
+  return {
+    "Content-Type": "text/html; charset=utf-8",
+    "Cache-Control": "no-store",
+    Pragma: "no-cache",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Content-Security-Policy":
+      "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none';",
+    ...extraHeaders,
+  };
+}
+
 /**
- * Render postMessage response for Decap CMS popup window
+ * Render postMessage response for Decap CMS popup window (origin-pinned)
  */
-function renderDecapSuccessResponse(token) {
-  const content = JSON.stringify({
+function renderDecapSuccessResponse(token, allowedOrigins, setCookieHeader) {
+  const payloadJson = safeJsonForScript({
     token: token,
-    provider: "github"
+    provider: "github",
   });
+  const originsJson = safeJsonForScript(allowedOrigins);
 
   const html = `<!DOCTYPE html>
 <html>
@@ -153,33 +262,45 @@ function renderDecapSuccessResponse(token) {
 <body>
   <div class="card">
     <div class="icon">✓</div>
-    <h2>Authenticated as im0d00</h2>
+    <h2>Authenticated</h2>
     <p>Identity verified successfully. Connecting to Decap CMS dashboard...</p>
   </div>
   <script>
     (function() {
+      var allowedOrigins = ${originsJson};
+      var payload = ${payloadJson};
+      if (!window.opener) return;
+
       function receiveMessage(e) {
+        if (!allowedOrigins.includes(e.origin)) return;
+        window.removeEventListener("message", receiveMessage, false);
         window.opener.postMessage(
-          'authorization:github:success:${content}',
+          "authorization:github:success:" + JSON.stringify(payload),
           e.origin
         );
       }
+
       window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", "*");
+      allowedOrigins.forEach(function(origin) {
+        try {
+          window.opener.postMessage("authorizing:github", origin);
+        } catch (_) {}
+      });
     })();
   </script>
 </body>
 </html>`;
 
-  return new Response(html, {
-    headers: { "Content-Type": "text/html; charset=utf-8" }
-  });
+  const headers = securityHtmlHeaders(setCookieHeader ? { "Set-Cookie": setCookieHeader } : {});
+  return new Response(html, { headers });
 }
 
 /**
- * Render Access Denied Page for Unauthorized GitHub Users
+ * Render Access Denied Page for Unauthorized GitHub Users (origin-pinned)
  */
-function renderHtmlAccessDenied(username) {
+function renderHtmlAccessDenied(username, allowedOrigins, setCookieHeader) {
+  const originsJson = safeJsonForScript(allowedOrigins);
+
   const html = `<!DOCTYPE html>
 <html>
 <head>
@@ -199,33 +320,41 @@ function renderHtmlAccessDenied(username) {
     <div class="icon">⛔</div>
     <h2>Access Denied</h2>
     <p>Access denied. The GitHub account <span class="user">@${escapeHtml(username)}</span> is not authorized to access the CMS.</p>
-    <p style="font-size: 0.8rem; margin-top: 1.5rem; color: #64748B;">Only the authorized administrator (<strong style="color:#00D4FF">im0d00</strong>) is permitted to access Decap CMS.</p>
+    <p style="font-size: 0.8rem; margin-top: 1.5rem; color: #64748B;">Only the authorized repository administrator is permitted to access Decap CMS.</p>
   </div>
   <script>
     (function() {
+      var allowedOrigins = ${originsJson};
+      if (!window.opener) return;
+
       function receiveMessage(e) {
+        if (!allowedOrigins.includes(e.origin)) return;
+        window.removeEventListener("message", receiveMessage, false);
         window.opener.postMessage(
           'authorization:github:error:{"message":"Access denied. This GitHub account is not authorized to access the CMS."}',
           e.origin
         );
       }
+
       window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", "*");
+      allowedOrigins.forEach(function(origin) {
+        try {
+          window.opener.postMessage("authorizing:github", origin);
+        } catch (_) {}
+      });
     })();
   </script>
 </body>
 </html>`;
 
-  return new Response(html, {
-    status: 403,
-    headers: { "Content-Type": "text/html; charset=utf-8" }
-  });
+  const headers = securityHtmlHeaders(setCookieHeader ? { "Set-Cookie": setCookieHeader } : {});
+  return new Response(html, { status: 403, headers });
 }
 
 /**
  * Render Generic HTML Error Response
  */
-function renderHtmlError(message, status = 400) {
+function renderHtmlError(message, status = 400, setCookieHeader) {
   const html = `<!DOCTYPE html>
 <html>
 <head>
@@ -246,10 +375,8 @@ function renderHtmlError(message, status = 400) {
 </body>
 </html>`;
 
-  return new Response(html, {
-    status: status,
-    headers: { "Content-Type": "text/html; charset=utf-8" }
-  });
+  const headers = securityHtmlHeaders(setCookieHeader ? { "Set-Cookie": setCookieHeader } : {});
+  return new Response(html, { status, headers });
 }
 
 function escapeHtml(str) {

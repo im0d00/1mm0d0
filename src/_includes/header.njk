@@ -1,6 +1,7 @@
 <header id="navbar" class="cyber-header" role="banner">
     {% set headerLogoImg = settings.profile_picture or brand.logo or settings.logo or brand.header_logo or "/images/whatsapp-image-2026-07-05-at-9.35.59-pm.jpeg" %}
     {% set siteName = brand.logo_text or settings.portfolio_name or settings.site_name or "Aimad Security" %}
+    {% set curUrl = page.url or '' %}
 
     <div class="cyber-nav-container">
         <!-- OUTER FUTURISTIC CYBER FRAME -->
@@ -19,7 +20,7 @@
                 <!-- Branding on the left: Circular Avatar with HUD ring + Aimad Security -->
                 <a href="{{ brand.logo_link or '/' }}" class="cyber-brand-wrap" aria-label="{{ siteName }} Home">
                     <div class="cyber-avatar-wrap">
-                        <div class="cyber-avatar-hud-ring" aria-hidden="true"></div>
+                        <div class="cyber-avatar-bezel" aria-hidden="true"></div>
                         <img src="{{ headerLogoImg }}" alt="{{ siteName }}" class="cyber-avatar-img" width="42" height="42" loading="eager" />
                     </div>
                     <div class="cyber-brand-text">
@@ -32,7 +33,7 @@
                 <ul class="cyber-nav-links" role="menubar">
                     <!-- 1. Home -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/" class="cyber-nav-link {% if page.url == '/' %}active{% endif %}" role="menuitem">
+                        <a href="/" class="cyber-nav-link {% if curUrl == '/' %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-house" aria-hidden="true"></i>
                             <span>Home</span>
                         </a>
@@ -40,7 +41,7 @@
 
                     <!-- 2. About -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/about/" class="cyber-nav-link {% if '/about' in page.url %}active{% endif %}" role="menuitem">
+                        <a href="/about/" class="cyber-nav-link {% if '/about' in curUrl %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-user" aria-hidden="true"></i>
                             <span>About</span>
                         </a>
@@ -48,7 +49,7 @@
 
                     <!-- 3. Projects -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/projects/" class="cyber-nav-link {% if '/projects' in page.url %}active{% endif %}" role="menuitem">
+                        <a href="/projects/" class="cyber-nav-link {% if '/projects' in curUrl %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
                             <span>Projects</span>
                         </a>
@@ -56,7 +57,7 @@
 
                     <!-- 4. Labs -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/labs/" class="cyber-nav-link {% if '/labs' in page.url %}active{% endif %}" role="menuitem">
+                        <a href="/labs/" class="cyber-nav-link {% if '/labs' in curUrl %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-flask" aria-hidden="true"></i>
                             <span>Labs</span>
                         </a>
@@ -64,7 +65,7 @@
 
                     <!-- 5. Blog -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/blog/" class="cyber-nav-link {% if ('/blog' in page.url) or ('/posts' in page.url) or ('/category' in page.url) %}active{% endif %}" role="menuitem">
+                        <a href="/blog/" class="cyber-nav-link {% if ('/blog' in curUrl) or ('/posts' in curUrl) or ('/category' in curUrl) %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-pen-nib" aria-hidden="true"></i>
                             <span>Blog</span>
                         </a>
@@ -72,7 +73,7 @@
 
                     <!-- 6. Research -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/research/" class="cyber-nav-link {% if '/research' in page.url %}active{% endif %}" role="menuitem">
+                        <a href="/research/" class="cyber-nav-link {% if '/research' in curUrl %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-file-contract" aria-hidden="true"></i>
                             <span>Research</span>
                         </a>
@@ -80,7 +81,7 @@
 
                     <!-- 7. Contact -->
                     <li class="cyber-nav-item" role="none">
-                        <a href="/contact/" class="cyber-nav-link {% if '/contact' in page.url %}active{% endif %}" role="menuitem">
+                        <a href="/contact/" class="cyber-nav-link {% if '/contact' in curUrl %}active{% endif %}" role="menuitem">
                             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
                             <span>Contact</span>
                         </a>
@@ -121,7 +122,7 @@
     <div class="mobile-nav-header">
         <a href="{{ brand.logo_link or '/' }}" class="cyber-brand-wrap" aria-label="{{ siteName }} Home">
             <div class="cyber-avatar-wrap">
-                <div class="cyber-avatar-hud-ring" aria-hidden="true"></div>
+                <div class="cyber-avatar-bezel" aria-hidden="true"></div>
                 <img src="{{ headerLogoImg }}" alt="{{ siteName }}" class="cyber-avatar-img" width="38" height="38" loading="lazy" />
             </div>
             <div class="cyber-brand-text">
@@ -142,53 +143,53 @@
     <!-- Mobile Navigation Menu: Exact sequence matching desktop (1. Home, 2. About, 3. Projects, 4. Labs, 5. Blog, 6. Research, 7. Contact, 8. Search) -->
     <ul class="mobile-links">
         <li>
-            <a href="/" class="{% if page.url == '/' %}active{% endif %}">
+            <a href="/" class="{% if curUrl == '/' %}active{% endif %}">
                 <i class="fa-solid fa-house"></i>
                 <span>Home</span>
             </a>
         </li>
         <li>
-            <a href="/about/" class="{% if '/about' in page.url %}active{% endif %}">
+            <a href="/about/" class="{% if '/about' in curUrl %}active{% endif %}">
                 <i class="fa-solid fa-user"></i>
                 <span>About</span>
             </a>
         </li>
         <li>
-            <a href="/projects/" class="{% if '/projects' in page.url %}active{% endif %}">
+            <a href="/projects/" class="{% if '/projects' in curUrl %}active{% endif %}">
                 <i class="fa-solid fa-folder-open"></i>
                 <span>Projects</span>
             </a>
         </li>
         <li>
-            <a href="/labs/" class="{% if '/labs' in page.url %}active{% endif %}">
+            <a href="/labs/" class="{% if '/labs' in curUrl %}active{% endif %}">
                 <i class="fa-solid fa-flask"></i>
                 <span>Labs</span>
             </a>
         </li>
         <li>
-            <a href="/blog/" class="{% if ('/blog' in page.url) or ('/posts' in page.url) or ('/category' in page.url) %}active{% endif %}">
+            <a href="/blog/" class="{% if ('/blog' in curUrl) or ('/posts' in curUrl) or ('/category' in curUrl) %}active{% endif %}">
                 <i class="fa-solid fa-pen-nib"></i>
                 <span>Blog</span>
             </a>
         </li>
         <li>
-            <a href="/research/" class="{% if '/research' in page.url %}active{% endif %}">
+            <a href="/research/" class="{% if '/research' in curUrl %}active{% endif %}">
                 <i class="fa-solid fa-file-contract"></i>
                 <span>Research</span>
             </a>
         </li>
         <li>
-            <a href="/contact/" class="{% if '/contact' in page.url %}active{% endif %}">
+            <a href="/contact/" class="{% if '/contact' in curUrl %}active{% endif %}">
                 <i class="fa-solid fa-envelope"></i>
                 <span>Contact</span>
             </a>
         </li>
         {% if settings.search_enabled != false %}
         <li>
-            <a href="javascript:void(0)" onclick="closeMobileNav(); openSearchModal();" id="mobSearchLink" aria-label="Open search interface">
+            <button type="button" onclick="closeMobileNav(); openSearchModal();" id="mobSearchLink" class="mobile-nav-search-btn" aria-label="Open search interface">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <span>Search</span>
-            </a>
+            </button>
         </li>
         {% endif %}
     </ul>
